@@ -64,7 +64,7 @@
   </div>
 
   <h2 style="margin-top:6px;">地域別ランキング（<span id="asof1"></span>）</h2>
-  <div class="vals" style="margin-bottom:6px;">日本はアジアから分けて、別枠で表示している。</div>
+  <div class="vals" style="margin-bottom:6px;">日本はアジアから、Starlinkは北米から分けて、別枠で表示している。</div>
   <div id="regions"></div>
 
   <h2>国別ランキング（<span id="asof2"></span>）</h2>
@@ -135,17 +135,22 @@ function render() {
   const asof = y === '2026' ? '2026-11-29時点' : y + '年末時点';
   document.getElementById('asof1').textContent = asof;
   document.getElementById('asof2').textContent = asof;
+  const SL = {'2019':130,'2020':901,'2021':1817,'2022':3399,'2023':5277,'2024':6908,'2025':9406,'2026':10580};
+  const sln = SL[y] || 0;
   let regs = d.regions.map(r => r.slice());
   if (d.japan.count > 0) {
     regs = regs.map(r => r[0] === 'アジア' ? ['アジア（日本を除く）', r[1] - d.japan.count] : r)
                .filter(r => r[1] > 0);
     regs.push(['日本', d.japan.count]);
-    regs.sort((a, b) => b[1] - a[1]);
   }
+  if (sln > 0) {
+    regs = regs.map(r => r[0] === '北米' ? ['北米（Starlinkを除く）', r[1] - sln] : r)
+               .filter(r => r[1] > 0);
+    regs.push(['Starlink', sln]);
+  }
+  if (d.japan.count > 0 || sln > 0) regs.sort((a, b) => b[1] - a[1]);
   rows(document.getElementById('regions'), regs, d.total);
-  const SL = {'2019':130,'2020':901,'2021':1817,'2022':3399,'2023':5277,'2024':6908,'2025':9406,'2026':10580};
   let cts = d.countries.map(r => r.slice());
-  const sln = SL[y] || 0;
   if (sln > 0) {
     cts = cts.map(r => r[0] === 'アメリカ' ? ['アメリカ（Starlinkを除く）', r[1] - sln] : r)
              .filter(r => r[1] > 0);
