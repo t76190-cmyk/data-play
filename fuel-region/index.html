@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>走る車の顔ぶれランキング ― 地域別・車種割合の変化 2010〜2025年度</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", sans-serif; background:#f6f4ef; color:#222; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 14px 40px; }
+  h1 { font-size: 20px; line-height: 1.5; margin: 6px 0 4px; }
+  .sub { font-size: 12px; color:#666; line-height: 1.7; margin-bottom: 16px; }
+  .ctl { display:flex; align-items:center; gap:10px; margin: 10px 0; }
+  .ctl label { font-size: 13px; font-weight: 700; white-space: nowrap; }
+  select { font-size: 16px; padding: 8px 10px; border-radius: 8px; border: 1px solid #bbb; background:#fff; flex: 1; min-width: 0; }
+  .total { font-size: 13px; color:#444; margin: 14px 2px 10px; }
+  .total b { font-size: 15px; color:#17375e; }
+  .card { background:#fff; border-radius: 12px; padding: 14px 12px 10px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .piebox { text-align:center; }
+  .piebox svg { width: 100%; max-width: 300px; height: auto; }
+  .piebox text { font-size: 13px; font-weight: 700; fill:#fff; }
+  .legend { margin-top: 6px; text-align:left; }
+  .legend .li { display:flex; align-items:center; gap:8px; padding: 4px 2px; font-size: 13px; }
+  .chip { display:inline-block; width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .legend .nm { flex:1; min-width:0; }
+  .legend .pc { font-weight: 700; white-space: nowrap; }
+  .row { display:flex; align-items:center; gap:10px; background:#fff; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .rank { font-size: 18px; font-weight: 800; width: 30px; text-align:center; color:#17375e; flex: none; }
+  .row.top1 .rank { color:#c0392b; }
+  .main { flex:1; min-width:0; }
+  .label { font-size: 13.5px; line-height: 1.45; display:flex; align-items:center; gap:6px; }
+  .bar { height: 6px; background:#eee; border-radius: 3px; margin-top: 6px; }
+  .bar i { display:block; height:100%; border-radius:3px; }
+  .side { text-align:right; white-space:nowrap; flex: none; }
+  .pct { font-size: 17px; font-weight: 800; }
+  .km { font-size: 11px; color:#666; margin-top: 2px; }
+  .delta { font-size: 11px; font-weight: 700; margin-top: 2px; }
+  .up { color:#1e8449; }
+  .down { color:#2471a3; }
+  .flat { color:#999; font-weight:400; }
+  h2 { font-size: 15px; margin: 28px 0 8px; }
+  .points { background:#fff; border-radius:12px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06); font-size: 13px; line-height: 1.8; }
+  .points ul { margin: 0; padding-left: 18px; }
+  .note { font-size: 11.5px; color:#777; line-height: 1.8; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>走る車の顔ぶれランキング</h1>
+  <div class="sub">国土交通省「自動車燃料消費量調査」から、地域（地方運輸局）ごとに「その地域の車が走った距離（走行キロ）のうち、車種がどれだけを占めるか」をランキングにしたもの。円グラフは車種割合、表は割合と実数（億km）。地域と年度を切り替えて見られます。</div>
+  <div class="ctl">
+    <label for="region">地域</label>
+    <select id="region"></select>
+  </div>
+  <div class="ctl">
+    <label for="year">年度</label>
+    <select id="year"></select>
+  </div>
+  <div class="total" id="total"></div>
+  <div class="card piebox">
+    <div id="pie"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div id="list"></div>
+
+  <h2>見えてくること</h2>
+  <div class="points">
+    <ul>
+      <li>全国では普通・小型乗用車が48.2%（2010年度）→28.5%（2025年度）に減り、ハイブリッド乗用車が2.0%→20.4%に増えた。この置き換わりが15年の主役。</li>
+      <li>中国・四国・九州では軽乗用車が1位に交代。軽のシェアは西高東低（四国30.8%に対し関東18.8%）。</li>
+      <li>バスは2020年度に全地域で底（全国0.57%）を打ち、2025年度（0.65%）もコロナ前の水準に戻っていない。</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    数値はすべて走行キロ（走った距離）ベースのシェアで、台数の割合ではありません。よく走る車種ほど大きく出ます。地域は地方運輸局の区分で、車両の登録（使用の本拠）によるため、実際に走行した場所とは一致しません。沖縄県には単独の区分がなく、沖縄分は九州に含まれます。2010年度の全国計・北海道・東北は、東日本大震災のため2011年3月分（営業用バスを除く）を含まない実質11か月分の値です（シェアへの影響は小さいものの、総走行キロを他年度と比べる際は注意）。燃料はガソリン＋軽油＋LPGの合計で、電気自動車は本調査の対象外です。出典：国土交通省「自動車燃料消費量調査」年度次 第5表「燃料別・地方運輸局別・26車種別 走行キロ」（e-Stat）。
+  </div>
+</div>
+<script>
+const YEARS = [2010, 2015, 2020, 2025];
+const REGIONS = ["全国計", "北海道", "東北", "関東", "北陸信越", "中部", "近畿", "中国", "四国", "九州"];
+const CATS = [
+  { name: "乗用車（普通・小型）", color: "#d35400" },
+  { name: "軽乗用車", color: "#f39c12" },
+  { name: "ハイブリッド乗用車", color: "#27ae60" },
+  { name: "バス", color: "#8e44ad" },
+  { name: "トラック（普通・小型）", color: "#2471a3" },
+  { name: "軽貨物", color: "#5dade2" },
+  { name: "特種車・その他", color: "#95a5a6" }
+];
+const COLOR = {}; CATS.forEach(c => COLOR[c.name] = c.color);
+const DATA = {"全国計": {"2010": [{"cat": "乗用車（普通・小型）", "km": 337024123, "pct": 48.2}, {"cat": "軽乗用車", "km": 135017281, "pct": 19.31}, {"cat": "ハイブリッド乗用車", "km": 14172952, "pct": 2.03}, {"cat": "バス", "km": 6156261, "pct": 0.88}, {"cat": "トラック（普通・小型）", "km": 108567371, "pct": 15.53}, {"cat": "軽貨物", "km": 74194334, "pct": 10.61}, {"cat": "特種車・その他", "km": 24025652, "pct": 3.44}], "2015": [{"cat": "乗用車（普通・小型）", "km": 290330005, "pct": 40.28}, {"cat": "軽乗用車", "km": 160606578, "pct": 22.28}, {"cat": "ハイブリッド乗用車", "km": 58257923, "pct": 8.08}, {"cat": "バス", "km": 5851272, "pct": 0.81}, {"cat": "トラック（普通・小型）", "km": 105515561, "pct": 14.64}, {"cat": "軽貨物", "km": 75876256, "pct": 10.53}, {"cat": "特種車・その他", "km": 24372436, "pct": 3.38}], "2020": [{"cat": "乗用車（普通・小型）", "km": 225281910, "pct": 33.84}, {"cat": "軽乗用車", "km": 162546554, "pct": 24.42}, {"cat": "ハイブリッド乗用車", "km": 90595975, "pct": 13.61}, {"cat": "バス", "km": 3777140, "pct": 0.57}, {"cat": "トラック（普通・小型）", "km": 95181257, "pct": 14.3}, {"cat": "軽貨物", "km": 66408782, "pct": 9.97}, {"cat": "特種車・その他", "km": 21965530, "pct": 3.3}], "2025": [{"cat": "乗用車（普通・小型）", "km": 193096891, "pct": 28.5}, {"cat": "軽乗用車", "km": 160560884, "pct": 23.7}, {"cat": "ハイブリッド乗用車", "km": 137852326, "pct": 20.35}, {"cat": "バス", "km": 4392011, "pct": 0.65}, {"cat": "トラック（普通・小型）", "km": 97086747, "pct": 14.33}, {"cat": "軽貨物", "km": 61472563, "pct": 9.07}, {"cat": "特種車・その他", "km": 23061395, "pct": 3.4}]}, "北海道": {"2010": [{"cat": "乗用車（普通・小型）", "km": 16885849, "pct": 53.06}, {"cat": "軽乗用車", "km": 5057737, "pct": 15.89}, {"cat": "ハイブリッド乗用車", "km": 539570, "pct": 1.7}, {"cat": "バス", "km": 407182, "pct": 1.28}, {"cat": "トラック（普通・小型）", "km": 5513539, "pct": 17.32}, {"cat": "軽貨物", "km": 2079483, "pct": 6.53}, {"cat": "特種車・その他", "km": 1341340, "pct": 4.21}], "2015": [{"cat": "乗用車（普通・小型）", "km": 15848964, "pct": 47.21}, {"cat": "軽乗用車", "km": 6037478, "pct": 17.99}, {"cat": "ハイブリッド乗用車", "km": 1978188, "pct": 5.89}, {"cat": "バス", "km": 380922, "pct": 1.13}, {"cat": "トラック（普通・小型）", "km": 5633385, "pct": 16.78}, {"cat": "軽貨物", "km": 2311751, "pct": 6.89}, {"cat": "特種車・その他", "km": 1377144, "pct": 4.1}], "2020": [{"cat": "乗用車（普通・小型）", "km": 13028973, "pct": 42.38}, {"cat": "軽乗用車", "km": 6106875, "pct": 19.86}, {"cat": "ハイブリッド乗用車", "km": 3130326, "pct": 10.18}, {"cat": "バス", "km": 238083, "pct": 0.77}, {"cat": "トラック（普通・小型）", "km": 5034251, "pct": 16.38}, {"cat": "軽貨物", "km": 2000941, "pct": 6.51}, {"cat": "特種車・その他", "km": 1203575, "pct": 3.91}], "2025": [{"cat": "乗用車（普通・小型）", "km": 11478148, "pct": 36.63}, {"cat": "軽乗用車", "km": 6140435, "pct": 19.59}, {"cat": "ハイブリッド乗用車", "km": 5107190, "pct": 16.3}, {"cat": "バス", "km": 284501, "pct": 0.91}, {"cat": "トラック（普通・小型）", "km": 5154879, "pct": 16.45}, {"cat": "軽貨物", "km": 1911685, "pct": 6.1}, {"cat": "特種車・その他", "km": 1260824, "pct": 4.02}]}, "東北": {"2010": [{"cat": "乗用車（普通・小型）", "km": 28634410, "pct": 47.02}, {"cat": "軽乗用車", "km": 12317827, "pct": 20.23}, {"cat": "ハイブリッド乗用車", "km": 1081888, "pct": 1.78}, {"cat": "バス", "km": 570826, "pct": 0.94}, {"cat": "トラック（普通・小型）", "km": 9403962, "pct": 15.44}, {"cat": "軽貨物", "km": 6453577, "pct": 10.6}, {"cat": "特種車・その他", "km": 2430920, "pct": 3.99}], "2015": [{"cat": "乗用車（普通・小型）", "km": 26774661, "pct": 38.85}, {"cat": "軽乗用車", "km": 16162115, "pct": 23.45}, {"cat": "ハイブリッド乗用車", "km": 5033760, "pct": 7.3}, {"cat": "バス", "km": 512238, "pct": 0.74}, {"cat": "トラック（普通・小型）", "km": 10021602, "pct": 14.54}, {"cat": "軽貨物", "km": 7825819, "pct": 11.35}, {"cat": "特種車・その他", "km": 2590887, "pct": 3.76}], "2020": [{"cat": "乗用車（普通・小型）", "km": 21024444, "pct": 33.17}, {"cat": "軽乗用車", "km": 16047058, "pct": 25.31}, {"cat": "ハイブリッド乗用車", "km": 8197816, "pct": 12.93}, {"cat": "バス", "km": 305476, "pct": 0.48}, {"cat": "トラック（普通・小型）", "km": 8866820, "pct": 13.99}, {"cat": "軽貨物", "km": 6655295, "pct": 10.5}, {"cat": "特種車・その他", "km": 2296020, "pct": 3.62}], "2025": [{"cat": "乗用車（普通・小型）", "km": 17180438, "pct": 27.84}, {"cat": "軽乗用車", "km": 15347990, "pct": 24.87}, {"cat": "ハイブリッド乗用車", "km": 12141849, "pct": 19.68}, {"cat": "バス", "km": 344240, "pct": 0.56}, {"cat": "トラック（普通・小型）", "km": 8453916, "pct": 13.7}, {"cat": "軽貨物", "km": 5921594, "pct": 9.6}, {"cat": "特種車・その他", "km": 2316130, "pct": 3.75}]}, "関東": {"2010": [{"cat": "乗用車（普通・小型）", "km": 101045729, "pct": 53.32}, {"cat": "軽乗用車", "km": 26438699, "pct": 13.95}, {"cat": "ハイブリッド乗用車", "km": 3933207, "pct": 2.08}, {"cat": "バス", "km": 1692741, "pct": 0.89}, {"cat": "トラック（普通・小型）", "km": 31612319, "pct": 16.68}, {"cat": "軽貨物", "km": 17636515, "pct": 9.31}, {"cat": "特種車・その他", "km": 7155227, "pct": 3.78}], "2015": [{"cat": "乗用車（普通・小型）", "km": 85193104, "pct": 45.04}, {"cat": "軽乗用車", "km": 31812609, "pct": 16.82}, {"cat": "ハイブリッド乗用車", "km": 16081384, "pct": 8.5}, {"cat": "バス", "km": 1720497, "pct": 0.91}, {"cat": "トラック（普通・小型）", "km": 30369325, "pct": 16.05}, {"cat": "軽貨物", "km": 17037367, "pct": 9.01}, {"cat": "特種車・その他", "km": 6945658, "pct": 3.67}], "2020": [{"cat": "乗用車（普通・小型）", "km": 66110687, "pct": 37.89}, {"cat": "軽乗用車", "km": 33436169, "pct": 19.16}, {"cat": "ハイブリッド乗用車", "km": 24672985, "pct": 14.14}, {"cat": "バス", "km": 1172864, "pct": 0.67}, {"cat": "トラック（普通・小型）", "km": 27448339, "pct": 15.73}, {"cat": "軽貨物", "km": 15354373, "pct": 8.8}, {"cat": "特種車・その他", "km": 6273825, "pct": 3.6}], "2025": [{"cat": "乗用車（普通・小型）", "km": 58005366, "pct": 31.64}, {"cat": "軽乗用車", "km": 34517589, "pct": 18.83}, {"cat": "ハイブリッド乗用車", "km": 39473464, "pct": 21.53}, {"cat": "バス", "km": 1384566, "pct": 0.76}, {"cat": "トラック（普通・小型）", "km": 28439898, "pct": 15.51}, {"cat": "軽貨物", "km": 14704808, "pct": 8.02}, {"cat": "特種車・その他", "km": 6812645, "pct": 3.72}]}, "北陸信越": {"2010": [{"cat": "乗用車（普通・小型）", "km": 21715219, "pct": 45.73}, {"cat": "軽乗用車", "km": 10325822, "pct": 21.75}, {"cat": "ハイブリッド乗用車", "km": 857381, "pct": 1.81}, {"cat": "バス", "km": 418241, "pct": 0.88}, {"cat": "トラック（普通・小型）", "km": 7242565, "pct": 15.25}, {"cat": "軽貨物", "km": 5523633, "pct": 11.63}, {"cat": "特種車・その他", "km": 1402197, "pct": 2.95}], "2015": [{"cat": "乗用車（普通・小型）", "km": 19971671, "pct": 40.13}, {"cat": "軽乗用車", "km": 12452924, "pct": 25.02}, {"cat": "ハイブリッド乗用車", "km": 3409128, "pct": 6.85}, {"cat": "バス", "km": 361314, "pct": 0.73}, {"cat": "トラック（普通・小型）", "km": 6645068, "pct": 13.35}, {"cat": "軽貨物", "km": 5457309, "pct": 10.97}, {"cat": "特種車・その他", "km": 1469275, "pct": 2.95}], "2020": [{"cat": "乗用車（普通・小型）", "km": 15771268, "pct": 34.38}, {"cat": "軽乗用車", "km": 12546228, "pct": 27.35}, {"cat": "ハイブリッド乗用車", "km": 5536576, "pct": 12.07}, {"cat": "バス", "km": 216806, "pct": 0.47}, {"cat": "トラック（普通・小型）", "km": 5765038, "pct": 12.57}, {"cat": "軽貨物", "km": 4732272, "pct": 10.32}, {"cat": "特種車・その他", "km": 1298633, "pct": 2.83}], "2025": [{"cat": "乗用車（普通・小型）", "km": 13079760, "pct": 28.66}, {"cat": "軽乗用車", "km": 12384304, "pct": 27.14}, {"cat": "ハイブリッド乗用車", "km": 8351420, "pct": 18.3}, {"cat": "バス", "km": 224193, "pct": 0.49}, {"cat": "トラック（普通・小型）", "km": 5844275, "pct": 12.81}, {"cat": "軽貨物", "km": 4406662, "pct": 9.66}, {"cat": "特種車・その他", "km": 1340561, "pct": 2.94}]}, "中部": {"2010": [{"cat": "乗用車（普通・小型）", "km": 51768831, "pct": 50.52}, {"cat": "軽乗用車", "km": 18997618, "pct": 18.54}, {"cat": "ハイブリッド乗用車", "km": 2663963, "pct": 2.6}, {"cat": "バス", "km": 695280, "pct": 0.68}, {"cat": "トラック（普通・小型）", "km": 16750979, "pct": 16.35}, {"cat": "軽貨物", "km": 8845667, "pct": 8.63}, {"cat": "特種車・その他", "km": 2757016, "pct": 2.69}], "2015": [{"cat": "乗用車（普通・小型）", "km": 42914118, "pct": 41.3}, {"cat": "軽乗用車", "km": 22385867, "pct": 21.55}, {"cat": "ハイブリッド乗用車", "km": 10390756, "pct": 10.0}, {"cat": "バス", "km": 649184, "pct": 0.62}, {"cat": "トラック（普通・小型）", "km": 16022255, "pct": 15.42}, {"cat": "軽貨物", "km": 8704321, "pct": 8.38}, {"cat": "特種車・その他", "km": 2830190, "pct": 2.72}], "2020": [{"cat": "乗用車（普通・小型）", "km": 33303324, "pct": 34.33}, {"cat": "軽乗用車", "km": 23003558, "pct": 23.71}, {"cat": "ハイブリッド乗用車", "km": 15535696, "pct": 16.02}, {"cat": "バス", "km": 410275, "pct": 0.42}, {"cat": "トラック（普通・小型）", "km": 14532365, "pct": 14.98}, {"cat": "軽貨物", "km": 7659136, "pct": 7.9}, {"cat": "特種車・その他", "km": 2558249, "pct": 2.64}], "2025": [{"cat": "乗用車（普通・小型）", "km": 28143634, "pct": 28.24}, {"cat": "軽乗用車", "km": 23337836, "pct": 23.42}, {"cat": "ハイブリッド乗用車", "km": 22573820, "pct": 22.65}, {"cat": "バス", "km": 479069, "pct": 0.48}, {"cat": "トラック（普通・小型）", "km": 15051951, "pct": 15.1}, {"cat": "軽貨物", "km": 7370265, "pct": 7.4}, {"cat": "特種車・その他", "km": 2703869, "pct": 2.71}]}, "近畿": {"2010": [{"cat": "乗用車（普通・小型）", "km": 44685271, "pct": 47.99}, {"cat": "軽乗用車", "km": 17005703, "pct": 18.26}, {"cat": "ハイブリッド乗用車", "km": 1987771, "pct": 2.13}, {"cat": "バス", "km": 853556, "pct": 0.92}, {"cat": "トラック（普通・小型）", "km": 15343580, "pct": 16.48}, {"cat": "軽貨物", "km": 10070802, "pct": 10.82}, {"cat": "特種車・その他", "km": 3163670, "pct": 3.4}], "2015": [{"cat": "乗用車（普通・小型）", "km": 36940385, "pct": 39.06}, {"cat": "軽乗用車", "km": 19670065, "pct": 20.8}, {"cat": "ハイブリッド乗用車", "km": 8101802, "pct": 8.57}, {"cat": "バス", "km": 838180, "pct": 0.89}, {"cat": "トラック（普通・小型）", "km": 15006169, "pct": 15.87}, {"cat": "軽貨物", "km": 10751178, "pct": 11.37}, {"cat": "特種車・その他", "km": 3275527, "pct": 3.46}], "2020": [{"cat": "乗用車（普通・小型）", "km": 28137001, "pct": 32.28}, {"cat": "軽乗用車", "km": 20053121, "pct": 23.01}, {"cat": "ハイブリッド乗用車", "km": 12163992, "pct": 13.96}, {"cat": "バス", "km": 571296, "pct": 0.66}, {"cat": "トラック（普通・小型）", "km": 13813552, "pct": 15.85}, {"cat": "軽貨物", "km": 9441800, "pct": 10.83}, {"cat": "特種車・その他", "km": 2982317, "pct": 3.42}], "2025": [{"cat": "乗用車（普通・小型）", "km": 24743664, "pct": 27.49}, {"cat": "軽乗用車", "km": 19979821, "pct": 22.2}, {"cat": "ハイブリッド乗用車", "km": 18601658, "pct": 20.67}, {"cat": "バス", "km": 688936, "pct": 0.77}, {"cat": "トラック（普通・小型）", "km": 14189644, "pct": 15.77}, {"cat": "軽貨物", "km": 8651573, "pct": 9.61}, {"cat": "特種車・その他", "km": 3143404, "pct": 3.49}]}, "中国": {"2010": [{"cat": "乗用車（普通・小型）", "km": 22182089, "pct": 41.78}, {"cat": "軽乗用車", "km": 13966522, "pct": 26.31}, {"cat": "ハイブリッド乗用車", "km": 940089, "pct": 1.77}, {"cat": "バス", "km": 440862, "pct": 0.83}, {"cat": "トラック（普通・小型）", "km": 7298186, "pct": 13.75}, {"cat": "軽貨物", "km": 6721790, "pct": 12.66}, {"cat": "特種車・その他", "km": 1543093, "pct": 2.91}], "2015": [{"cat": "乗用車（普通・小型）", "km": 18929666, "pct": 35.89}, {"cat": "軽乗用車", "km": 14581020, "pct": 27.64}, {"cat": "ハイブリッド乗用車", "km": 3923126, "pct": 7.44}, {"cat": "バス", "km": 386772, "pct": 0.73}, {"cat": "トラック（普通・小型）", "km": 6838410, "pct": 12.97}, {"cat": "軽貨物", "km": 6544392, "pct": 12.41}, {"cat": "特種車・その他", "km": 1540695, "pct": 2.92}], "2020": [{"cat": "乗用車（普通・小型）", "km": 14618312, "pct": 30.09}, {"cat": "軽乗用車", "km": 14440460, "pct": 29.72}, {"cat": "ハイブリッド乗用車", "km": 6101897, "pct": 12.56}, {"cat": "バス", "km": 235453, "pct": 0.48}, {"cat": "トラック（普通・小型）", "km": 6127185, "pct": 12.61}, {"cat": "軽貨物", "km": 5658338, "pct": 11.65}, {"cat": "特種車・その他", "km": 1398998, "pct": 2.88}], "2025": [{"cat": "乗用車（普通・小型）", "km": 12234231, "pct": 25.41}, {"cat": "軽乗用車", "km": 13890465, "pct": 28.85}, {"cat": "ハイブリッド乗用車", "km": 8987753, "pct": 18.67}, {"cat": "バス", "km": 262851, "pct": 0.55}, {"cat": "トラック（普通・小型）", "km": 6159191, "pct": 12.79}, {"cat": "軽貨物", "km": 5131140, "pct": 10.66}, {"cat": "特種車・その他", "km": 1477229, "pct": 3.07}]}, "四国": {"2010": [{"cat": "乗用車（普通・小型）", "km": 10443515, "pct": 39.92}, {"cat": "軽乗用車", "km": 6693533, "pct": 25.59}, {"cat": "ハイブリッド乗用車", "km": 440478, "pct": 1.68}, {"cat": "バス", "km": 205806, "pct": 0.79}, {"cat": "トラック（普通・小型）", "km": 3372040, "pct": 12.89}, {"cat": "軽貨物", "km": 4115622, "pct": 15.73}, {"cat": "特種車・その他", "km": 890603, "pct": 3.4}], "2015": [{"cat": "乗用車（普通・小型）", "km": 9094999, "pct": 33.33}, {"cat": "軽乗用車", "km": 7987286, "pct": 29.27}, {"cat": "ハイブリッド乗用車", "km": 1809981, "pct": 6.63}, {"cat": "バス", "km": 184959, "pct": 0.68}, {"cat": "トラック（普通・小型）", "km": 3245652, "pct": 11.9}, {"cat": "軽貨物", "km": 4010360, "pct": 14.7}, {"cat": "特種車・その他", "km": 952185, "pct": 3.49}], "2020": [{"cat": "乗用車（普通・小型）", "km": 6966150, "pct": 27.61}, {"cat": "軽乗用車", "km": 7993762, "pct": 31.68}, {"cat": "ハイブリッド乗用車", "km": 2904693, "pct": 11.51}, {"cat": "バス", "km": 117941, "pct": 0.47}, {"cat": "トラック（普通・小型）", "km": 2933490, "pct": 11.63}, {"cat": "軽貨物", "km": 3450629, "pct": 13.67}, {"cat": "特種車・その他", "km": 867315, "pct": 3.44}], "2025": [{"cat": "乗用車（普通・小型）", "km": 5787041, "pct": 23.38}, {"cat": "軽乗用車", "km": 7611127, "pct": 30.75}, {"cat": "ハイブリッド乗用車", "km": 4310354, "pct": 17.41}, {"cat": "バス", "km": 136807, "pct": 0.55}, {"cat": "トラック（普通・小型）", "km": 2905636, "pct": 11.74}, {"cat": "軽貨物", "km": 3109363, "pct": 12.56}, {"cat": "特種車・その他", "km": 890573, "pct": 3.6}]}, "九州": {"2010": [{"cat": "乗用車（普通・小型）", "km": 39663213, "pct": 41.93}, {"cat": "軽乗用車", "km": 24213821, "pct": 25.6}, {"cat": "ハイブリッド乗用車", "km": 1728604, "pct": 1.83}, {"cat": "バス", "km": 871769, "pct": 0.92}, {"cat": "トラック（普通・小型）", "km": 12030197, "pct": 12.72}, {"cat": "軽貨物", "km": 12747246, "pct": 13.48}, {"cat": "特種車・その他", "km": 3341586, "pct": 3.53}], "2015": [{"cat": "乗用車（普通・小型）", "km": 34662439, "pct": 34.36}, {"cat": "軽乗用車", "km": 29517214, "pct": 29.26}, {"cat": "ハイブリッド乗用車", "km": 7529798, "pct": 7.46}, {"cat": "バス", "km": 817207, "pct": 0.81}, {"cat": "トラック（普通・小型）", "km": 11733695, "pct": 11.63}, {"cat": "軽貨物", "km": 13233760, "pct": 13.12}, {"cat": "特種車・その他", "km": 3390877, "pct": 3.36}], "2020": [{"cat": "乗用車（普通・小型）", "km": 26321747, "pct": 28.21}, {"cat": "軽乗用車", "km": 28919322, "pct": 30.99}, {"cat": "ハイブリッド乗用車", "km": 12351994, "pct": 13.24}, {"cat": "バス", "km": 508948, "pct": 0.55}, {"cat": "トラック（普通・小型）", "km": 10660216, "pct": 11.43}, {"cat": "軽貨物", "km": 11455999, "pct": 12.28}, {"cat": "特種車・その他", "km": 3086599, "pct": 3.31}], "2025": [{"cat": "乗用車（普通・小型）", "km": 22444607, "pct": 24.15}, {"cat": "軽乗用車", "km": 27351318, "pct": 29.42}, {"cat": "ハイブリッド乗用車", "km": 18304818, "pct": 19.69}, {"cat": "バス", "km": 586848, "pct": 0.63}, {"cat": "トラック（普通・小型）", "km": 10887358, "pct": 11.71}, {"cat": "軽貨物", "km": 10265476, "pct": 11.04}, {"cat": "特種車・その他", "km": 3116162, "pct": 3.35}]}};
+
+const rsel = document.getElementById('region');
+REGIONS.forEach(r => { const o = document.createElement('option'); o.value = r; o.textContent = r; rsel.appendChild(o); });
+const ysel = document.getElementById('year');
+YEARS.forEach(y => { const o = document.createElement('option'); o.value = y; o.textContent = y + '年度'; ysel.appendChild(o); });
+rsel.value = '全国計';
+ysel.value = '2025';
+
+function oku(kmSenKm) {
+  return (kmSenKm / 100000).toLocaleString('ja-JP', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+function polar(cx, cy, r, deg) {
+  const a = (deg - 90) * Math.PI / 180;
+  return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+}
+function renderPie(rows, totalKm) {
+  const cx = 160, cy = 160, r = 150;
+  let ang = 0, paths = '', labels = '';
+  rows.forEach(d => {
+    const frac = d.km / totalKm;
+    const sweep = frac * 360;
+    if (sweep > 0.1) {
+      const [x1, y1] = polar(cx, cy, r, ang);
+      const [x2, y2] = polar(cx, cy, r, ang + sweep);
+      const large = sweep > 180 ? 1 : 0;
+      paths += '<path d="M' + cx + ' ' + cy + ' L' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+        ' A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' Z" fill="' + COLOR[d.cat] + '" stroke="#fff" stroke-width="1.5"/>';
+      if (d.pct >= 7) {
+        const [lx, ly] = polar(cx, cy, r * 0.62, ang + sweep / 2);
+        labels += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" dominant-baseline="central">' + d.pct.toFixed(1) + '%</text>';
+      }
+    }
+    ang += sweep;
+  });
+  document.getElementById('pie').innerHTML =
+    '<svg viewBox="0 0 320 320" role="img" aria-label="車種割合の円グラフ">' + paths + labels + '</svg>';
+  const lg = document.getElementById('legend');
+  lg.innerHTML = '';
+  CATS.forEach(c => {
+    const d = rows.find(x => x.cat === c.name);
+    const div = document.createElement('div');
+    div.className = 'li';
+    div.innerHTML = '<span class="chip" style="background:' + c.color + '"></span>' +
+      '<span class="nm">' + c.name + '</span><span class="pc">' + d.pct.toFixed(1) + '%</span>';
+    lg.appendChild(div);
+  });
+}
+function render() {
+  const region = rsel.value;
+  const yi = YEARS.indexOf(+ysel.value);
+  const rows = DATA[region][String(YEARS[yi])];
+  const totalKm = rows.reduce((s, d) => s + d.km, 0);
+  document.getElementById('total').innerHTML =
+    YEARS[yi] + '年度・' + region + 'の総走行キロ：<b>約' +
+    Math.round(totalKm / 100000).toLocaleString('ja-JP') + '億km</b>';
+  renderPie(rows, totalKm);
+  const prev = yi > 0 ? DATA[region][String(YEARS[yi - 1])] : null;
+  const prevPct = {};
+  if (prev) prev.forEach(d => prevPct[d.cat] = d.pct);
+  const sorted = rows.slice().sort((a, b) => b.pct - a.pct);
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  sorted.forEach((d, i) => {
+    let delta;
+    if (!prev) delta = '<div class="delta flat">―</div>';
+    else {
+      const pt = d.pct - prevPct[d.cat];
+      const cls = pt > 0.049 ? 'up' : (pt < -0.049 ? 'down' : 'flat');
+      delta = '<div class="delta ' + cls + '">前回比 ' + (pt >= 0 ? '+' : '') + pt.toFixed(1) + 'pt</div>';
+    }
+    const row = document.createElement('div');
+    row.className = 'row' + (i === 0 ? ' top1' : '');
+    row.innerHTML = '<div class="rank">' + (i + 1) + '</div>' +
+      '<div class="main"><div class="label"><span class="chip" style="background:' + COLOR[d.cat] + '">' + '</span>' + d.cat + '</div>' +
+      '<div class="bar"><i style="width:' + d.pct + '%;background:' + COLOR[d.cat] + '"></i></div></div>' +
+      '<div class="side"><div class="pct">' + d.pct.toFixed(1) + '%</div>' +
+      '<div class="km">' + oku(d.km) + '億km</div>' + delta + '</div>';
+    list.appendChild(row);
+  });
+}
+rsel.addEventListener('change', render);
+ysel.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
