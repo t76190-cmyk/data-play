@@ -68,6 +68,7 @@
   <div id="regions"></div>
 
   <h2>国別ランキング（<span id="asof2"></span>）</h2>
+  <div class="vals" style="margin-bottom:6px;">Starlinkはアメリカから分けて、別枠で表示している。</div>
   <div id="countries"></div>
   <div class="jpline" id="jpline"></div>
 
@@ -142,7 +143,16 @@ function render() {
     regs.sort((a, b) => b[1] - a[1]);
   }
   rows(document.getElementById('regions'), regs, d.total);
-  rows(document.getElementById('countries'), d.countries, d.total);
+  const SL = {'2019':130,'2020':901,'2021':1817,'2022':3399,'2023':5277,'2024':6908,'2025':9406,'2026':10580};
+  let cts = d.countries.map(r => r.slice());
+  const sln = SL[y] || 0;
+  if (sln > 0) {
+    cts = cts.map(r => r[0] === 'アメリカ' ? ['アメリカ（Starlinkを除く）', r[1] - sln] : r)
+             .filter(r => r[1] > 0);
+    cts.push(['Starlink', sln]);
+    cts.sort((a, b) => b[1] - a[1]);
+  }
+  rows(document.getElementById('countries'), cts, d.total);
   const jp = document.getElementById('jpline');
   if (d.japan.count > 0) {
     jp.innerHTML = '日本： <b>' + fmt(d.japan.count) + '基</b>（' + d.japan.rank + '位）／ 全体 ' + fmt(d.total) + '基';
