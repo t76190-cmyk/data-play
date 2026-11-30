@@ -90,11 +90,6 @@ const POP = {"1947":17077000,"1948":17209000,"1949":17155000,"1950":17268000,"19
 const sel = document.getElementById('year');
 D.years.forEach(y => { const o = document.createElement('option'); o.value = y; o.textContent = y + '年（' + D.wareki[y] + '）'; sel.appendChild(o); });
 sel.value = '2024';
-  const lo = sel.querySelector('option[value="2024"]');
-  if (lo) { lo.style.color = '#e07b00'; lo.style.fontWeight = '700'; }
-  const paintSel = () => { sel.style.color = sel.value === '2024' ? '#e07b00' : ''; sel.style.fontWeight = sel.value === '2024' ? '700' : ''; };
-  sel.addEventListener('change', paintSel);
-  paintSel();
 function fmt(n){ return n.toLocaleString('ja-JP'); }
 function render(){
   const y = sel.value;
@@ -125,7 +120,7 @@ function render(){
     list.appendChild(row);
   });
 }
-sel.addEventListener('change', render);
+sel.addEventListener('change', () => { render(); drawChart(); });
 render();
 
 // ---- 罪名別グラフ ----
@@ -142,6 +137,7 @@ function seriesFor(name){
   });
 }
 function drawChart(){
+  const selYear = +sel.value;
   const name = crimeSel.value;
   const label = name === '__total__' ? '刑法犯総数' : name;
   const vals = seriesFor(name);
@@ -158,7 +154,7 @@ function drawChart(){
     if (v === null) return;
     const y = D.years[i];
     const h = Math.max(1, v / max * mh);
-    const fill = (y === peak[0]) ? '#c0392b' : (y === last[0] ? '#e67e22' : '#35619c');
+    const fill = (y === selYear) ? '#f39800' : (y === peak[0] ? '#c0392b' : '#35619c');
     g += '<rect x="' + (i * bw + 0.4).toFixed(1) + '" y="' + (base - h).toFixed(1) + '" width="' + (bw - 0.8).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + fill + '"><title>' + y + '年 ' + fmt(v) + '人</title></rect>';
   });
   // 10代人口の折れ線（右スケール）
