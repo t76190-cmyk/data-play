@@ -27,6 +27,11 @@
   .kv.take .k { font-weight: 700; color:#222; }
   .kv.take .v { color:#17375e; font-size: 17px; }
   .legend { font-size: 12px; color:#555; margin: 4px 0 2px; line-height: 1.9; }
+  .callouts { display:flex; gap:8px; margin-bottom: 10px; }
+  .co { flex:1; background:#f6f4ef; border-radius:8px; padding: 8px 10px; min-width:0; }
+  .co .y { font-size: 11px; color:#888; margin-bottom: 2px; }
+  .co .n { font-size: 13.5px; font-weight: 700; line-height: 1.65; white-space: nowrap; }
+  .co .n .red { color:#c0392b; }
   .cap { font-size: 12.5px; color:#555; margin-top: 6px; line-height: 1.7; }
   .note { font-size: 11.5px; color:#777; line-height: 1.8; margin-top: 18px; }
 </style>
@@ -49,14 +54,9 @@
 
   <h2>月収の内訳（棒グラフ）</h2>
   <div class="card">
+    <div class="callouts" id="callouts"></div>
     <div id="chart1"></div>
     <div class="legend"><span style="color:#35619c;">■</span> 手取り（月）　<span style="color:#c0392b;">■</span> <b style="color:#c0392b;">引かれる額（月）</b>　棒の長さ＝月収の総額</div>
-  </div>
-
-  <h2>年収の推移（折れ線グラフ）</h2>
-  <div class="card">
-    <div id="chart2"></div>
-    <div class="legend"><span style="color:#17375e;font-weight:700;">―</span> 額面年収　<span style="color:#2e8b57;font-weight:700;">―</span> 手取り年収　2本の線の間隔が「引かれる総額」</div>
     <div class="cap" id="chartcap"></div>
   </div>
 
@@ -103,16 +103,16 @@ function rowFor(age, year){
 function drawBars(age, rows, byYear, selYear){
   const maxMonthly = Math.max(...rows.map(r => r[1] / 12));
   const niceMaxM = Math.ceil(maxMonthly / 10000 / 10) * 10; // 万円（月額）
-  const W = 560, left = 36, right = 6, plotW = W - left - right, H = 226, base = 188, mh = 148;
+  const W = 560, left = 38, right = 6, plotW = W - left - right, H = 262, base = 218, mh = 176;
   const bw = plotW / YEARS.length;
   const YM = v => base - v / niceMaxM * mh;
   let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img" aria-label="' + age + 'の月収内訳グラフ">';
   [0, niceMaxM / 2, niceMaxM].forEach(t => {
     const yy = YM(t);
     g += '<line x1="' + left + '" y1="' + yy.toFixed(1) + '" x2="' + (left + plotW) + '" y2="' + yy.toFixed(1) + '" stroke="#ddd" stroke-width="0.7"/>';
-    g += '<text x="' + (left - 4) + '" y="' + (yy + 3).toFixed(1) + '" font-size="9.5" fill="#888" text-anchor="end">' + t + '</text>';
+    g += '<text x="' + (left - 4) + '" y="' + (yy + 3).toFixed(1) + '" font-size="10.5" fill="#888" text-anchor="end">' + t + '</text>';
   });
-  g += '<text x="' + (left - 4) + '" y="' + (base - mh - 8) + '" font-size="9.5" fill="#888" text-anchor="end">月・万円</text>';
+  g += '<text x="' + (left - 4) + '" y="' + (base - mh - 8) + '" font-size="10.5" fill="#888" text-anchor="end">月・万円</text>';
   YEARS.forEach((y, i) => {
     const r = byYear[y];
     if (!r) return;
@@ -130,14 +130,22 @@ function drawBars(age, rows, byYear, selYear){
     const f = dedRows[0], l = dedRows[dedRows.length - 1];
     const fi = YEARS.indexOf(f[0]), li = YEARS.indexOf(l[0]);
     const fx = left + fi * bw + bw / 2, lx = left + li * bw + bw / 2;
-    g += '<text x="' + fx.toFixed(1) + '" y="' + (YM(f[1] / 12 / 10000) - 6).toFixed(1) + '" font-size="11.5" font-weight="700" fill="#c0392b">月' + man(f[5] / 12) + '</text>';
-    g += '<text x="' + lx.toFixed(1) + '" y="' + (YM(l[1] / 12 / 10000) - 6).toFixed(1) + '" font-size="11.5" font-weight="700" fill="#c0392b" text-anchor="end">月' + man(l[5] / 12) + '</text>';
+    g += '<text x="' + fx.toFixed(1) + '" y="' + (YM(f[1] / 12 / 10000) - 7).toFixed(1) + '" font-size="13" font-weight="700" fill="#c0392b">月' + man(f[5] / 12) + '</text>';
+    g += '<text x="' + lx.toFixed(1) + '" y="' + (YM(l[1] / 12 / 10000) - 7).toFixed(1) + '" font-size="13" font-weight="700" fill="#c0392b" text-anchor="end">月' + man(l[5] / 12) + '</text>';
   }
   g += '<line x1="' + left + '" y1="' + base + '" x2="' + (left + plotW) + '" y2="' + base + '" stroke="#ccc"/>';
   g += '<text x="' + left + '" y="' + (base + 16) + '" font-size="9.5" fill="#888">1999年</text>';
   g += '<text x="' + (left + plotW) + '" y="' + (base + 16) + '" font-size="9.5" fill="#888" text-anchor="end">2025年</text>';
   g += '</svg>';
   document.getElementById('chart1').innerHTML = g;
+  const cf = rows[0], cl = rows[rows.length - 1];
+  function co(r){
+    return '<div class="co"><div class="y">' + r[0] + '年</div>' +
+      '<div class="n">月収 ' + man(r[1] / 12) + '</div>' +
+      '<div class="n">引かれる <span class="red">' + man(r[5] / 12) + '</span></div>' +
+      '<div class="n">手取り ' + man(r[7]) + '</div></div>';
+  }
+  document.getElementById('callouts').innerHTML = co(cf) + co(cl);
 }
 function drawLines(age, rows, byYear){
   const maxGross = Math.max(...rows.map(r => r[1]));
@@ -184,7 +192,6 @@ function drawChart(){
   const byYear = {};
   rows.forEach(r => { byYear[r[0]] = r; });
   drawBars(age, rows, byYear, selYear);
-  drawLines(age, rows, byYear);
   const first = rows[0], last = rows[rows.length - 1];
   document.getElementById('chartcap').textContent =
     age + '：' + first[0] + '年 → ' + last[0] + '年で、額面年収 ' + man(first[1]) + ' → ' + man(last[1]) +
@@ -209,7 +216,8 @@ function renderDetail(){
     '<div class="kv"><span class="k">所得税</span><span class="v">' + man(r[3]) + '</span></div>' +
     '<div class="kv"><span class="k">住民税</span><span class="v">' + man(r[4]) + '</span></div>' +
     '<div class="kv total"><span class="k">引かれる総額</span><span class="v">' + man(r[5]) + '</span></div>' +
-    '<div class="kv take"><span class="k">手取り</span><span class="v">年 ' + man(r[6]) + ' <small>／ 月 ' + fmt(r[7]) + '円（手取り率 ' + rate + '%）</small></span></div>';
+    '<div class="kv take"><span class="k">手取り</span><span class="v">年 ' + man(r[6]) + ' <small>／ 月 ' + fmt(r[7]) + '円（手取り率 ' + rate + '%）</small></span></div>' +
+    '<div class="kv"><span class="k">月の内訳</span><span class="v">月収 ' + man(r[1] / 12) + ' <small>／ 引かれる ' + man(r[5] / 12) + ' ／ 手取り ' + man(r[7]) + '</small></span></div>';
 }
 function render(){ drawChart(); renderDetail(); }
 ageSel.addEventListener('change', render);
