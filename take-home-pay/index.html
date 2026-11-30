@@ -47,10 +47,10 @@
   </div>
   <div class="card" id="detail"></div>
 
-  <h2>額面年収（棒）と、手取り・引かれる総額（折れ線）の推移</h2>
+  <h2>月収の内訳（棒）と、年収の推移（折れ線）</h2>
   <div class="card">
     <div id="chart"></div>
-    <div class="legend"><span style="color:#35619c;">■</span> 額面年収（棒）　<span style="color:#2e8b57;font-weight:700;">―</span> 手取り年額　<span style="color:#c0392b;font-weight:700;">―</span> <b style="color:#c0392b;">引かれる総額</b>（社会保険料＋所得税＋住民税、右の目盛り）</div>
+    <div class="legend">棒＝月収の内訳：<span style="color:#35619c;">■</span> 手取り（月）　<span style="color:#c0392b;">■</span> <b style="color:#c0392b;">引かれる額（月）</b>　／　折れ線＝年収（右の目盛り、途中から）：<span style="color:#17375e;font-weight:700;">―</span> 額面年収　<span style="color:#2e8b57;font-weight:700;">―</span> 手取り年収</div>
     <div class="cap" id="chartcap"></div>
   </div>
 
@@ -100,62 +100,65 @@ function drawChart(){
   const rows = D[age] || [];
   const byYear = {};
   rows.forEach(r => { byYear[r[0]] = r; });
+  // 左目盛り＝月額（万円）、右目盛り＝年額（万円）
+  const maxMonthly = Math.max(...rows.map(r => r[1] / 12));
+  const niceMaxM = Math.ceil(maxMonthly / 10000 / 10) * 10;
   const maxGross = Math.max(...rows.map(r => r[1]));
-  const niceMax = Math.ceil(maxGross / 10000 / 100) * 100; // 万円
-  const maxDed = Math.max(...rows.map(r => r[5]));
-  const niceMaxD = Math.ceil(maxDed / 10000 / 50) * 50; // 引かれる総額専用の右目盛り（万円）
-  const W = 560, left = 36, right = 38, plotW = W - left - right, H = 236, base = 198, mh = 158;
+  const minTake = Math.min(...rows.map(r => r[6]));
+  const lineLo = Math.max(0, Math.floor(minTake / 10000 / 50) * 50 - 50); // 年収ライン専用の下限（万円）
+  const lineHi = Math.ceil(maxGross / 10000 / 50) * 50;                    // 年収ライン専用の上限（万円）
+  const W = 560, left = 36, right = 38, plotW = W - left - right, H = 246, base = 208, mh = 168;
   const bw = plotW / YEARS.length;
-  const Y = v => base - (v / 10000) / niceMax * mh;
-  const YD = v => base - (v / 10000) / niceMaxD * mh;
-  let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img" aria-label="' + age + 'の額面・手取り・引かれる総額の推移グラフ">';
-  // 目盛り
-  [0, niceMax / 2, niceMax].forEach(t => {
-    const yy = Y(t * 10000);
+  const YM = v => base - v / niceMaxM * mh;          // vは万円（月額）
+  const Y = v => base - ((v / 10000) - lineLo) / (lineHi - lineLo) * mh;  // vは円（年額）
+  let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img" aria-label="' + age + 'の月収内訳と年収の推移グラフ">';
+  // 目盛り（左＝月額）
+  [0, niceMaxM / 2, niceMaxM].forEach(t => {
+    const yy = YM(t);
     g += '<line x1="' + left + '" y1="' + yy.toFixed(1) + '" x2="' + (left + plotW) + '" y2="' + yy.toFixed(1) + '" stroke="#ddd" stroke-width="0.7"/>';
     g += '<text x="' + (left - 4) + '" y="' + (yy + 3).toFixed(1) + '" font-size="9" fill="#888" text-anchor="end">' + t + '</text>';
   });
-  g += '<text x="' + (left - 4) + '" y="' + (base - mh - 8) + '" font-size="9" fill="#888" text-anchor="end">万円</text>';
-  // 右目盛り（引かれる総額専用・赤）
-  [0, niceMaxD].forEach(t => {
-    const yy = YD(t * 10000);
-    g += '<text x="' + (left + plotW + 4) + '" y="' + (yy + 3).toFixed(1) + '" font-size="9" fill="#c0392b">' + t + '</text>';
+  g += '<text x="' + (left - 4) + '" y="' + (base - mh - 8) + '" font-size="9" fill="#888" text-anchor="end">月・万円</text>';
+  // 右目盛り（年額ライン専用・途中から）
+  [lineLo, lineHi].forEach(t => {
+    const yy = Y(t * 10000);
+    g += '<text x="' + (left + plotW + 4) + '" y="' + (yy + 3).toFixed(1) + '" font-size="9" fill="#17375e">' + t + '</text>';
   });
-  g += '<text x="' + (left + plotW + 4) + '" y="' + (base - mh - 8) + '" font-size="9" fill="#c0392b">万円</text>';
-  // 棒（額面）
+  g += '<text x="' + (left + plotW + 4) + '" y="' + (base - mh - 8) + '" font-size="9" fill="#17375e">年・万円</text>';
+  // 棒＝月収の内訳（下：手取り月額／上：引かれる額・月）
   YEARS.forEach((y, i) => {
     const r = byYear[y];
     if (!r) return;
     const x = left + i * bw;
-    const fill = (y === selYear) ? '#f39800' : '#35619c';
-    g += '<rect x="' + (x + 0.5).toFixed(1) + '" y="' + Y(r[1]).toFixed(1) + '" width="' + (bw - 1).toFixed(1) + '" height="' + (base - Y(r[1])).toFixed(1) + '" fill="' + fill + '"><title>' + y + '年 額面 ' + man(r[1]) + '</title></rect>';
+    const takeM = r[7] / 10000;        // 手取り月額（万円）
+    const dedM = r[5] / 12 / 10000;    // 引かれる額・月（万円）
+    const grossM = r[1] / 12 / 10000;  // 月収総額（万円）
+    g += '<rect x="' + (x + 0.5).toFixed(1) + '" y="' + YM(takeM).toFixed(1) + '" width="' + (bw - 1).toFixed(1) + '" height="' + (base - YM(takeM)).toFixed(1) + '" fill="#35619c"><title>' + y + '年 手取り月 ' + fmt(r[7]) + '円</title></rect>';
+    g += '<rect x="' + (x + 0.5).toFixed(1) + '" y="' + YM(grossM).toFixed(1) + '" width="' + (bw - 1).toFixed(1) + '" height="' + (YM(takeM) - YM(grossM)).toFixed(1) + '" fill="#c0392b"><title>' + y + '年 引かれる額 月 ' + man(r[5] / 12) + '</title></rect>';
+    if (y === selYear) {
+      g += '<rect x="' + (x + 0.5).toFixed(1) + '" y="' + YM(grossM).toFixed(1) + '" width="' + (bw - 1).toFixed(1) + '" height="' + (base - YM(grossM)).toFixed(1) + '" fill="none" stroke="#f39800" stroke-width="2"><title>選択中の年</title></rect>';
+    }
   });
-  // 折れ線2本（手取り=6は左目盛り、引かれる総額=5は右目盛りで大きく見せる）
-  function line(idx, color, label, yfun, width){
-    const pts = [];
-    YEARS.forEach((y, i) => {
-      const r = byYear[y];
-      if (r) pts.push((left + i * bw + bw / 2).toFixed(1) + ',' + yfun(r[idx]).toFixed(1));
-    });
-    if (pts.length > 1) g += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="' + width + '" stroke-linejoin="round"><title>' + label + '</title></polyline>';
-    return pts;
-  }
-  line(6, '#2e8b57', '手取り年額', Y, 2.5);
-  const dedPts = line(5, '#c0392b', '引かれる総額', YD, 4);
-  // 引かれる総額の始点・終点に値ラベル
+  // 引かれる額（月）の始点・終点ラベル
   const dedRows = YEARS.map(y => byYear[y]).filter(Boolean);
   if (dedRows.length > 1) {
     const f = dedRows[0], l = dedRows[dedRows.length - 1];
     const fi = YEARS.indexOf(f[0]), li = YEARS.indexOf(l[0]);
     const fx = left + fi * bw + bw / 2, lx = left + li * bw + bw / 2;
-    g += '<circle cx="' + fx.toFixed(1) + '" cy="' + YD(f[5]).toFixed(1) + '" r="3.5" fill="#c0392b"/>';
-    g += '<circle cx="' + lx.toFixed(1) + '" cy="' + YD(l[5]).toFixed(1) + '" r="3.5" fill="#c0392b"/>';
-    g += '<text x="' + fx.toFixed(1) + '" y="' + (YD(f[5]) + 18).toFixed(1) + '" font-size="11" font-weight="700" fill="#c0392b" style="paint-order:stroke;stroke:#fff;stroke-width:3.5">' + man(f[5]) + '</text>';
-    g += '<text x="' + lx.toFixed(1) + '" y="' + (YD(l[5]) - 8).toFixed(1) + '" font-size="11" font-weight="700" fill="#c0392b" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:3.5">' + man(l[5]) + '</text>';
+    g += '<text x="' + fx.toFixed(1) + '" y="' + (YM(f[1] / 12 / 10000) - 6).toFixed(1) + '" font-size="11" font-weight="700" fill="#c0392b" style="paint-order:stroke;stroke:#fff;stroke-width:3.5">月' + man(f[5] / 12) + '</text>';
+    g += '<text x="' + lx.toFixed(1) + '" y="' + (YM(l[1] / 12 / 10000) - 6).toFixed(1) + '" font-size="11" font-weight="700" fill="#c0392b" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:3.5">月' + man(l[5] / 12) + '</text>';
   }
-  // 額面ピーク表示
-  const peak = rows.reduce((a, b) => b[1] > a[1] ? b : a, rows[0]);
-  g += '<text x="' + left + '" y="14" font-size="10.5" font-weight="700" fill="#17375e">額面ピーク ' + peak[0] + '年 ' + man(peak[1]) + '</text>';
+  // 折れ線2本＝年収（額面・手取り、右目盛り）
+  function line(idx, color, label, width){
+    const pts = [];
+    YEARS.forEach((y, i) => {
+      const r = byYear[y];
+      if (r) pts.push((left + i * bw + bw / 2).toFixed(1) + ',' + Y(r[idx]).toFixed(1));
+    });
+    if (pts.length > 1) g += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="' + width + '" stroke-linejoin="round"><title>' + label + '</title></polyline>';
+  }
+  line(1, '#17375e', '額面年収', 2.5);
+  line(6, '#2e8b57', '手取り年収', 2.5);
   g += '<line x1="' + left + '" y1="' + base + '" x2="' + (left + plotW) + '" y2="' + base + '" stroke="#ccc"/>';
   g += '<text x="' + left + '" y="' + (base + 16) + '" font-size="9.5" fill="#888">1999年</text>';
   g += '<text x="' + (left + plotW) + '" y="' + (base + 16) + '" font-size="9.5" fill="#888" text-anchor="end">2025年</text>';
@@ -163,9 +166,10 @@ function drawChart(){
   document.getElementById('chart').innerHTML = g;
   const first = rows[0], last = rows[rows.length - 1];
   document.getElementById('chartcap').textContent =
-    age + '：' + first[0] + '年 → ' + last[0] + '年で、額面 ' + man(first[1]) + ' → ' + man(last[1]) +
-    '、手取り月額 ' + fmt(first[7]) + '円 → ' + fmt(last[7]) + '円、引かれる総額 ' + man(first[5]) + ' → ' + man(last[5]) + '。' +
-    '（オレンジの棒は「くわしく見る年」で選んだ年）';
+    age + '：' + first[0] + '年 → ' + last[0] + '年で、額面年収 ' + man(first[1]) + ' → ' + man(last[1]) +
+    '、手取り年収 ' + man(first[6]) + ' → ' + man(last[6]) +
+    '。月の手取りは ' + fmt(first[7]) + '円 → ' + fmt(last[7]) + '円、月収から引かれる額は ' + man(first[5] / 12) + ' → ' + man(last[5] / 12) + '。' +
+    '（オレンジの枠は「くわしく見る年」で選んだ年）';
 }
 function renderDetail(){
   const age = ageSel.value;
