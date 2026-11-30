@@ -90,6 +90,11 @@ const POP = {"1947":17077000,"1948":17209000,"1949":17155000,"1950":17268000,"19
 const sel = document.getElementById('year');
 D.years.forEach(y => { const o = document.createElement('option'); o.value = y; o.textContent = y + '年（' + D.wareki[y] + '）'; sel.appendChild(o); });
 sel.value = '2024';
+  const lo = sel.querySelector('option[value="2024"]');
+  if (lo) { lo.style.color = '#e07b00'; lo.style.fontWeight = '700'; }
+  const paintSel = () => { sel.style.color = sel.value === '2024' ? '#e07b00' : ''; sel.style.fontWeight = sel.value === '2024' ? '700' : ''; };
+  sel.addEventListener('change', paintSel);
+  paintSel();
 function fmt(n){ return n.toLocaleString('ja-JP'); }
 function render(){
   const y = sel.value;
