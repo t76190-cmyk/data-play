@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>単独世帯データ ― 一人で暮らす人の数（仮タイトル）</title>
+<style>
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; background:#f4f1ea; color:#1d2733; }
+  .wrap{ max-width:760px; margin:0 auto; padding:20px 16px 40px; }
+  h1{ font-size:25px; margin:6px 0 4px; }
+  .q{ font-size:15.5px; line-height:1.75; color:#33404e; }
+  .q b{ color:#b3541e; }
+  .yearsel{ margin:14px 0 2px; font-size:15px; }
+  select{ font-size:17px; font-weight:700; padding:8px 10px; border-radius:10px; border:2px solid #35619c; background:#fff; color:#1d2733; }
+  .cards{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 6px; }
+  .card{ background:#fff; border-radius:14px; padding:14px; box-shadow:0 1px 4px rgba(30,40,60,.08); }
+  .card .k{ font-size:13px; color:#5a6672; font-weight:700; }
+  .card .v{ font-size:31px; font-weight:900; margin:4px 0 2px; }
+  .card .v small{ font-size:16px; }
+  .card .s{ font-size:12.5px; color:#5a6672; line-height:1.6; }
+  section{ background:#fff; border-radius:14px; padding:16px; margin:14px 0; box-shadow:0 1px 4px rgba(30,40,60,.08); }
+  h2{ font-size:19px; margin:2px 0 10px; }
+  .sub{ font-size:13px; color:#5a6672; margin:-4px 0 10px; line-height:1.7; }
+  .band{ margin:12px 0; }
+  .band .bt{ font-size:15px; font-weight:900; }
+  .band .bt span{ font-weight:400; font-size:12.5px; color:#5a6672; margin-left:6px; }
+  .row{ display:flex; align-items:center; gap:8px; margin:5px 0; }
+  .row .who{ width:34px; font-size:13.5px; flex:none; }
+  .track{ flex:1; background:#ece7db; border-radius:6px; height:22px; overflow:hidden; display:flex; }
+  .fill{ height:100%; }
+  .val{ font-size:19px; font-weight:900; width:74px; flex:none; }
+  .read{ font-size:14.5px; line-height:1.85; background:#fdf6ec; border-left:4px solid #f39800; padding:10px 12px; border-radius:0 10px 10px 0; margin-top:12px; }
+  .age1{ display:flex; align-items:center; gap:8px; margin:7px 0; }
+  .age1 .a{ font-size:14.5px; font-weight:900; width:64px; flex:none; }
+  .age1 .g{ flex:1; display:flex; align-items:center; gap:5px; }
+  .age1 .s{ font-size:11px; color:#5a6672; width:14px; flex:none; }
+  .stack{ flex:1; display:flex; height:19px; border-radius:6px; overflow:hidden; background:#ece7db; }
+  .seg{ height:100%; font-size:10.5px; color:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; white-space:nowrap; }
+  .legend{ font-size:12px; color:#5a6672; margin:2px 0 6px; line-height:1.9; }
+  .legend i{ display:inline-block; width:11px; height:11px; border-radius:3px; margin:0 3px 0 8px; vertical-align:-1px; }
+  footer{ font-size:12.5px; color:#5a6672; line-height:1.8; margin-top:16px; }
+  a{ color:#35619c; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>単独世帯データ</h1>
+  <div class="q" id="lead"></div>
+  <div class="yearsel">調査年：<select id="yearsel">
+    <option value="2025" selected>2025年（令和7年国勢調査）</option>
+    <option value="2020">2020年（令和2年国勢調査）</option>
+  </select></div>
+
+  <div class="cards">
+    <div class="card"><div class="k">一人暮らしの人数</div><div class="v" id="c-total"></div><div class="s" id="c-total-s"></div></div>
+    <div class="card"><div class="k">65歳以上の一人暮らし</div><div class="v" id="c-65"></div><div class="s" id="c-65-s"></div></div>
+    <div class="card"><div class="k">有配偶なのに一人暮らし</div><div class="v" id="c-spo"></div><div class="s">配偶者はいるが単独世帯の人。単身赴任、配偶者の入院・施設入所、別居など。配偶関係の表では「結婚している人」にしか見えない。</div></div>
+    <div class="card"><div class="k">一人暮らし率のピーク</div><div class="v" id="c-peak"></div><div class="s" id="c-peak-s"></div></div>
+  </div>
+
+  <section>
+    <h2>年齢別・男女別の一人暮らし率（<span class="yr"></span>）</h2>
+    <div class="sub">率は、その年齢・性別の人口のうち単独世帯で暮らす人の割合。人数は単独世帯人員。</div>
+    <div id="bands"></div>
+    <div class="read" id="bandread"></div>
+  </section>
+
+  <section>
+    <h2>一人暮らしの中身 ― 配偶関係別（<span class="yr"></span>）</h2>
+    <div class="sub">単独世帯で暮らす人を、配偶関係（未婚・有配偶・死別・離別）で分けた構成比。</div>
+    <div class="legend">凡例：<i style="background:#f39800"></i>未婚<i style="background:#43a06a"></i>有配偶<i style="background:#9aa5b1"></i>死別<i style="background:#c0504d"></i>離別</div>
+    <div id="comps"></div>
+    <div class="read" id="compread"></div>
+  </section>
+
+  <footer>
+    出典：総務省統計局「令和2年国勢調査 人口等基本集計」第7-2表（男女・年齢（5歳階級）・配偶関係・世帯の種類別世帯人員、原数）、「令和7年国勢調査 人口等基本集計」第7-2表（不詳補完値、2026年9月29日公表）。一人暮らし率は単独世帯人員をその年齢・性別の総人口で割ったもの。配偶関係別の構成比は、2020年は配偶関係「不詳」（単独世帯人員の約1割）を除いて算出。データ遊びの1ページ。
+  </footer>
+</div>
+
+<script>
+var DATA = {"2025": {"bands": [{"band": "15～19歳", "mRate": 7.9, "fRate": 7.1, "mSolo": 224844, "fSolo": 190106, "mComp": [222871, 1587, 84, 302], "fComp": [189191, 606, 150, 159]}, {"band": "20～24歳", "mRate": 37.9, "fRate": 33.5, "mSolo": 1205452, "fSolo": 1022635, "mComp": [1193739, 8279, 699, 2735], "fComp": [1012727, 6941, 996, 1971]}, {"band": "25～29歳", "mRate": 41.5, "fRate": 32.9, "mSolo": 1380625, "fSolo": 1043640, "mComp": [1319891, 43916, 758, 16060], "fComp": [1000847, 30779, 948, 11066]}, {"band": "30～34歳", "mRate": 30.6, "fRate": 21.4, "mSolo": 1001562, "fSolo": 666899, "mComp": [891895, 69096, 896, 39675], "fComp": [607704, 33532, 1234, 24429]}, {"band": "35～39歳", "mRate": 23.6, "fRate": 14.8, "mSolo": 807437, "fSolo": 485236, "mComp": [672410, 70182, 1379, 63466], "fComp": [425148, 26228, 2153, 31707]}, {"band": "40～44歳", "mRate": 20.0, "fRate": 11.6, "mSolo": 759207, "fSolo": 425881, "mComp": [583517, 78583, 2473, 94634], "fComp": [351871, 22273, 4382, 47355]}, {"band": "45～49歳", "mRate": 19.2, "fRate": 11.4, "mSolo": 820272, "fSolo": 474227, "mComp": [572450, 107030, 5562, 135230], "fComp": [339048, 30201, 12024, 92954]}, {"band": "50～54歳", "mRate": 21.0, "fRate": 13.6, "mSolo": 1038281, "fSolo": 659187, "mComp": [664979, 158406, 13696, 201200], "fComp": [372088, 60416, 33321, 193362]}, {"band": "55～59歳", "mRate": 23.3, "fRate": 16.6, "mSolo": 1009739, "fSolo": 714534, "mComp": [601858, 159353, 25263, 223265], "fComp": [320774, 78399, 66532, 248829]}, {"band": "60～64歳", "mRate": 23.3, "fRate": 18.0, "mSolo": 900699, "fSolo": 705906, "mComp": [505379, 116754, 42789, 235777], "fComp": [252610, 68788, 121146, 263362]}, {"band": "65～69歳", "mRate": 22.0, "fRate": 18.8, "mSolo": 775172, "fSolo": 695492, "mComp": [408207, 75809, 70674, 220482], "fComp": [189749, 48202, 218011, 239530]}, {"band": "70～74歳", "mRate": 20.5, "fRate": 21.1, "mSolo": 756085, "fSolo": 861765, "mComp": [355388, 60210, 130740, 209747], "fComp": [164240, 39472, 420781, 237272]}, {"band": "75～79歳", "mRate": 17.9, "fRate": 25.7, "mSolo": 678839, "fSolo": 1173405, "mComp": [240031, 52416, 209280, 177112], "fComp": [157567, 39444, 748792, 227602]}, {"band": "80～84歳", "mRate": 15.5, "fRate": 30.9, "mSolo": 384236, "fSolo": 1081864, "mComp": [75985, 32671, 201302, 74278], "fComp": [91155, 29204, 844083, 117422]}, {"band": "85歳以上", "mRate": 17.3, "fRate": 29.6, "mSolo": 386785, "fSolo": 1358950, "mComp": [29629, 39829, 284500, 32827], "fComp": [75057, 28682, 1184153, 71058]}], "lead": "一人で暮らす人は<b>2,369万人</b>（2025年）。5年前から254万人増えた。「未婚かどうか」ではなく「一人で暮らしているか」で見た、暮らしの実態のほうの数字。", "total": "2,369<small>万人</small>", "totalS": "男性1,213万人・女性1,156万人。", "c65": "815<small>万人</small>", "c65s": "女性517万人・男性298万人。65歳以上の一人暮らしは女性が男性の1.7倍。", "spo": "162<small>万人</small>", "peak": "41.5<small>％</small>", "peakS": "男性25～29歳。女性のピークは80～84歳の30.9％。", "bandread": "男性の山は20代（25～29歳で41.5％）。そこから下がり、50代でまた21％台に戻る二山型。女性は40代で底（11.4％）を打ってから上がり続け、70代前半で男性を逆転し、80～84歳で30.9％になる。未婚率の「綺麗に下がる曲線」とは全然違う形をしている。", "compread": "若い一人暮らしは未婚がほとんど（25～29歳の男性で95.6％）。高齢女性の一人暮らしは死別が中心（80～84歳で78.0％）。そして有配偶のまま一人暮らしの人が162万人いる。"}, "2020": {"bands": [{"band": "15～19歳", "mRate": 5.6, "fRate": 4.6, "mSolo": 161138, "fSolo": 126485, "mComp": [143036, 1113, 53, 124], "fComp": [114025, 386, 83, 72]}, {"band": "20～24歳", "mRate": 30.8, "fRate": 26.1, "mSolo": 929657, "fSolo": 760895, "mComp": [713314, 3680, 165, 1449], "fComp": [600778, 3006, 332, 920]}, {"band": "25～29歳", "mRate": 34.3, "fRate": 24.8, "mSolo": 1054783, "fSolo": 732121, "mComp": [715185, 19371, 215, 8349], "fComp": [527432, 15623, 384, 5598]}, {"band": "30～34歳", "mRate": 23.6, "fRate": 15.1, "mSolo": 777928, "fSolo": 479906, "mComp": [470659, 34309, 373, 23519], "fComp": [321696, 20164, 632, 13430]}, {"band": "35～39歳", "mRate": 18.0, "fRate": 10.2, "mSolo": 666019, "fSolo": 370170, "mComp": [365103, 38213, 809, 42074], "fComp": [239862, 15002, 1383, 19614]}, {"band": "40～44歳", "mRate": 16.1, "fRate": 8.7, "mSolo": 674340, "fSolo": 355511, "mComp": [347284, 55070, 1769, 65419], "fComp": [218650, 15055, 3779, 35515]}, {"band": "45～49歳", "mRate": 17.1, "fRate": 9.4, "mSolo": 830740, "fSolo": 448288, "mComp": [404122, 93999, 4454, 105217], "fComp": [239327, 25142, 10822, 82412]}, {"band": "50～54歳", "mRate": 18.9, "fRate": 11.2, "mSolo": 807438, "fSolo": 476502, "mComp": [365011, 118667, 8415, 124312], "fComp": [207476, 42098, 23681, 123701]}, {"band": "55～59歳", "mRate": 19.2, "fRate": 12.6, "mSolo": 740353, "fSolo": 493412, "mComp": [322682, 117295, 16698, 140266], "fComp": [168291, 54332, 51940, 155770]}, {"band": "60～64歳", "mRate": 18.1, "fRate": 13.4, "mSolo": 651007, "fSolo": 494812, "mComp": [289665, 72791, 32218, 148292], "fComp": [134631, 41555, 105613, 163061]}, {"band": "65～69歳", "mRate": 17.7, "fRate": 15.4, "mSolo": 690959, "fSolo": 640136, "mComp": [296670, 50258, 69471, 168597], "fComp": [130019, 33332, 231721, 190194]}, {"band": "70～74歳", "mRate": 15.8, "fRate": 19.1, "mSolo": 669710, "fSolo": 908293, "mComp": [225799, 43756, 126819, 167869], "fComp": [136891, 32459, 457200, 203302]}, {"band": "75～79歳", "mRate": 12.9, "fRate": 23.8, "mSolo": 399236, "fSolo": 915179, "mComp": [81273, 25909, 140383, 85537], "fComp": [88692, 24042, 597283, 120785]}, {"band": "80～84歳", "mRate": 12.3, "fRate": 28.6, "mSolo": 270835, "fSolo": 888137, "mComp": [28885, 20414, 141785, 38004], "fComp": [56213, 20722, 660124, 63295]}, {"band": "85歳以上", "mRate": 14.6, "fRate": 25.6, "mSolo": 277431, "fSolo": 1056890, "mComp": [11612, 26715, 191347, 14817], "fComp": [51656, 18595, 838662, 40034]}], "lead": "一人で暮らす人は<b>2,115万人</b>（2020年）。「未婚かどうか」ではなく「一人で暮らしているか」で見た、暮らしの実態のほうの数字。", "total": "2,115<small>万人</small>", "totalS": "男性1,094万人・女性1,021万人。", "c65": "672<small>万人</small>", "c65s": "女性441万人・男性231万人。", "spo": "108<small>万人</small>", "peak": "34.3<small>％</small>", "peakS": "男性25～29歳。女性のピークは80～84歳の28.6％。", "bandread": "男性の山は20代（25～29歳で34.3％）。女性は40代で底（8.7％）を打ち、70代前半で男性を逆転、80～84歳で28.6％まで上がる。未婚率の「綺麗に下がる曲線」とは全然違う形をしている。", "compread": "若い一人暮らしは未婚がほとんど（25～29歳の男性で96.2％）。高齢女性の一人暮らしは死別が中心（80～84歳で82.5％）。そして有配偶のまま一人暮らしの人が108万人いる。"}};
+var state = { year: '2025' };
+var COMP_COLS = ['#f39800', '#43a06a', '#9aa5b1', '#c0504d'];
+function bar(who, rate, solo, color) {
+  return '<div class="row"><div class="who">' + who + '</div><div class="track"><div class="fill" style="width:' + rate + '%;background:' + color + '"></div></div><div class="val">' + rate.toFixed(1) + '％</div></div>';
+}
+function stack(sex, comp) {
+  var sum = comp.reduce(function (a, b) { return a + b; }, 0);
+  var segs = comp.map(function (v, i) {
+    var p = sum ? v / sum * 100 : 0;
+    return '<div class="seg" style="width:' + p + '%;background:' + COMP_COLS[i] + '">' + (p >= 9 ? p.toFixed(1) : '') + '</div>';
+  }).join('');
+  return '<div class="g"><div class="s">' + sex + '</div><div class="stack">' + segs + '</div></div>';
+}
+function man(n) { return (n / 10000).toFixed(1) + '万'; }
+function render() {
+  var d = DATA[state.year];
+  document.getElementById('lead').innerHTML = d.lead;
+  document.getElementById('c-total').innerHTML = d.total;
+  document.getElementById('c-total-s').textContent = d.totalS;
+  document.getElementById('c-65').innerHTML = d.c65;
+  document.getElementById('c-65-s').textContent = d.c65s;
+  document.getElementById('c-spo').innerHTML = d.spo;
+  document.getElementById('c-peak').innerHTML = d.peak;
+  document.getElementById('c-peak-s').textContent = d.peakS;
+  document.querySelectorAll('.yr').forEach(function (e) { e.textContent = state.year + '年'; });
+  var bh = '', ch = '';
+  d.bands.forEach(function (b) {
+    bh += '<div class="band"><div class="bt">' + b.band + '<span>一人暮らし 男' + man(b.mSolo) + '人・女' + man(b.fSolo) + '人</span></div>' + bar('男性', b.mRate, b.mSolo, '#35619c') + bar('女性', b.fRate, b.fSolo, '#f39800') + '</div>';
+    ch += '<div class="age1"><div class="a">' + b.band + '</div>' + stack('男', b.mComp) + stack('女', b.fComp) + '</div>';
+  });
+  document.getElementById('bands').innerHTML = bh;
+  document.getElementById('bandread').textContent = d.bandread;
+  document.getElementById('comps').innerHTML = ch;
+  document.getElementById('compread').textContent = d.compread;
+}
+document.getElementById('yearsel').addEventListener('change', function (e) { state.year = e.target.value; render(); });
+render();
+</script>
+</body>
+</html>
