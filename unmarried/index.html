@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>未婚率データ ― 男女差はどこから来るか（仮タイトル）</title>
+<style>
+  :root{ --ink:#1c2733; --accent:#f39800; --teal:#008E87; --red:#d33; --line:#d8dee4; --bg:#f6f7f5; --card:#fff; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap{ max-width:680px; margin:0 auto; padding:20px 16px 56px; }
+  h1{ font-size:27px; margin:6px 0 4px; line-height:1.4; }
+  .q{ font-size:17px; font-weight:700; line-height:1.7; margin:0 0 18px; }
+  .cards{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .card .label{ font-size:13px; color:#5a6672; line-height:1.6; }
+  .card .num{ font-size:30px; font-weight:900; line-height:1.25; }
+  .card .num small{ font-size:16px; font-weight:700; }
+  .card .sub{ font-size:13px; line-height:1.6; }
+  section{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:16px; }
+  section h2{ font-size:19px; margin:0 0 10px; }
+  .ubar{ margin:12px 0; }
+  .ubar .t{ font-size:14px; font-weight:700; margin-bottom:5px; }
+  .urow{ display:flex; align-items:center; gap:8px; margin:3px 0; }
+  .urow .y{ font-size:12px; color:#5a6672; width:44px; flex:none; }
+  .track{ flex:1; background:#eef0ee; border-radius:6px; height:24px; position:relative; }
+  .fill{ height:100%; border-radius:6px; }
+  .urow .v{ font-size:17px; font-weight:900; width:74px; flex:none; }
+  table.crime{ width:100%; border-collapse:collapse; font-size:14px; }
+  table.crime th, table.crime td{ padding:7px 6px; border-bottom:1px solid var(--line); text-align:right; }
+  table.crime th:first-child, table.crime td:first-child{ text-align:left; }
+  table.crime td.n{ font-weight:900; font-size:16px; }
+  .read{ font-size:15.5px; line-height:2; }
+  .read b{ background:linear-gradient(transparent 62%, #ffe1a8 62%); }
+
+  .decades{ display:flex; gap:6px; overflow-x:auto; padding:4px 0 10px; -webkit-overflow-scrolling:touch; }
+  .decades button{ flex:none; padding:10px 14px; font-size:15px; font-weight:700; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink); cursor:pointer; }
+  .decades button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  .agerow{ margin:9px 0; }
+  .agerow .t{ font-size:14px; font-weight:700; margin-bottom:3px; }
+  .agerow .t span{ color:#8a94a6; font-weight:400; font-size:12px; }
+
+  .age1{ display:flex; align-items:center; gap:8px; margin:7px 0; }
+  .age1 .a{ font-size:15px; font-weight:900; width:42px; flex:none; }
+  .age1 .g{ flex:1; display:flex; align-items:center; gap:5px; }
+  .age1 .s{ font-size:11px; color:#5a6672; width:14px; flex:none; }
+  .age1 .track{ height:17px; }
+  .age1 .v{ font-size:15px; font-weight:900; width:56px; flex:none; }
+  footer{ font-size:12.5px; color:#5a6672; line-height:1.9; margin-top:20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>未婚率データ（仮タイトル）</h1>
+<p class="q">男性30～34歳の未婚率は51.8％、女性は38.5％。同じ年齢で13ポイントの差。この差は、どこから来るか。</p>
+
+<div class="cards">
+  <div class="card"><div class="label">生涯未婚率（50歳時・2020年）</div><div class="num">男 28.25<small>％</small>／女 17.81<small>％</small></div><div class="sub">差は約10ポイント。2000年は男12.6％・女5.8％だった</div></div>
+  <div class="card"><div class="label">未婚男女比（30～34歳・2020年）</div><div class="num">140.5<small>人</small></div><div class="sub">未婚女性100人に対する未婚男性の数</div></div>
+  <div class="card"><div class="label">出生性比（2020年）</div><div class="num">105<small>人</small></div><div class="sub">女児100人あたり男児105人。男は最初から5％多い</div></div>
+  <div class="card"><div class="label">妻が年上の結婚（妻30～34歳・初婚・2025年）</div><div class="num">36.7<small>％</small></div><div class="sub">18,930組。年下の夫が3組に1組を超える</div></div>
+</div>
+
+
+<section>
+  <h2>年齢で見る（18〜80歳）</h2>
+  <div class="decades" id="decades"></div>
+  <div id="ageview"></div>
+  <p style="font-size:12.5px;color:#5a6672;line-height:1.8;margin:10px 0 0;">国勢調査2020・第4-1表（原数、不詳を除いて算出）。率は未婚率。未婚者数・人口は data/single_age_18_80.csv に収録。</p>
+</section>
+
+<section>
+  <h2>年齢別・男女別の未婚率（2020年）</h2>
+  <div id="agebars"></div>
+  <p class="read" style="font-size:14.5px;">2000年と比べると、30～34歳は男性 42.9％→51.8％、女性 26.6％→38.5％。35～39歳は男性 26.2％→38.5％、女性 13.9％→26.2％と、ほぼ倍になった。</p>
+</section>
+
+<section>
+  <h2>30～34歳を、1歳刻みで見る</h2>
+  <p style="font-size:14px;line-height:1.8;margin:0 0 4px;">帯の中でも、年齢で条件は変わる（2020年国勢調査・原数）。右端は「その年齢の未婚女性100人あたり、2～4歳上の未婚男性が何人いるか」。</p>
+  <table class="crime">
+    <tr><th>年齢</th><th>女性の人口</th><th>女性の未婚率</th><th>未婚女性</th><th>対向する未婚男性</th></tr>
+    <tr><td>30歳</td><td>60.6万人</td><td>42.8％</td><td>24.5万人</td><td class="n">112人</td></tr>
+    <tr><td>31歳</td><td>61.9万人</td><td>38.5％</td><td>22.6万人</td><td class="n">117人</td></tr>
+    <tr><td>32歳</td><td>63.8万人</td><td>35.0％</td><td>21.3万人</td><td class="n">120人</td></tr>
+    <tr><td>33歳</td><td>65.7万人</td><td>31.9％</td><td>20.0万人</td><td class="n">124人</td></tr>
+    <tr><td>34歳</td><td>66.7万人</td><td>29.1％</td><td>18.6万人</td><td class="n">129人</td></tr>
+  </table>
+  <p class="read" style="font-size:14.5px;">年齢が上がるほど未婚女性は減るのに、上の年齢の未婚男性は厚く残る。帯の中では、上の年齢ほど「選ぶ側」の条件が強い。女性の未婚率が5割を切るのは29歳（48.4％）。</p>
+</section>
+
+<section>
+  <h2>差は、どこから来るか</h2>
+  <p class="read">
+    理由は3つ。①<b>タイミングのズレ</b> ― 男性35～39歳の未婚率38.5％は、女性30～34歳とまったく同じ。男のカーブは女の5年遅れ。②<b>出生性比105</b> ― 全員が結婚しても、男の5％は構造的に余る。③<b>下の世代ほど小さい椅子取り</b> ― 男は下の年次の女性と、女は上の年次の男性と消えていくため、帯の中では女が早く減る。<br>
+    歳の差婚はむしろ縮んでいる（初婚の平均年齢差は1995年2.2歳 → 2024年1.3歳、夫が年上は51.7％）。国際結婚は全婚姻の3.9％で、男女どちらの方向もほぼ均衡。差を埋める量ではない。<br>
+    10ポイントの差は「死んだ」分でもない。50歳までの生存は男性も約95％ある。差は、生きて未婚のまま残った分である。
+  </p>
+</section>
+
+<section>
+  <h2>歳の差婚の実像（2025年・夫妻とも初婚）</h2>
+  <table class="crime">
+    <tr><th>妻の年齢</th><th>件数</th><th>夫年上</th><th>同年齢</th><th>妻年上</th><th>平均差</th></tr>
+    <tr><td>20～24歳</td><td>37,842</td><td class="n">60.4％</td><td>27.5％</td><td>12.2％</td><td>+2.27歳</td></tr>
+    <tr><td>25～29歳</td><td>107,982</td><td class="n">50.5％</td><td>26.7％</td><td>22.8％</td><td>+1.37歳</td></tr>
+    <tr><td>30～34歳</td><td>51,573</td><td class="n">46.1％</td><td>17.2％</td><td>36.7％</td><td>+0.80歳</td></tr>
+    <tr><td>35～39歳</td><td>19,123</td><td class="n">47.7％</td><td>12.8％</td><td>39.4％</td><td>+0.49歳</td></tr>
+    <tr><td>40～44歳</td><td>5,897</td><td class="n">49.0％</td><td>11.4％</td><td>39.6％</td><td>+0.38歳</td></tr>
+  </table>
+  <p class="read" style="font-size:14.5px;">歳の差婚の比率が一番高いのは妻20～24歳。30～34歳は年齢差が一番「溶ける」帯で、妻が年下の夫をさらう形（18,930組）が、夫30～34歳×妻25～29歳（22,037組）とほぼ対称になっている。未婚男性は上の年齢に積もっているのに、成立は横で起きる。</p>
+</section>
+
+<footer>
+  出典：総務省「令和2年国勢調査」（未婚率は国立社会保障・人口問題研究所「人口統計資料集（2024年版）」掲載値＝不詳補完ベース。人口と単歳は第4-1表・原数から算出のため、率は数％異なる）／内閣府「令和7年版 男女共同参画白書」（未婚男女比）／厚生労働省「人口動態統計」2024年確定数（平均初婚年齢・年齢差・国際結婚）および2025年 中巻第5表（妻・夫の各歳クロス表から集計）／厚生労働省「簡易生命表」（生存率）。<br>
+  データ：data/ フォルダにCSVを同梱（unmarried_by_age.csv、population_by_age.csv、single_age_28_39.csv、age_gap_2025.csv）。
+</footer>
+
+</div>
+
+<script>
+  var AGE = [
+    ['20～24歳', 95.7, 93.0, '301.8万', '291.3万'],
+    ['25～29歳', 76.4, 65.8, '307.4万', '295.8万'],
+    ['30～34歳', 51.8, 38.5, '329.7万', '318.8万'],
+    ['35～39歳', 38.5, 26.2, '369.7万', '361.5万'],
+    ['40～44歳', 32.2, 21.3, '418.9万', '410.2万'],
+    ['45～49歳', 29.9, 19.2, '486.3万', '478.7万'],
+    ['50～54歳', 26.6, 16.5, '427.7万', '426.3万']
+  ];
+  function row(label, val, color) {
+    return '<div class="urow"><div class="y">' + label + '</div><div class="track"><div class="fill" style="width:' + val + '%;background:' + color + '"></div></div><div class="v">' + val.toFixed(1) + '％</div></div>';
+  }
+  document.getElementById('agebars').innerHTML = AGE.map(function (g) {
+    return '<div class="ubar"><div class="t">' + g[0] + ' <span style="color:#8a94a6;font-weight:400;font-size:12px;">人口 男' + g[3] + '・女' + g[4] + '</span></div>' + row('男性', g[1], '#35619c') + row('女性', g[2], '#f39800') + '</div>';
+  }).join('');
+</script>
+
+
+<script>
+  var AGES = {"18": {"m": [590473, 583863, 99.6], "f": [560916, 554786, 99.5]}, "19": {"m": [591341, 574516, 99.2], "f": [567944, 552526, 98.9]}, "20": {"m": [599122, 568505, 98.7], "f": [577927, 547777, 97.8]}, "21": {"m": [595722, 552627, 97.6], "f": [578734, 532490, 96.0]}, "22": {"m": [607438, 542567, 96.0], "f": [586497, 516148, 93.4]}, "23": {"m": [607959, 515932, 93.6], "f": [586024, 486632, 89.7]}, "24": {"m": [607628, 489979, 90.1], "f": [584255, 454714, 84.4]}, "25": {"m": [616283, 467993, 85.2], "f": [594097, 425216, 77.5]}, "26": {"m": [617665, 437333, 79.4], "f": [594502, 384936, 69.9]}, "27": {"m": [608393, 396857, 72.9], "f": [584368, 337255, 61.9]}, "28": {"m": [617037, 369744, 66.6], "f": [592946, 303437, 54.7]}, "29": {"m": [614709, 337432, 60.5], "f": [591964, 270024, 48.4]}, "30": {"m": [627959, 316304, 55.2], "f": [606266, 245306, 42.8]}, "31": {"m": [639989, 298729, 50.8], "f": [618786, 226116, 38.5]}, "32": {"m": [661486, 286899, 47.0], "f": [638083, 212563, 35.0]}, "33": {"m": [678489, 275214, 43.8], "f": [657183, 200321, 31.9]}, "34": {"m": [689108, 263212, 41.0], "f": [667245, 186012, 29.1]}, "35": {"m": [712613, 255179, 38.4], "f": [695106, 179048, 26.8]}, "36": {"m": [737068, 248006, 36.0], "f": [719706, 172495, 24.9]}, "37": {"m": [746200, 239888, 34.3], "f": [730322, 164312, 23.4]}, "38": {"m": [746742, 230042, 32.8], "f": [732178, 156062, 22.1]}, "39": {"m": [754232, 224876, 31.6], "f": [737400, 151025, 21.2]}, "40": {"m": [787456, 226532, 30.5], "f": [770853, 151594, 20.4]}, "41": {"m": [807174, 225616, 29.5], "f": [789164, 150495, 19.7]}, "42": {"m": [836725, 229866, 29.0], "f": [820244, 153570, 19.4]}, "43": {"m": [858743, 231955, 28.5], "f": [840905, 154852, 19.0]}, "44": {"m": [899348, 240571, 28.1], "f": [880465, 158929, 18.6]}, "45": {"m": [934925, 247330, 27.8], "f": [917469, 162096, 18.2]}, "46": {"m": [987951, 256402, 27.3], "f": [968651, 167715, 17.9]}, "47": {"m": [1001876, 258777, 27.2], "f": [989261, 168470, 17.6]}, "48": {"m": [984614, 251253, 26.9], "f": [969591, 161426, 17.2]}, "49": {"m": [953624, 240524, 26.6], "f": [942331, 153901, 16.9]}, "50": {"m": [923018, 226856, 25.9], "f": [914413, 144567, 16.4]}, "51": {"m": [906390, 214855, 25.0], "f": [901504, 137550, 15.8]}, "52": {"m": [884012, 201777, 24.0], "f": [880203, 128260, 15.0]}, "53": {"m": [880302, 194054, 23.2], "f": [878653, 122718, 14.4]}, "54": {"m": [683281, 146836, 22.6], "f": [688075, 92929, 13.9]}, "55": {"m": [842548, 172702, 21.5], "f": [846742, 105873, 12.9]}, "56": {"m": [788824, 155137, 20.6], "f": [794086, 93726, 12.1]}, "57": {"m": [767258, 142724, 19.4], "f": [774759, 84937, 11.3]}, "58": {"m": [741565, 131878, 18.5], "f": [750382, 76145, 10.4]}, "59": {"m": [725108, 123469, 17.7], "f": [736210, 69409, 9.7]}, "60": {"m": [726778, 118148, 16.9], "f": [742894, 65191, 9.0]}, "61": {"m": [738473, 114833, 16.1], "f": [756022, 62062, 8.4]}, "62": {"m": [713490, 106163, 15.4], "f": [736792, 56519, 7.8]}, "63": {"m": [691447, 98297, 14.7], "f": [716293, 51157, 7.3]}, "64": {"m": [722715, 98548, 14.1], "f": [752286, 50555, 6.9]}, "65": {"m": [741752, 97624, 13.6], "f": [774689, 49143, 6.5]}, "66": {"m": [736356, 92826, 13.0], "f": [775762, 46627, 6.1]}, "67": {"m": [773688, 93110, 12.4], "f": [825151, 47291, 5.9]}, "68": {"m": [809590, 91834, 11.7], "f": [870265, 47025, 5.5]}, "69": {"m": [848674, 90134, 11.0], "f": [919341, 48524, 5.4]}, "70": {"m": [898630, 87143, 10.0], "f": [987530, 49749, 5.2]}, "71": {"m": [974111, 83484, 8.8], "f": [1078410, 52797, 5.0]}, "72": {"m": [949118, 72585, 7.9], "f": [1065025, 51261, 4.9]}, "73": {"m": [888828, 58322, 6.8], "f": [1004558, 46976, 4.8]}, "74": {"m": [538599, 32392, 6.2], "f": [626986, 28016, 4.6]}, "75": {"m": [561533, 29575, 5.4], "f": [673299, 28900, 4.4]}, "76": {"m": [670027, 30318, 4.7], "f": [818265, 32062, 4.1]}, "77": {"m": [632854, 25946, 4.2], "f": [783717, 30264, 4.0]}, "78": {"m": [632702, 23366, 3.8], "f": [797760, 30000, 3.9]}, "79": {"m": [595744, 19772, 3.4], "f": [765027, 28351, 3.9]}, "80": {"m": [519332, 15226, 3.0], "f": [686726, 24406, 3.7]}};
+  var DECADES = [ ['10代', 18, 19], ['20代', 20, 29], ['30代', 30, 39], ['40代', 40, 49], ['50代', 50, 59], ['60代', 60, 69], ['70代', 70, 79], ['80歳', 80, 80] ];
+  function pair(sex, d, color) {
+    return '<div class="g"><div class="s">' + sex + '</div><div class="track"><div class="fill" style="width:' + d[2] + '%;background:' + color + '"></div></div><div class="v">' + d[2].toFixed(1) + '％</div></div>';
+  }
+  function showDecade(idx) {
+    var btns = document.querySelectorAll('#decades button');
+    btns.forEach(function (b, i) { b.classList.toggle('on', i === idx); });
+    var d = DECADES[idx], html = '';
+    for (var a = d[1]; a <= d[2]; a++) {
+      var row = AGES[String(a)];
+      html += '<div class="age1"><div class="a">' + a + '歳</div>' + pair('男', row.m, '#35619c') + pair('女', row.f, '#f39800') + '</div>';
+    }
+    document.getElementById('ageview').innerHTML = html;
+  }
+  document.getElementById('decades').innerHTML = DECADES.map(function (d, i) {
+    return '<button data-i="' + i + '">' + d[0] + '</button>';
+  }).join('');
+  document.querySelectorAll('#decades button').forEach(function (b) {
+    b.addEventListener('click', function () { showDecade(Number(b.dataset.i)); });
+  });
+  showDecade(2);
+</script>
+</body>
+</html>
