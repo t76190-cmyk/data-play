@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30〜34歳女児伝説 ― シールブーム分析</title>
+<style>
+  :root{ --ink:#1c2733; --accent:#f39800; --teal:#008E87; --red:#d33; --line:#d8dee4; --bg:#f6f7f5; --card:#fff; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap{ max-width:680px; margin:0 auto; padding:20px 16px 56px; }
+  h1{ font-size:27px; margin:6px 0 4px; line-height:1.4; }
+  .q{ font-size:17px; font-weight:700; line-height:1.7; margin:0 0 18px; }
+  .cards{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .card .label{ font-size:13px; color:#5a6672; line-height:1.6; }
+  .card .num{ font-size:30px; font-weight:900; line-height:1.25; }
+  .card .num small{ font-size:16px; font-weight:700; }
+  .card .sub{ font-size:13px; line-height:1.6; }
+  .down{ color:var(--red); } .up{ color:var(--teal); }
+  section{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:16px; }
+  section h2{ font-size:19px; margin:0 0 10px; }
+  select{ width:100%; padding:13px; font-size:17px; border:1px solid var(--line); border-radius:10px; background:#fff; margin-bottom:6px; }
+  .unit{ font-size:13px; color:#5a6672; margin:4px 0 8px; }
+  svg{ width:100%; height:auto; display:block; }
+  .covid-note{ font-size:13px; color:#8a6d00; background:#fdf6dd; border-radius:8px; padding:8px 10px; line-height:1.7; margin-top:8px; display:none; }
+  .ubar{ margin:12px 0; }
+  .ubar .t{ font-size:14px; font-weight:700; margin-bottom:5px; }
+  .urow{ display:flex; align-items:center; gap:8px; margin:3px 0; }
+  .urow .y{ font-size:12px; color:#5a6672; width:44px; flex:none; }
+  .track{ flex:1; background:#eef0ee; border-radius:6px; height:24px; position:relative; }
+  .fill{ height:100%; border-radius:6px; }
+  .fill.y2000{ background:#9fb6bd; } .fill.y2020{ background:var(--accent); }
+  .urow .v{ font-size:17px; font-weight:900; width:74px; flex:none; }
+  table.crime{ width:100%; border-collapse:collapse; font-size:14px; }
+  table.crime th, table.crime td{ padding:7px 6px; border-bottom:1px solid var(--line); text-align:right; }
+  table.crime th:first-child, table.crime td:first-child{ text-align:left; }
+  table.crime td.n{ font-weight:900; font-size:16px; }
+  .read{ font-size:15.5px; line-height:2; }
+  .read b{ background:linear-gradient(transparent 62%, #ffe1a8 62%); }
+  footer{ font-size:12.5px; color:#5a6672; line-height:1.9; margin-top:20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>30〜34歳女児伝説</h1>
+  <p class="q">問いはひとつ。シールは、ナゼ流行ったか。</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="label">子供の数（15歳未満）1995年 → 2026年</div>
+      <div class="num"><span style="white-space:nowrap;">2,003<small>万人</small></span><br>→ <span style="white-space:nowrap;">1,329<small>万人</small></span></div>
+      <div class="sub"><span class="down">0.66倍</span>。子供は3分の2に減った</div>
+    </div>
+    <div class="card">
+      <div class="label">トレカ市場 2015年度 → 2025年度</div>
+      <div class="num"><span style="white-space:nowrap;">961<small>億円</small></span> → <span style="white-space:nowrap;">3,384<small>億円</small></span></div>
+      <div class="sub"><span class="up">3.5倍</span>。子供が減ったのに、市場は3.5倍</div>
+    </div>
+    <div class="card">
+      <div class="label">ボンボンドロップシール 累計出荷</div>
+      <div class="num">1,500<small>万枚</small></div>
+      <div class="sub">2024年3月発売（クーリア）。ロフトのシール売上は2025年8月に前年比 <b>約260％</b></div>
+    </div>
+    <div class="card">
+      <div class="label">たまごっち 累計出荷（2025年8月）</div>
+      <div class="num">1<small>億個</small></div>
+      <div class="sub">発売は1996年。買っているのは当時の女児と、今の子供</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>流行りものの山を比べる</h2>
+    <select id="item">
+      <option value="children">子供の数（15歳未満人口）</option>
+      <option value="toreca">カードゲーム・トレカ市場</option>
+      <option value="pokeca">ポケモンカード（累計生産）</option>
+      <option value="tamagotchi">たまごっち（累計出荷）</option>
+      <option value="nuigurumi">ぬいぐるみ市場</option>
+      <option value="garakei">ガラケー（フィーチャーフォン出荷）</option>
+      <option value="crime">少年の刑法犯検挙人員</option>
+    </select>
+    <div class="unit" id="unit"></div>
+    <svg id="chart" viewBox="0 0 640 330" role="img"></svg>
+    <div class="covid-note" id="covidnote">※ 2020～2022年はコロナ期（巣ごもり特需）。伸びは差し引いて読む。</div>
+  </section>
+
+  <section>
+    <h2>同じ世代の裏側 ― ティーンの数字</h2>
+    <table class="crime">
+      <tr><th>年</th><th>刑法犯総数</th><th>窃盗</th><th>横領</th></tr>
+      <tr><td>1995</td><td class="n">149,137</td><td>99,076</td><td>―</td></tr>
+      <tr><td>2000</td><td class="n">152,813</td><td>92,743</td><td>―</td></tr>
+      <tr><td>2003</td><td class="n">165,943</td><td>95,960</td><td>42,157</td></tr>
+      <tr><td>2006</td><td class="n">131,604</td><td>74,582</td><td>33,687</td></tr>
+      <tr><td>2009</td><td class="n">108,311</td><td>66,810</td><td>―</td></tr>
+      <tr><td>2024</td><td class="n">29,675</td><td>15,469</td><td>1,976</td></tr>
+    </table>
+    <p style="font-size:13.5px;line-height:1.8;color:#5a6672;">横領のほぼ全ては遺失物等横領 ― 放置自転車に乗った件数。2003年、少年の刑法犯の4人に1人は「自転車」だった。たまごっちの世代の、もうひとつの顔。</p>
+  </section>
+
+  <section>
+    <h2>読み</h2>
+    <p class="read">
+      子供は <b>0.66倍</b> に減った。なのにトレカは <b>3.5倍</b>、ぬいぐるみは <b>3.2倍</b>、たまごっちは累計 <b>1億個</b> に届いた。<br>
+      差を埋めているのは、子供の数ではない。<b>当時の女児 ― いま30代になった平成女児</b>が、財布を持って戻ってきたこと。<br>
+      彼女たちはデコをやりたかったのに、ガラケーはスマホに変わって、デコる相手を失った（ガラケー出荷は2014年度1040万台 → 2025年度91万台）。<br>
+      行き場を失った「デコりたい」は、シールとトレカとぬいぐるみに移った。それが今の山の正体、というのがこのページの仮説。
+    </p>
+  </section>
+
+  <footer>
+    出典：総務省統計局「我が国のこどもの数」統計トピックスNo.148（国勢調査・人口推計）／バンダイ公式発表（たまごっち）／株式会社ポケモン公表値（ポケモンカード）／日本玩具協会（玩具市場）／MM総研（フィーチャーフォン出荷）／法務省「犯罪白書」資料3-3（少年の刑法犯）。ボンボンドロップシールは累計出荷1,500万枚（2025年12月末時点、クーリア）。推し活市場は約4.1兆円（推し活総研、2026年1月調査）。
+  </footer>
+</div>
+<script>
+  var DATA = {
+    children: { unit:'単位：万人（15歳未満人口）', covid:false, pts:[[1995,2003],[2000,1851],[2005,1759],[2010,1684],[2015,1595],[2020,1503],[2025,1366]] },
+    toreca:   { unit:'単位：億円（市場規模）', covid:false, pts:[[2015,961],[2025,3384]] },
+    pokeca:   { unit:'単位：億枚（累計生産・各年3月末）', covid:true, pts:[[2020,304],[2021,341],[2022,432],[2023,529],[2024,648],[2025,750],[2026,850]] },
+    tamagotchi:{ unit:'単位：万個（累計出荷）', covid:false, pts:[[1997,1000],[1999,4000],[2025,10000]] },
+    nuigurumi:{ unit:'単位：億円（市場規模）', covid:false, pts:[[2015,195],[2025,624]] },
+    garakei:  { unit:'単位：万台（年度出荷）', covid:false, pts:[[2014,1040],[2025,91]] },
+    crime:    { unit:'単位：人（少年による刑法犯 検挙人員）', covid:false, pts:[[1995,149137],[2000,152813],[2003,165943],[2006,131604],[2009,108311],[2015,48680],[2020,22552],[2024,29675]] }
+  };
+  var svg = document.getElementById('chart');
+  var sel = document.getElementById('item');
+  function fmt(v){ return v.toLocaleString('ja-JP'); }
+  function draw(){
+    var d = DATA[sel.value];
+    document.getElementById('unit').textContent = d.unit;
+    document.getElementById('covidnote').style.display = d.covid ? 'block' : 'none';
+    var max = Math.max.apply(null, d.pts.map(function(p){ return p[1]; }));
+    var W = 640, H = 330, base = 285, top = 46;
+    var n = d.pts.length;
+    var slot = W / n;
+    var bw = Math.min(86, slot * 0.58);
+    var out = '';
+    out += '<line x1="0" y1="' + base + '" x2="' + W + '" y2="' + base + '" stroke="#c8cfd4" stroke-width="2"/>';
+    d.pts.forEach(function(p, i){
+      var h = (base - top) * (p[1] / max);
+      var x = slot * i + (slot - bw) / 2;
+      var y = base - h;
+      var isCovid = d.covid && p[0] >= 2020 && p[0] <= 2022;
+      var fill = isCovid ? '#f7c873' : (sel.value === 'children' || sel.value === 'garakei' || sel.value === 'crime') ? '#7d9aa5' : '#f39800';
+      out += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="5" fill="' + fill + '"/>';
+      out += '<text x="' + (x + bw/2) + '" y="' + (y - 10) + '" text-anchor="middle" font-size="21" font-weight="900" fill="#1c2733">' + fmt(p[1]) + (isCovid ? '※' : '') + '</text>';
+      out += '<text x="' + (x + bw/2) + '" y="' + (base + 28) + '" text-anchor="middle" font-size="16" font-weight="700" fill="#5a6672">' + p[0] + '</text>';
+    });
+    svg.innerHTML = out;
+  }
+  sel.addEventListener('change', draw);
+  draw();
+
+</script>
+</body>
+</html>
