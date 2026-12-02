@@ -40,6 +40,7 @@
     <div class="selrow">
       <div class="box"><label for="ysel">年度</label><select id="ysel"></select></div>
       <div class="box"><label for="gsel">額面月収</label><select id="gsel"></select></div>
+    <div id="nyline" style="font-size:13.5px; color:#6b675c; margin:2px 0 10px;"></div>
       <div class="box"><label for="isel">品目</label><select id="isel">
         <option value="burger">NYダブルバーガー</option>
         <option value="gas">ガソリン</option>
@@ -53,7 +54,6 @@
       <div class="steps" id="iconnote" style="margin-top:0;"></div>
       <div class="steps" id="steps"></div>
       <div class="steps" id="wageline" style="color:#4a463c;"></div>
-      <div class="steps" id="nyline" style="color:#4a463c;"></div>
       <div class="cmp" id="cmp"></div>
       <div class="cmp" id="note2026" style="display:none; background:#fdecec;"></div>
     </div>
@@ -88,7 +88,7 @@ const years = Object.keys(D.prices).sort();
 const ysel = document.getElementById('ysel'), gsel = document.getElementById('gsel'), isel = document.getElementById('isel');
 years.slice().reverse().forEach(y => { const o = document.createElement('option'); o.value = y; o.textContent = y === '2026' ? '2026年（最新値）' : y + '年'; ysel.appendChild(o); });
 D.brackets.forEach(g => { const o = document.createElement('option'); o.value = g; o.textContent = '月収' + (g/10000) + '万円'; gsel.appendChild(o); });
-ysel.value = '2025'; gsel.value = '300000';
+ysel.value = '2026'; gsel.value = '300000';
 const fmt = n => n.toLocaleString('ja-JP');
 function countOf(r, item){ const p = D.prices[r.year]; return ITEMS[item].countOf(r.daily_yen / p.fx, p); }
 function refLines(r){
