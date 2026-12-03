@@ -104,10 +104,11 @@ let DATA=[], month='';
 const list=document.getElementById('list'), count=document.getElementById('count'), q=document.getElementById('q');
 Promise.all(['data-tokyo-09.json','data-tokyo-10.json','data-tokyo-11.json'].map(f=>fetch(f).then(r=>r.json()))).then(ds=>{DATA=ds.flat(); render();});
 function render(){
+  const REG={}; myList().forEach(m=>{if(m.no)REG[m.no]=m});
   const s=q.value.trim();
   const rows=DATA.filter(x=>(!month||x.date.startsWith(month))&&(!s||x.name.includes(s)||x.addr.includes(s)||x.city.includes(s))).slice(0,200);
   count.textContent='表示 '+rows.length+' 件（最大200件）';
-  list.innerHTML=rows.map(x=>'<div class="card"><h3>'+x.name+'</h3><div class="meta">'+x.kind+' ｜ 生まれた日：'+x.date+'<br>'+x.addr+'<br>法人番号：'+x.no+'<br><a href="'+(x.no==='1234567890123'?'sample.html':'https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo='+x.no)+'" target="_blank" rel="noopener">国税庁の公表ページ</a><br>ホームページ：'+(x.url?'<a href="'+x.url+'" target="_blank" rel="noopener">あり</a>':'まだ無い')+(x.checked?'（'+x.checked+'確認）':'')+'</div></div>').join('');
+  list.innerHTML=rows.map(x=>'<div class="card"><h3>'+x.name+'</h3><div class="meta">'+x.kind+' ｜ 生まれた日：'+x.date+'<br>'+x.addr+'<br>法人番号：'+x.no+'<br><a href="'+(x.no==='1234567890123'?'sample.html':'https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo='+x.no)+'" target="_blank" rel="noopener">国税庁の公表ページ</a><br>ホームページ：'+(x.url?'<a href="'+x.url+'" target="_blank" rel="noopener">あり</a>':(REG[x.no]?(REG[x.no].site?'<a href="'+REG[x.no].site+'" target="_blank" rel="noopener">あり（登録済み）</a>':'<a href="#mine">あり（登録ページ）</a>'):'まだ無い'))+(x.checked?'（'+x.checked+'確認）':'')+'</div></div>').join('');
 }
 q.addEventListener('input',render);
 const MINE='umaretate_mine_tokyo';
