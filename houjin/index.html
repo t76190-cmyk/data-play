@@ -56,7 +56,8 @@
     <label>内容（事業内容）</label><textarea id="r-body" rows="3" placeholder="何をしている会社か、簡単に"></textarea>
     <label>コメント（一言PR）</label><textarea id="r-comment" rows="2" placeholder="お客さまへの一言"></textarea>
     <label>写真（1枚）</label><input id="r-photo" type="file" accept="image/*">
-    <label>メールアドレス（連絡用・公開されません）</label><input id="r-mail" type="email" placeholder="info@example.co.jp">
+    <label>メールアドレス（任意）</label><input id="r-mail" type="email" placeholder="info@example.co.jp">
+    <label style="display:flex;align-items:center;gap:8px;font-size:15px;margin-top:8px"><input id="r-mailhide" type="checkbox" style="width:20px;height:20px">メールアドレスは非公開にする</label>
     <label>Facebookページ（任意）</label><input id="r-fb" type="url" placeholder="https://www.facebook.com/...">
     <label>LinkedInページ（任意）</label><input id="r-li" type="url" placeholder="https://www.linkedin.com/company/...">
     <label>法人口座（お取引口座、任意）</label><input id="r-bank" type="text" placeholder="○○銀行 ○○支店 普通 0000000 名義">
@@ -104,10 +105,10 @@ const MINE='umaretate_mine';
 function myList(){try{return JSON.parse(localStorage.getItem(MINE)||'[]')}catch(e){return[]}}
 function renderMine(){
   const ms=myList().filter(x=>x.board);
-  document.getElementById('mine').innerHTML=ms.map(x=>'<div class="card pr"><h3>'+x.name+'</h3>'+(x.photo?'<img src="'+x.photo+'" style="width:100%;border-radius:8px;margin:6px 0" alt="">':'')+'<div class="meta">業種：'+x.kind+'<br>'+x.body+'<br>コメント：'+x.comment+(x.fb?'<br><a href="'+x.fb+'" target="_blank" rel="noopener">Facebook</a>':'')+(x.li?' ／ <a href="'+x.li+'" target="_blank" rel="noopener">LinkedIn</a>':'')+(x.bank?'<br>お取引口座：'+(x.bankhide?x.bank.replace(/[0-9０-９]{4,}/g,'●●●●●●●'):x.bank):'')+'</div></div>').join('');
+  document.getElementById('mine').innerHTML=ms.map(x=>'<div class="card pr"><h3>'+x.name+'</h3>'+(x.photo?'<img src="'+x.photo+'" style="width:100%;border-radius:8px;margin:6px 0" alt="">':'')+'<div class="meta">業種：'+x.kind+'<br>'+x.body+'<br>コメント：'+x.comment+(x.fb?'<br><a href="'+x.fb+'" target="_blank" rel="noopener">Facebook</a>':'')+(x.li?' ／ <a href="'+x.li+'" target="_blank" rel="noopener">LinkedIn</a>':'')+(x.mail&&!x.mailhide?'<br>メール：<a href="mailto:'+x.mail+'">'+x.mail+'</a>':'')+(x.bank?'<br>お取引口座：'+(x.bankhide?x.bank.replace(/[0-9０-９]{4,}/g,'●●●●●●●'):x.bank):'')+'</div></div>').join('');
 }
 document.getElementById('r-btn').addEventListener('click',()=>{
-  const v={name:document.getElementById('r-name').value.trim(),kind:document.getElementById('r-kind').value.trim(),body:document.getElementById('r-body').value.trim(),comment:document.getElementById('r-comment').value.trim(),photo:'',mail:document.getElementById('r-mail').value.trim(),board:document.getElementById('r-board').checked,fb:document.getElementById('r-fb').value.trim(),li:document.getElementById('r-li').value.trim(),bank:document.getElementById('r-bank').value.trim(),bankhide:document.getElementById('r-bankhide').checked};
+  const v={name:document.getElementById('r-name').value.trim(),kind:document.getElementById('r-kind').value.trim(),body:document.getElementById('r-body').value.trim(),comment:document.getElementById('r-comment').value.trim(),photo:'',mail:document.getElementById('r-mail').value.trim(),mailhide:document.getElementById('r-mailhide').checked,board:document.getElementById('r-board').checked,fb:document.getElementById('r-fb').value.trim(),li:document.getElementById('r-li').value.trim(),bank:document.getElementById('r-bank').value.trim(),bankhide:document.getElementById('r-bankhide').checked};
   if(!v.name){document.getElementById('r-done').textContent='会社名を入れてください';return}
   const save=()=>{const ms=myList(); ms.unshift(v); try{localStorage.setItem(MINE,JSON.stringify(ms));}catch(e){v.photo=''; localStorage.setItem(MINE,JSON.stringify([v].concat(myList())));}
     document.getElementById('r-done').textContent='登録しました。下にあなたの会社のページが出ています（試作ではこの端末に保存されます）。'; renderMine();};
