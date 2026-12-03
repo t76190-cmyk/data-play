@@ -75,6 +75,8 @@ CITIES.forEach(c => {
   sel.appendChild(o);
 });
 sel.value = '東京都区部';
+const qCity = new URLSearchParams(location.search).get('city');
+if (qCity && DATA[qCity]) sel.value = qCity;
 let catOpen = false, itemOpen = false;
 function yen(n) { return n.toLocaleString('ja-JP'); }
 function rows(list, open) {

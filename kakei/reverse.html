@@ -24,6 +24,7 @@
   td, th { padding: 9px 4px; border-bottom: 1px solid #e4e9ef; vertical-align: baseline; }
   .no { width: 30px; font-weight: 800; color: #f2a81d; font-size: 17px; text-align: center; }
   .nm { font-size: 15px; font-weight: 600; }
+  .nm a { color: #14304d; text-decoration: underline; text-decoration-color: #f2a81d; text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .amt { text-align: right; font-size: 17px; font-weight: 800; color: #14304d; white-space: nowrap; }
   .amt small { font-size: 11px; font-weight: 600; color: #5a6b7c; }
   .mx { text-align: right; width: 74px; font-size: 15px; font-weight: 800; color: #b3261e; white-space: nowrap; }
@@ -85,7 +86,7 @@ function render() {
   const show = open ? d.rows : d.rows.slice(0, 10);
   document.getElementById('rank-table').innerHTML = show.map(r =>
     '<tr><td class="no">' + r.rank + '</td>' +
-    '<td class="nm">' + r.city + '</td>' +
+    '<td class="nm"><a href="index.html?city=' + encodeURIComponent(r.city) + '">' + r.city + '</a></td>' +
     '<td class="amt">' + yen(r.amount) + '<small> 円</small></td>' +
     '<td class="mx">' + r.mult.toFixed(1) + '倍</td></tr>'
   ).join('');
