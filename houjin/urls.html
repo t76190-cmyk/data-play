@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ホームページのある会社 — 生まれたての会社（試作）</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;background:#f4f6f5;color:#1c2422;font-size:17px;line-height:1.65}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 14px 48px}
+  h1{font-size:23px;margin:8px 0 4px;color:#123c33}
+  input[type=search]{width:100%;font-size:17px;padding:12px;border:1.5px solid #123c33;border-radius:10px;margin:10px 0 6px}
+  .card{background:#fff;border:1.5px solid #123c33;border-radius:12px;padding:12px 14px;margin:10px 0}
+  .card h3{margin:0 0 2px;font-size:18px}
+  .meta{font-size:14.5px;color:#445}
+  .site{font-weight:700}
+  a{color:#0b6e4f}
+  footer{font-size:13px;color:#667;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ホームページのある会社</h1>
+  <p>「生まれたての会社」（大阪編・東京編、2026年9〜11月生まれ）のうち、ホームページのURLが公表データで確認できた会社だけを集めたページ。全34,231社中 278社（約0.8%）。</p>
+  <p><a href="index.html">→ 大阪編</a>　<a href="tokyo.html">→ 東京編</a></p>
+  <input type="search" id="q" placeholder="会社名・住所で検索">
+  <div id="count" style="font-size:14px;color:#556"></div>
+  <div id="list"></div>
+  <footer>データ出典：国税庁 法人番号公表サイト（一括ダウンロードデータ、2026年11月30日時点）／ gBizINFO 基本情報。法人番号の指定年月日を「生まれた日」として表示しています。<br>掲載内容の削除・修正をご希望の方は、こちらまでご連絡ください。［連絡先：t76190@gmail.com］会社名と法人番号をお知らせいただければ、確認のうえ対応いたします。</footer>
+</div>
+<script>
+let DATA=[];
+const list=document.getElementById('list'), count=document.getElementById('count'), q=document.getElementById('q');
+function render(){
+  const t=q.value.trim();
+  const rows=DATA.filter(x=>!t || (x.name+x.addr+x.pref).includes(t));
+  count.textContent='表示 '+Math.min(rows.length,300)+' 件（全 '+rows.length+' 件）';
+  list.innerHTML=rows.slice(0,300).map(x=>'<div class="card"><h3>'+x.name+'</h3><div class="meta">'+x.pref+'／'+x.kind+'／生まれた日：'+x.date+'<br>'+x.addr+'<br>法人番号：'+x.no+'（<a href="https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo='+x.no+'" target="_blank" rel="noopener">国税庁の公表ページ</a>）<br><a class="site" href="'+x.url+'" target="_blank" rel="noopener">ホームページを見る →</a></div></div>').join('');
+}
+q.addEventListener('input',render);
+fetch('urls.json').then(r=>r.json()).then(d=>{DATA=d; render();});
+</script>
+</body>
+</html>
