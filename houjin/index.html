@@ -127,6 +127,12 @@ window.editMine=function(i){ const x=myList()[i]; if(!x)return; editIdx=i;
   document.querySelector('.reg').scrollIntoView({behavior:'smooth'}); };
 document.getElementById('r-btn').addEventListener('click',()=>{
   const v={no:document.getElementById('r-no').value.trim(),name:document.getElementById('r-name').value.trim(),kind:document.getElementById('r-kind').value.trim(),body:document.getElementById('r-body').value.trim(),comment:document.getElementById('r-comment').value.trim(),photo:'',mail:document.getElementById('r-mail').value.trim(),mailhide:document.getElementById('r-mailhide').checked,board:document.getElementById('r-board').checked,fb:document.getElementById('r-fb').value.trim(),li:document.getElementById('r-li').value.trim(),site:document.getElementById('r-site').value.trim(),domain:document.getElementById('r-domain').value.trim(),bank:document.getElementById('r-bank').value.trim(),bankhide:document.getElementById('r-bankhide').checked};
+  if(!v.no){document.getElementById('r-done').textContent='法人番号を入れてください';return}
+  if(v.no==='1234567890123'){ if(!v.name)v.name='サンプル株式会社'; }
+  else{
+    const hit=(typeof DATA!=='undefined')?DATA.find(x=>x.no===v.no):null;
+    if(!hit){document.getElementById('r-done').textContent='その法人番号は、このポータルの登録データにありません';return}
+  }
   if(!v.name){document.getElementById('r-done').textContent='会社名を入れてください';return}
   const save=()=>{const ms=myList();
     if(editIdx>=0){ if(!v.photo)v.photo=ms[editIdx].photo||''; ms[editIdx]=v; editIdx=-1; document.getElementById('r-btn').textContent='登録'; }
@@ -142,6 +148,7 @@ document.getElementById('r-btn').addEventListener('click',()=>{
 document.getElementById('r-no').addEventListener('change',e=>{
   const v=e.target.value.replace(/[^0-9]/g,'');
   if(v.length!==13||typeof DATA==='undefined')return;
+  if(v==='1234567890123'){ document.getElementById('r-name').value='サンプル株式会社'; document.getElementById('r-done').textContent='サンプル株式会社（見本の番号です）'; return; }
   const hit=DATA.find(x=>x.no===v);
   if(hit){ document.getElementById('r-name').value=hit.name; document.getElementById('r-done').textContent='登録データから会社名を入れました：'+hit.name; }
 });
