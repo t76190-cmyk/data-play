@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生まれたての会社 — 大阪編（試作）</title>
+<style>
+  body{font-family:sans-serif;margin:0;background:#faf8f2;color:#222}
+  header{background:#123c33;color:#fff;padding:20px 16px}
+  header h1{margin:0;font-size:22px}
+  header p{margin:6px 0 0;font-size:13px;opacity:.85}
+  .wrap{max-width:860px;margin:0 auto;padding:14px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  .stat{background:#fff;border:1px solid #ddd;border-radius:10px;padding:10px 14px}
+  .stat b{font-size:22px;display:block}
+  .stat span{font-size:12px;color:#666}
+  input[type=search]{width:100%;font-size:17px;padding:12px;border:1px solid #bbb;border-radius:10px;box-sizing:border-box}
+  .filters{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{padding:8px 14px;border-radius:999px;border:1px solid #123c33;background:#fff;font-size:14px;cursor:pointer}
+  .filters button.on{background:#123c33;color:#fff}
+  .card{background:#fff;border:1px solid #e2ddd0;border-radius:10px;padding:12px 14px;margin:8px 0}
+  .card h3{margin:0 0 4px;font-size:17px}
+  .card .meta{font-size:13px;color:#555;line-height:1.7}
+  .note{background:#fff7e0;border:1px solid #e8d48a;border-radius:10px;padding:12px 14px;margin-top:10px;font-size:14px}
+  .note a{color:#0b5cad;font-weight:bold}
+  #count{font-size:14px;color:#444;margin:8px 0}
+  footer{font-size:12px;color:#777;padding:16px;text-align:center}
+  .reg{background:#fff;border:2px solid #123c33;border-radius:10px;padding:14px;margin:14px 0}
+  .reg h2{margin:0 0 8px;font-size:18px}
+  .reg label{display:block;font-size:13px;margin:8px 0 2px;color:#444}
+  .reg input,.reg textarea{width:100%;font-size:16px;padding:9px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+  .reg button{margin-top:12px;background:#123c33;color:#fff;border:none;font-size:16px;padding:11px 22px;border-radius:999px;cursor:pointer}
+  .pr{border-color:#c9a227;background:#fffdf4}
+  .pr h3{color:#7a5c00}
+  .svc{background:#fff;border:1px solid #e2ddd0;border-radius:10px;padding:12px 14px;margin:8px 0}
+  .svc b{font-size:16px}
+  .svc .price{color:#b00;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+  <h1>生まれたての会社 — 大阪編</h1>
+  <p>国税庁・法人番号公表データ（2026年11月30日時点）から、大阪府で2026年9〜11月に生まれた会社だけを並べた試作ポータル。</p>
+</header>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>8,003</b><span>掲載社数（9〜11月の新設）</span></div>
+    <div class="stat"><b>586万</b><span>全国の登録法人（全件が母数）</span></div>
+    <div class="stat"><b>毎日</b><span>国のデータは更新される</span></div>
+  </div>
+  <input type="search" id="q" placeholder="会社名・住所で検索（例：堺市、コンサル、中央区）">
+  <div class="filters" id="months">
+    <button data-m="" class="on">全部</button>
+    <button data-m="2026-11">11月</button>
+    <button data-m="2026-10">10月</button>
+    <button data-m="2026-09">9月</button>
+  </div>
+  <div id="count"></div>
+  <div id="list"></div>
+  <div class="reg">
+    <h2>あなたの会社のページを作る（無料登録）</h2>
+    <label>会社名</label><input id="r-name" type="text" placeholder="株式会社○○">
+    <label>業種</label><input id="r-kind" type="text" placeholder="例：建設業、飲食店、コンサルティング">
+    <label>内容（事業内容）</label><textarea id="r-body" rows="3" placeholder="何をしている会社か、簡単に"></textarea>
+    <label>コメント（一言PR）</label><textarea id="r-comment" rows="2" placeholder="お客さまへの一言"></textarea>
+    <label>写真（1枚）</label><input id="r-photo" type="file" accept="image/*">
+    <label>メールアドレス（連絡用・公開されません）</label><input id="r-mail" type="email" placeholder="info@example.co.jp">
+    <label>Facebookページ（任意）</label><input id="r-fb" type="url" placeholder="https://www.facebook.com/...">
+    <label>LinkedInページ（任意）</label><input id="r-li" type="url" placeholder="https://www.linkedin.com/company/...">
+    <label>法人口座（有料PRの決済用・公開されません、任意）</label><input id="r-bank" type="text" placeholder="○○銀行 ○○支店 普通 0000000">
+    <label style="display:flex;align-items:center;gap:8px;font-size:15px;margin-top:12px"><input id="r-board" type="checkbox" checked style="width:20px;height:20px">掲示板に掲載する</label>
+    <button id="r-btn">登録</button>
+    <div id="r-done" style="font-size:13px;color:#123c33;margin-top:8px"></div>
+  </div>
+  <h2 style="font-size:18px;margin:18px 0 6px">掲示板（登録した会社のPR）</h2>
+  <div id="mine"></div>
+  <h2 style="font-size:18px;margin:18px 0 6px">PRサービス一覧（有料）</h2>
+  <div class="svc"><b>仮ドメイン取得・設定</b> <span class="price">初年度 8,000円／更新 年5,000円</span><br><span style="font-size:13px;color:#555">あなたの会社のページに、仮ドメインを探して付けます。登録の法人口座からのお支払いでOKです。</span></div>
+  <div class="svc"><b>法人ドメイン（.co.jp）取得代行</b> <span class="price">別途 10,000円〜・要相談</span><br><span style="font-size:13px;color:#555">会社の正式なドメインとして使う場合は、御社名義の.co.jpをおすすめします。取得の代行と設定をいたします。</span></div>
+  <div class="svc"><b>ホームページ制作代行</b> <span class="price">有料</span><br><span style="font-size:13px;color:#555">登録ページを、写真つきの本格的な1枚サイトに仕上げます。</span></div>
+  <div class="svc"><b>商品・店舗の写真撮影</b> <span class="price">有料</span><br><span style="font-size:13px;color:#555">ページに載せる写真をプロが撮影します。</span></div>
+  <div class="svc"><b>PR文の作成・リビジョン代行</b> <span class="price">有料</span><br><span style="font-size:13px;color:#555">内容・コメントの文章を整え、季節ごとの更新も代行します。</span></div>
+  <div class="note">
+    掲載されている会社の皆さまへ：<b>簡単でも、ホームページはあったほうがいい</b>です。
+    会社名で検索されたとき、住所だけより「何をしている会社か」が分かるページが1枚あると違います。
+    制作の相談は <a href="https://portfolio-api-852748727023.asia-northeast1.run.app" target="_blank" rel="noopener">東 久順の仕事メニュー</a> からどうぞ。
+  </div>
+</div>
+<footer>データ出典：国税庁 法人番号公表サイト（一括ダウンロードデータ、2026年11月30日時点）。法人番号の指定年月日を「生まれた日」として表示しています。</footer>
+<script>
+let DATA=[], month='';
+const list=document.getElementById('list'), count=document.getElementById('count'), q=document.getElementById('q');
+fetch('data.json').then(r=>r.json()).then(d=>{DATA=d; render();});
+function render(){
+  const s=q.value.trim();
+  const rows=DATA.filter(x=>(!month||x.date.startsWith(month))&&(!s||x.name.includes(s)||x.addr.includes(s)||x.city.includes(s))).slice(0,200);
+  count.textContent='表示 '+rows.length+' 件（最大200件）';
+  list.innerHTML=rows.map(x=>'<div class="card"><h3>'+x.name+'</h3><div class="meta">'+x.kind+' ｜ 生まれた日：'+x.date+'<br>'+x.addr+'<br>法人番号：'+x.no+'<br>ホームページ：'+(x.url?'<a href="'+x.url+'" target="_blank" rel="noopener">あり</a>':'まだ無い')+(x.checked?'（'+x.checked+'確認）':'')+'</div></div>').join('');
+}
+q.addEventListener('input',render);
+const MINE='umaretate_mine';
+function myList(){try{return JSON.parse(localStorage.getItem(MINE)||'[]')}catch(e){return[]}}
+function renderMine(){
+  const ms=myList().filter(x=>x.board);
+  document.getElementById('mine').innerHTML=ms.map(x=>'<div class="card pr"><h3>'+x.name+'</h3>'+(x.photo?'<img src="'+x.photo+'" style="width:100%;border-radius:8px;margin:6px 0" alt="">':'')+'<div class="meta">業種：'+x.kind+'<br>'+x.body+'<br>コメント：'+x.comment+(x.fb?'<br><a href="'+x.fb+'" target="_blank" rel="noopener">Facebook</a>':'')+(x.li?' ／ <a href="'+x.li+'" target="_blank" rel="noopener">LinkedIn</a>':'')+'</div></div>').join('');
+}
+document.getElementById('r-btn').addEventListener('click',()=>{
+  const v={name:document.getElementById('r-name').value.trim(),kind:document.getElementById('r-kind').value.trim(),body:document.getElementById('r-body').value.trim(),comment:document.getElementById('r-comment').value.trim(),photo:'',mail:document.getElementById('r-mail').value.trim(),board:document.getElementById('r-board').checked,fb:document.getElementById('r-fb').value.trim(),li:document.getElementById('r-li').value.trim(),bank:document.getElementById('r-bank').value.trim()};
+  if(!v.name){document.getElementById('r-done').textContent='会社名を入れてください';return}
+  const save=()=>{const ms=myList(); ms.unshift(v); try{localStorage.setItem(MINE,JSON.stringify(ms));}catch(e){v.photo=''; localStorage.setItem(MINE,JSON.stringify([v].concat(myList())));}
+    document.getElementById('r-done').textContent='登録しました。下にあなたの会社のページが出ています（試作ではこの端末に保存されます）。'; renderMine();};
+  const f=document.getElementById('r-photo').files[0];
+  if(!f){save();return}
+  const img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas'); const s=Math.min(1,1000/Math.max(img.width,img.height)); c.width=img.width*s; c.height=img.height*s; c.getContext('2d').drawImage(img,0,0,c.width,c.height); v.photo=c.toDataURL('image/jpeg',0.82); URL.revokeObjectURL(img.src); save();};
+  img.src=URL.createObjectURL(f);
+});
+renderMine();
+document.getElementById('months').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  month=e.target.dataset.m;
+  document.querySelectorAll('#months button').forEach(b=>b.classList.toggle('on',b===e.target));
+  render();
+});
+</script>
+</body>
+</html>
