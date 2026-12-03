@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>企業ページ｜生まれたての会社ポータル</title>
+<style>
+  body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;background:#f6f4ee;color:#222;line-height:1.7}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 14px 48px}
+  .card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:18px;margin:12px 0}
+  h1{font-size:24px;margin:4px 0;color:#123c33}
+  .meta{font-size:15px}
+  .badge{font-size:12px;color:#b06000;border:1px solid #b06000;border-radius:4px;padding:1px 6px;vertical-align:middle}
+  img.ph{width:100%;border-radius:8px;margin:8px 0}
+  a{color:#0b5cad}
+  .foot{font-size:12px;color:#888;margin-top:14px}
+  .back{display:inline-block;margin-top:18px;background:#123c33;color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="main">読み込み中…</div>
+  <a class="back" id="back" href="./">← ポータルに戻る</a>
+</div>
+<script>
+const qs=new URLSearchParams(location.search);
+const no=(qs.get('no')||'').replace(/[^0-9]/g,'');
+const ed=qs.get('ed')||'osaka';
+document.getElementById('back').href = ed==='tokyo' ? './tokyo.html' : './';
+const MINE = ed==='tokyo' ? 'umaretate_mine_tokyo' : 'umaretate_mine';
+function myList(){try{return JSON.parse(localStorage.getItem(MINE)||'[]')}catch(e){return[]}}
+async function load(){
+  let data=[];
+  if(ed==='tokyo'){
+    const parts=await Promise.all(['data-tokyo-09.json','data-tokyo-10.json','data-tokyo-11.json'].map(f=>fetch(f).then(r=>r.json())));
+    data=parts.flat();
+  }else{
+    data=await fetch('data.json').then(r=>r.json());
+  }
+  const x=data.find(v=>v.no===no);
+  const el=document.getElementById('main');
+  if(!x){ el.innerHTML='<div class="card">その法人番号の会社は、このポータルのデータにありません。</div>'; return; }
+  const reg=myList().find(m=>m.no===no);
+  document.title=x.name+'｜生まれたての会社ポータル';
+  let h='<div class="card"><h1>'+x.name+(x.sample?' <span class="badge">サンプル</span>':'')+'</h1>';
+  if(reg&&reg.photo)h+='<img class="ph" src="'+reg.photo+'" alt="">';
+  h+='<div class="meta">'+x.kind+' ｜ 生まれた日：'+x.date+'<br>'+x.addr+'<br>法人番号：'+x.no+'（<a href="'+(no==='1234567890123'?'sample.html':'https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo='+no)+'" target="_blank" rel="noopener">国税庁の公表ページ</a>）<br>';
+  h+='ホームページ：'+(x.url?'<a href="'+x.url+'" target="_blank" rel="noopener">あり</a>':(reg?(reg.site?'<a href="'+reg.site+'" target="_blank" rel="noopener">あり</a>':'あり（このページ）'):'まだ無い'))+'</div>';
+  if(reg){
+    h+='<div class="meta" style="margin-top:10px">業種：'+reg.kind+'<br>'+reg.body+'<br>コメント：'+reg.comment
+      +(reg.domain?'<br>希望ドメイン：'+reg.domain:'')
+      +(reg.fb?'<br><a href="'+reg.fb+'" target="_blank" rel="noopener">Facebook</a>':'')
+      +(reg.li?' ／ <a href="'+reg.li+'" target="_blank" rel="noopener">LinkedIn</a>':'')
+      +(reg.mail&&!reg.mailhide?'<br>メール：<a href="mailto:'+reg.mail+'">'+reg.mail+'</a>':'')
+      +(reg.bank?'<br>お取引口座：'+(reg.bankhide?reg.bank.replace(/[0-9０-９]{4,}/g,'●●●●●●●'):reg.bank):'')+'</div>';
+  }
+  h+='<div class="foot">このページの作成：<a href="https://portfolio-api-852748727023.asia-northeast1.run.app" target="_blank" rel="noopener">ホームページ作成</a></div>';
+  h+='</div>';
+  el.innerHTML=h;
+}
+load();
+</script>
+</body>
+</html>
