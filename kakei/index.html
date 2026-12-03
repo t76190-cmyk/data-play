@@ -23,6 +23,7 @@
   td, th { padding: 9px 4px; border-bottom: 1px solid #e4e9ef; vertical-align: baseline; }
   .no { width: 30px; font-weight: 800; color: #f2a81d; font-size: 17px; text-align: center; }
   .nm { font-size: 15px; font-weight: 600; }
+  .nm a { color: #14304d; text-decoration: underline; text-decoration-color: #f2a81d; text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .amt { text-align: right; font-size: 17px; font-weight: 800; color: #14304d; white-space: nowrap; }
   .amt small { font-size: 11px; font-weight: 600; color: #5a6b7c; }
   .rk { text-align: right; width: 74px; }
@@ -80,7 +81,7 @@ function rows(list, open) {
   const show = open ? list : list.slice(0, 5);
   return show.map((r, i) =>
     '<tr><td class="no">' + (i + 1) + '</td>' +
-    '<td class="nm">' + r.name + '</td>' +
+    '<td class="nm"><a href="reverse.html?item=' + encodeURIComponent(r.name) + '">' + r.name + '</a></td>' +
     '<td class="amt">' + yen(r.amount) + '<small> 円</small></td>' +
     '<td class="rk"><span class="' + (r.rank <= 3 ? 'top' : '') + '">全国' + r.rank + '位</span></td></tr>'
   ).join('');

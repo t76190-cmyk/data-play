@@ -36,7 +36,7 @@
   <header>
     <div class="kicker">家計調査 2024 ・ 52都市</div>
     <h1>この品目、どこの街が<br>一番金かけてる？</h1>
-    <p>総務省「家計調査」2024年・52都市（二人以上の世帯、1世帯あたり年間支出金額）。品目を選ぶと、その品目に一番お金を使っている街から順に、52都市のランキングが出ます。パターンA（都市→品目）の逆引きです。</p>
+    <p>総務省「家計調査」2024年・52都市（二人以上の世帯、1世帯あたり年間支出金額）。品目を選ぶと、その品目に一番お金を使っている街から順に、52都市のランキングが出ます。パターンA（都市→品目）の逆引きです。<a href="index.html" style="color:#f2a81d;font-weight:700;">← 都市を選ぶページ（パターンA）へ</a></p>
   </header>
 
   <div class="card">
@@ -73,7 +73,8 @@ function addGroup(label, names) {
 }
 addGroup('分類（合計系・他の〜）', AGG);
 addGroup('品目（単一）', LEAF);
-sel.value = 'ぎょうざ';
+const qItem = new URLSearchParams(location.search).get('item');
+sel.value = (qItem && DATA[qItem]) ? qItem : 'ぎょうざ';
 let open = false;
 function yen(n) { return n.toLocaleString('ja-JP'); }
 function render() {
