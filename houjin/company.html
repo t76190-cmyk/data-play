@@ -55,9 +55,26 @@ async function load(){
       +(reg.mail&&!reg.mailhide?'<br>メール：<a href="mailto:'+reg.mail+'">'+reg.mail+'</a>':'')
       +(reg.bank?'<br>お取引口座：'+(reg.bankhide?reg.bank.replace(/[0-9０-９]{4,}/g,'●●●●●●●'):reg.bank):'')+'</div>';
   }
+  if(reg){
+    h+='<div style="margin-top:12px"><button id="c-edit" style="font-size:14px;padding:6px 14px;border:1px solid #123c33;background:#fff;color:#123c33;border-radius:999px;cursor:pointer">編集</button> <button id="c-del" style="font-size:14px;padding:6px 14px;border:1px solid #b00;background:#fff;color:#b00;border-radius:999px;cursor:pointer">削除</button></div>';
+  }
   h+='<div class="foot">このページの作成：<a href="https://portfolio-api-852748727023.asia-northeast1.run.app" target="_blank" rel="noopener">ホームページ作成</a></div>';
   h+='</div>';
   el.innerHTML=h;
+  if(reg){
+    const pinOK=()=>{ if(!reg.pin)return true; const p=prompt('編集・削除用パスワード（4桁）を入れてください'); return p===reg.pin; };
+    document.getElementById('c-del').addEventListener('click',()=>{
+      if(!pinOK()){alert('パスワードが違います');return}
+      if(!confirm('この登録を削除しますか？'))return;
+      const ms=myList().filter(m=>m.no!==no);
+      localStorage.setItem(MINE,JSON.stringify(ms));
+      location.reload();
+    });
+    document.getElementById('c-edit').addEventListener('click',()=>{
+      if(!pinOK()){alert('パスワードが違います');return}
+      location.href=(ed==='tokyo'?'./tokyo.html':'./')+'#edit='+no;
+    });
+  }
 }
 load();
 </script>

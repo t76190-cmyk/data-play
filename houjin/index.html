@@ -70,6 +70,8 @@
     <div style="font-size:13px;color:#555;margin:2px 0 8px">※欲しいドメインがあったら書いておいてください。基本は .co.jp（ご自身での取得もできます）。仮ドメインとして、まず1年使える .jp を付けることもできます（空き状況により .jp 以外になる場合があります）。</div>
     <label>法人口座（お取引口座、任意）</label><input id="r-bank" type="text" placeholder="○○銀行 ○○支店 普通 0000000 名義">
     <label style="display:flex;align-items:center;gap:8px;font-size:15px;margin-top:8px"><input id="r-bankhide" type="checkbox" style="width:20px;height:20px">口座番号は非公開にする</label>
+    <label>編集・削除用パスワード（4桁の数字）</label><input id="r-pin" type="text" inputmode="numeric" maxlength="4" placeholder="例：1234">
+    <div style="font-size:13px;color:#555;margin:2px 0 8px">※あとで自分のページを編集・削除するときに使います。作った人が消せるようにするための鍵です。</div>
     <label style="display:flex;align-items:center;gap:8px;font-size:15px;margin-top:12px"><input id="r-board" type="checkbox" checked style="width:20px;height:20px">掲示板に掲載する</label>
     <button id="r-btn">登録</button>
     <div id="r-done" style="font-size:13px;color:#123c33;margin-top:8px"></div>
@@ -119,21 +121,24 @@ function renderMine(){
   const ms=all.map((x,i)=>({x:x,i:i})).filter(o=>o.x.board);
   document.getElementById('mine').innerHTML=ms.map(o=>{const x=o.x;return '<div class="card pr"><h3>'+x.name+'</h3>'+(x.photo?'<img src="'+x.photo+'" style="width:100%;border-radius:8px;margin:6px 0" alt="">':'')+'<div class="meta">'+(x.no?'法人番号：'+x.no+'（<a href="'+(x.no==='1234567890123'?'sample.html':'https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo='+x.no)+'" target="_blank" rel="noopener">国税庁の公表ページ</a>）<br>':'')+'業種：'+x.kind+'<br>'+x.body+'<br>コメント：'+x.comment+(x.site?'<br><a href="'+x.site+'" target="_blank" rel="noopener">ホームページ</a>':'')+(x.domain?'<br>希望ドメイン：'+x.domain:'')+(x.fb?'<br><a href="'+x.fb+'" target="_blank" rel="noopener">Facebook</a>':'')+(x.li?' ／ <a href="'+x.li+'" target="_blank" rel="noopener">LinkedIn</a>':'')+(x.mail&&!x.mailhide?'<br>メール：<a href="mailto:'+x.mail+'">'+x.mail+'</a>':'')+(x.bank?'<br>お取引口座：'+(x.bankhide?x.bank.replace(/[0-9０-９]{4,}/g,'●●●●●●●'):x.bank):'')+'</div><div style="margin-top:8px;font-size:12px;color:#888">このページの作成：<a href="https://portfolio-api-852748727023.asia-northeast1.run.app" target="_blank" rel="noopener">ホームページ作成</a></div><div style="margin-top:8px"><button onclick="editMine('+o.i+')" style="font-size:14px;padding:6px 14px;border:1px solid #123c33;background:#fff;color:#123c33;border-radius:999px;cursor:pointer">編集</button> <button onclick="delMine('+o.i+')" style="font-size:14px;padding:6px 14px;border:1px solid #b00;background:#fff;color:#b00;border-radius:999px;cursor:pointer">削除</button></div></div>'}).join('');
 }
-window.delMine=function(i){ if(!confirm('この登録を削除しますか？'))return; const ms=myList(); ms.splice(i,1); localStorage.setItem(MINE,JSON.stringify(ms)); if(editIdx===i)editIdx=-1; renderMine(); };
-window.editMine=function(i){ const x=myList()[i]; if(!x)return; editIdx=i;
+function pinOK(x){ if(!x.pin)return true; const p=prompt('編集・削除用パスワード（4桁）を入れてください'); return p===x.pin; }
+window.delMine=function(i){ const _x=myList()[i]; if(_x&&!pinOK(_x)){alert('パスワードが違います');return} if(!confirm('この登録を削除しますか？'))return; const ms=myList(); ms.splice(i,1); localStorage.setItem(MINE,JSON.stringify(ms)); if(editIdx===i)editIdx=-1; renderMine(); };
+window.editMine=function(i){ const x=myList()[i]; if(!x)return; if(!window.__pinOK && !pinOK(x)){alert('パスワードが違います');return} window.__pinOK=false; editIdx=i;
   document.getElementById('r-no').value=x.no||''; document.getElementById('r-name').value=x.name||''; document.getElementById('r-kind').value=x.kind||''; document.getElementById('r-body').value=x.body||''; document.getElementById('r-comment').value=x.comment||'';
   document.getElementById('r-mail').value=x.mail||''; document.getElementById('r-mailhide').checked=!!x.mailhide; document.getElementById('r-fb').value=x.fb||''; document.getElementById('r-li').value=x.li||''; document.getElementById('r-site').value=x.site||''; document.getElementById('r-domain').value=x.domain||'';
-  document.getElementById('r-bank').value=x.bank||''; document.getElementById('r-bankhide').checked=!!x.bankhide; document.getElementById('r-board').checked=!!x.board;
+  document.getElementById('r-bank').value=x.bank||''; document.getElementById('r-bankhide').checked=!!x.bankhide; document.getElementById('r-board').checked=!!x.board; document.getElementById('r-pin').value=x.pin||'';
   document.getElementById('r-btn').textContent='更新する'; document.getElementById('r-done').textContent='編集中：直したら「更新する」を押してください（写真は選び直したときだけ変わります）。';
   document.querySelector('.reg').scrollIntoView({behavior:'smooth'}); };
 document.getElementById('r-btn').addEventListener('click',()=>{
-  const v={no:document.getElementById('r-no').value.trim(),name:document.getElementById('r-name').value.trim(),kind:document.getElementById('r-kind').value.trim(),body:document.getElementById('r-body').value.trim(),comment:document.getElementById('r-comment').value.trim(),photo:'',mail:document.getElementById('r-mail').value.trim(),mailhide:document.getElementById('r-mailhide').checked,board:document.getElementById('r-board').checked,fb:document.getElementById('r-fb').value.trim(),li:document.getElementById('r-li').value.trim(),site:document.getElementById('r-site').value.trim(),domain:document.getElementById('r-domain').value.trim(),bank:document.getElementById('r-bank').value.trim(),bankhide:document.getElementById('r-bankhide').checked};
+  const v={no:document.getElementById('r-no').value.trim(),name:document.getElementById('r-name').value.trim(),kind:document.getElementById('r-kind').value.trim(),body:document.getElementById('r-body').value.trim(),comment:document.getElementById('r-comment').value.trim(),photo:'',mail:document.getElementById('r-mail').value.trim(),mailhide:document.getElementById('r-mailhide').checked,board:document.getElementById('r-board').checked,fb:document.getElementById('r-fb').value.trim(),li:document.getElementById('r-li').value.trim(),site:document.getElementById('r-site').value.trim(),domain:document.getElementById('r-domain').value.trim(),bank:document.getElementById('r-bank').value.trim(),bankhide:document.getElementById('r-bankhide').checked,pin:document.getElementById('r-pin').value.trim()};
   if(!v.no){document.getElementById('r-done').textContent='法人番号を入れてください';return}
   if(v.no==='1234567890123'){ if(!v.name)v.name='サンプル株式会社'; }
   else{
     const hit=(typeof DATA!=='undefined')?DATA.find(x=>x.no===v.no):null;
     if(!hit){document.getElementById('r-done').textContent='その法人番号は、このポータルの登録データにありません';return}
   }
+  if(editIdx<0 && !/^[0-9]{4}$/.test(v.pin)){document.getElementById('r-done').textContent='編集・削除用パスワード（4桁の数字）を決めてください';return}
+  if(v.pin && !/^[0-9]{4}$/.test(v.pin)){document.getElementById('r-done').textContent='パスワードは4桁の数字で入れてください';return}
   if(!v.name){document.getElementById('r-done').textContent='会社名を入れてください';return}
   const save=()=>{const ms=myList();
     if(editIdx>=0){ if(!v.photo)v.photo=ms[editIdx].photo||''; ms[editIdx]=v; editIdx=-1; document.getElementById('r-btn').textContent='登録'; }
@@ -154,6 +159,7 @@ document.getElementById('r-no').addEventListener('change',e=>{
   if(hit){ document.getElementById('r-name').value=hit.name; document.getElementById('r-done').textContent='登録データから会社名を入れました：'+hit.name; }
 });
 renderMine();
+(function(){ const m=location.hash.match(/edit=([0-9]{13})/); if(m){ const idx=myList().findIndex(x=>x.no===m[1]); if(idx>=0){ window.__pinOK=true; editMine(idx); } } })();
 document.getElementById('months').addEventListener('click',e=>{
   if(e.target.tagName!=='BUTTON')return;
   month=e.target.dataset.m;
