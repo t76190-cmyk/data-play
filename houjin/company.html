@@ -48,6 +48,7 @@ async function load(){
   h+='<div class="meta">'+x.kind+' ｜ 生まれた日：'+x.date+'<br>'+x.addr+'<br>法人番号：'+x.no+'（<a href="'+(no==='1234567890123'?'sample.html':'https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo='+no)+'" target="_blank" rel="noopener">国税庁の公表ページ</a>）<br>';
   h+='ホームページ：'+(x.url?'<a href="'+x.url+'" target="_blank" rel="noopener">あり</a>':(reg?(reg.site?'<a href="'+reg.site+'" target="_blank" rel="noopener">あり</a>':'あり（このページ）'):'まだ無い'))+'</div>';
   if(reg){
+    if(reg.status==='pending')h+='<div style="margin-top:10px;color:#b06000;font-weight:bold">承認待ち：まだ公開されていません（登録した端末でのみ見えています）</div>';
     h+='<div class="meta" style="margin-top:10px">業種：'+reg.kind+'<br>'+reg.body+'<br>コメント：'+reg.comment
       +(reg.domain?'<br>希望ドメイン：'+reg.domain:'')
       +(reg.fb?'<br><a href="'+reg.fb+'" target="_blank" rel="noopener">Facebook</a>':'')
