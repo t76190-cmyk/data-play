@@ -61,6 +61,11 @@ async function load(){
     h+='<div style="margin-top:12px"><button id="c-edit" style="font-size:14px;padding:6px 14px;border:1px solid #123c33;background:#fff;color:#123c33;border-radius:999px;cursor:pointer">編集</button> <button id="c-del" style="font-size:14px;padding:6px 14px;border:1px solid #b00;background:#fff;color:#b00;border-radius:999px;cursor:pointer">削除</button></div>';
   }
   h+='<div class="foot">このページの作成：<a href="https://portfolio-api-852748727023.asia-northeast1.run.app" target="_blank" rel="noopener">ホームページ作成</a></div>';
+  const jobj={'@context':'https://schema.org','@type':'Organization','name':x.name,'identifier':{'@type':'PropertyValue','propertyID':'法人番号','value':x.no},'foundingDate':x.date,'address':x.addr};
+  if(reg){ if(reg.body)jobj.description=reg.body; if(reg.kind)jobj.knowsAbout=reg.kind; if(reg.rep)jobj.founder={'@type':'Person','name':reg.rep}; if(reg.tel)jobj.telephone=reg.tel; if(reg.mail&&!reg.mailhide)jobj.email=reg.mail; if(reg.site)jobj.url=reg.site; const sa=[]; if(reg.fb)sa.push(reg.fb); if(reg.li)sa.push(reg.li); if(sa.length)jobj.sameAs=sa; }
+  const jstr=JSON.stringify(jobj,null,2);
+  const jsc=document.createElement('script'); jsc.type='application/ld+json'; jsc.textContent=jstr; document.head.appendChild(jsc);
+  h+='<details style="margin-top:14px"><summary style="cursor:pointer;font-size:14px;color:#123c33;font-weight:bold">ジェーソン（JSON）：この会社の機械可読データ</summary><pre style="white-space:pre-wrap;font-size:12px;background:#f6f6f6;padding:10px;border-radius:8px;overflow:auto">'+jstr.replace(/</g,'&lt;')+'</pre></details>';
   h+='</div>';
   el.innerHTML=h;
   if(reg){
