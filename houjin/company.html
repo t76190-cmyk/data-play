@@ -53,6 +53,7 @@ async function load(){
       +(reg.fb?'<br><a href="'+reg.fb+'" target="_blank" rel="noopener">Facebook</a>':'')
       +(reg.li?' ／ <a href="'+reg.li+'" target="_blank" rel="noopener">LinkedIn</a>':'')
       +(reg.mail&&!reg.mailhide?'<br>メール：<a href="mailto:'+reg.mail+'">'+reg.mail+'</a>':'')
+      +(reg.tel?'<br>電話：'+reg.tel:'')
       +(reg.bank?'<br>お取引口座：'+(reg.bankhide?reg.bank.replace(/[0-9０-９]{4,}/g,'●●●●●●●'):reg.bank):'')+'</div>';
   }
   if(reg){
