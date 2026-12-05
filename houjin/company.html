@@ -49,7 +49,7 @@ async function load(){
   h+='ホームページ：'+(x.url?'<a href="'+x.url+'" target="_blank" rel="noopener">あり</a>':(reg?(reg.site?'<a href="'+reg.site+'" target="_blank" rel="noopener">あり</a>':'あり（このページ）'):'まだ無い'))+'</div>';
   if(reg){
     if(reg.status==='pending')h+='<div style="margin-top:10px;color:#b06000;font-weight:bold">承認待ち：まだ公開されていません（登録した端末でのみ見えています）</div>';
-    h+='<div class="meta" style="margin-top:10px">'+(reg.rep?'代表：'+reg.rep+'<br>':'')+'業種：'+reg.kind+'<br>'+reg.body+'<br>コメント：'+reg.comment
+    h+='<div class="meta" style="margin-top:10px">'+(reg.rep?'代表：'+reg.rep+'<br>':'')+'業種：'+reg.kind+'<br>'+reg.body+'<br>コメント：'+reg.comment+(reg.job?'<br><b style="color:#b06000">求人あり：</b>'+reg.job:'')
       +(reg.domain?'<br>希望ドメイン：'+reg.domain:'')
       +(reg.fb?'<br><a href="'+reg.fb+'" target="_blank" rel="noopener">Facebook</a>':'')
       +(reg.li?' ／ <a href="'+reg.li+'" target="_blank" rel="noopener">LinkedIn</a>':'')
