@@ -34,6 +34,14 @@
   .hidoi .n { color:#f0ece7; margin-left:4px; }
   .src { font-size:13px; color:#ffb03a; }
   .grade { font-size:11.5px; background:#26262f; color:#b8b0a6; border-radius:6px; padding:2px 8px; }
+  .entry-btn { background:#ff5a3c; color:#fff; border:none; border-radius:10px; padding:10px 18px; font-size:15px; font-weight:700; cursor:pointer; }
+  .form { display:none; background:#1a1a21; border:1px solid #ff5a3c; border-radius:14px; padding:16px 18px; margin-bottom:18px; }
+  .form.open { display:block; }
+  .form label { display:block; font-size:13px; color:#b8b0a6; margin:10px 0 4px; }
+  .form input, .form textarea { width:100%; background:#101014; color:#f0ece7; border:1px solid #3a3a46; border-radius:8px; padding:9px 12px; font-size:15px; font-family:inherit; }
+  .form .submit { margin-top:14px; background:#ff5a3c; color:#fff; border:none; border-radius:10px; padding:10px 20px; font-size:15px; font-weight:700; cursor:pointer; }
+  .form .fnote { font-size:12px; color:#8d857c; margin-top:10px; }
+  .user-badge { font-size:11.5px; background:#4a3200; color:#ffb03a; border-radius:6px; padding:2px 8px; }
   .empty { background:#1a1a21; border:1px dashed #3a3a46; border-radius:14px; padding:18px; color:#b8b0a6; font-size:14.5px; }
   footer { margin-top:34px; font-size:12px; color:#7d766c; }
   footer a { color:#ffb03a; }
@@ -55,7 +63,23 @@
       <option value="hiki">退職引き止め</option>
       <option value="mora">モラハラ</option>
     </select>
+    <button class="entry-btn" id="entrybtn">＋ エントリー</button>
     <span class="count-note">「酷いね」は試作のため、この端末の中だけで数えています</span>
+  </div>
+
+  <div class="form" id="entryform">
+    <b>言葉をエントリーする（匿名）</b>
+    <label>カテゴリー（既存から選ぶか、新規を入力）</label>
+    <input id="f-cat" list="catlist" placeholder="例：モラハラ">
+    <datalist id="catlist"></datalist>
+    <label>言葉そのもの</label>
+    <input id="f-word" placeholder="例：「お前の目は肛門か」">
+    <label>どんな時に言われたか（任意）</label>
+    <textarea id="f-desc" rows="2" placeholder="場面や状況を一言"></textarea>
+    <label>出典リンク（任意・あると審査で優先されます）</label>
+    <input id="f-src" placeholder="https://">
+    <button class="submit" id="f-submit">エントリーする</button>
+    <p class="fnote">試作版のため、追加したエントリーはこの端末の中にだけ保存されます。表示には「未審査」と付きます（出典の確認が取れたものが公式エントリーになります）。</p>
   </div>
 
   <div id="list"></div>
@@ -111,6 +135,13 @@ const ENTRIES = [
  {id:"h3", div:"hiki", word:"「退職代行なんて使ったら業界内で悪評が広がる」", grade:"相談事例に記録", src:"miyabi",
   desc:"同じ事例で、外部の助けを使うこと自体を封じる発言。孤立させるのが引き止めの常套手段になっている。"}
 ];
+const UKEY = "yami_user_entries_v1";
+let userEntries = [];
+try { userEntries = JSON.parse(localStorage.getItem(UKEY) || "[]"); } catch(e) { userEntries = []; }
+userEntries.forEach(u => {
+  if (!DIVS[u.div]) DIVS[u.div] = {name: u.divName, stat: "審査員が追加したカテゴリー"};
+  ENTRIES.push({id: u.id, div: u.div, word: u.word, grade: "未審査", src: null, srclabel: u.src || "", desc: u.desc || "", user: true});
+});
 const KEY = "yami_votes_v1";
 let votes = {};
 try { votes = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { votes = {}; }
@@ -133,16 +164,18 @@ function render(){
       return;
     }
     items.forEach(e => {
-      const s = SRC[e.src];
       const card = document.createElement('div');
       card.className = "entry";
+      const srcHtml = e.user
+        ? (e.srclabel ? `<a class="src" href="${e.srclabel}" target="_blank" rel="noopener">投稿された出典リンク</a>` : `<span class="grade">出典なし</span>`)
+        : `<a class="src" href="${SRC[e.src].url}" target="_blank" rel="noopener">${SRC[e.src].label}</a>`;
       card.innerHTML = `
         <div class="word">${e.word}</div>
         <p class="desc">${e.desc}</p>
         <div class="meta">
           <button class="hidoi" data-id="${e.id}">酷いね👍<span class="n">${votes[e.id] || 0}</span></button>
-          <span class="grade">${e.grade}</span>
-          <a class="src" href="${s.url}" target="_blank" rel="noopener">${s.label}</a>
+          ${e.user ? '<span class="user-badge">未審査・審査員エントリー</span>' : `<span class="grade">${e.grade}</span>`}
+          ${srcHtml}
         </div>`;
       list.appendChild(card);
     });
@@ -156,7 +189,41 @@ function render(){
     });
   });
 }
+function rebuildCats(){
+  const sel = document.getElementById('divsel');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="all">総合</option>' + Object.keys(DIVS).map(k => `<option value="${k}">${DIVS[k].name.replace(/部門$/, "")}</option>`).join('');
+  sel.value = [...sel.options].some(o => o.value === cur) ? cur : "all";
+  document.getElementById('catlist').innerHTML = Object.keys(DIVS).map(k => `<option value="${DIVS[k].name}">`).join('');
+}
 document.getElementById('divsel').addEventListener('change', render);
+document.getElementById('entrybtn').addEventListener('click', () => {
+  document.getElementById('entryform').classList.toggle('open');
+});
+document.getElementById('f-submit').addEventListener('click', () => {
+  const catName = document.getElementById('f-cat').value.trim();
+  const word = document.getElementById('f-word').value.trim();
+  if (!catName || !word) { alert("カテゴリーと言葉を入れてください"); return; }
+  let key = Object.keys(DIVS).find(k => DIVS[k].name === catName || DIVS[k].name.replace(/部門$/, "") === catName);
+  if (!key) {
+    key = "u" + Date.now().toString(36);
+    DIVS[key] = {name: catName.endsWith("部門") ? catName : catName + "部門", stat: "審査員が追加したカテゴリー"};
+  }
+  const entry = {id: "u" + Date.now().toString(36), div: key, divName: DIVS[key].name,
+    word: word.startsWith("「") ? word : "「" + word + "」",
+    desc: document.getElementById('f-desc').value.trim(),
+    src: document.getElementById('f-src').value.trim()};
+  userEntries.push(entry);
+  try { localStorage.setItem(UKEY, JSON.stringify(userEntries)); } catch(e) {}
+  ENTRIES.push({id: entry.id, div: key, word: entry.word, grade: "未審査", src: null, srclabel: entry.src, desc: entry.desc, user: true});
+  rebuildCats();
+  document.getElementById('divsel').value = key;
+  document.getElementById('entryform').classList.remove('open');
+  document.getElementById('f-cat').value = ""; document.getElementById('f-word').value = "";
+  document.getElementById('f-desc').value = ""; document.getElementById('f-src').value = "";
+  render();
+});
+rebuildCats();
 render();
 </script>
 </body>
