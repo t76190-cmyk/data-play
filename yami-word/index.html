@@ -42,6 +42,10 @@
   .form .submit { margin-top:14px; background:#ff5a3c; color:#fff; border:none; border-radius:10px; padding:10px 20px; font-size:15px; font-weight:700; cursor:pointer; }
   .form .fnote { font-size:12px; color:#8d857c; margin-top:10px; }
   .user-badge { font-size:11.5px; background:#4a3200; color:#ffb03a; border-radius:6px; padding:2px 8px; }
+  .featured { background:#2a1215; border:1px solid #ff5a3c; border-radius:14px; padding:16px 18px; margin-bottom:20px; }
+  .featured .crown { color:#ffb03a; font-weight:800; font-size:14px; letter-spacing:.08em; }
+  .featured .word { font-size:24px; }
+  .crown-badge { font-size:11.5px; background:#6e2a30; color:#ffb03a; border-radius:6px; padding:2px 8px; }
   .empty { background:#1a1a21; border:1px dashed #3a3a46; border-radius:14px; padding:18px; color:#b8b0a6; font-size:14.5px; }
   footer { margin-top:34px; font-size:12px; color:#7d766c; }
   footer a { color:#ffb03a; }
@@ -53,6 +57,13 @@
   <h1>闇ワード<span class="accent">ランキング</span>2026</h1>
   <p class="sub">エントリー → 匿名審査員（あなた）が「酷いね」を押す → 年末に「今年の酷い言葉」を発表する。審査員が増えるほど、順位に意味が出る。</p>
   <div class="rule">ルール：入れるのは<b>実際に現場で発せられて、記録に残った言葉だけ</b>。裁判の記録、公的マニュアル、専門機関の相談事例が出典。ドラマの名ゼリフは入れない。</div>
+
+  <div class="featured">
+    <div class="crown">👑 暫定1位（主催者ピック）</div>
+    <div class="word">「退職代行なんて使ったら業界内で悪評が広がる」</div>
+    <p class="desc">退職代行という新しい仕組みが生まれたからこそ出てきた言葉。辞める自由そのものではなく、「辞めた後の居場所」を人質に取る、今の時代の顔をした引き止め。</p>
+    <div class="meta"><span class="grade">相談事例に記録</span><a class="src" href="https://taishoku-service.com/hikitome-shitsukoi/" target="_blank" rel="noopener">出典：弁護士法人みやび 退職引き止め相談事例</a></div>
+  </div>
 
   <div class="ctrl">
     <select id="divsel">
@@ -132,7 +143,7 @@ const ENTRIES = [
   desc:"20代男性が退職を申し出た後、ほぼ毎日30分〜1時間の面談に呼ばれ、約3ヶ月繰り返された言葉。弁護士法人みやびの相談事例。"},
  {id:"h2", div:"hiki", word:"「損害賠償請求も検討する」「裁判になってもいいのか」", grade:"相談事例に記録", src:"miyabi",
   desc:"30代男性の引き止めが強硬に変わった後の発言。実際には通常の退職だけで高額な賠償責任は生じず、弁護士の介入で退職が成立した。"},
- {id:"h3", div:"hiki", word:"「退職代行なんて使ったら業界内で悪評が広がる」", grade:"相談事例に記録", src:"miyabi",
+ {id:"h3", div:"hiki", featured:true, word:"「退職代行なんて使ったら業界内で悪評が広がる」", grade:"相談事例に記録", src:"miyabi",
   desc:"同じ事例で、外部の助けを使うこと自体を封じる発言。孤立させるのが引き止めの常套手段になっている。"}
 ];
 const UKEY = "yami_user_entries_v1";
@@ -174,6 +185,7 @@ function render(){
         <p class="desc">${e.desc}</p>
         <div class="meta">
           <button class="hidoi" data-id="${e.id}">酷いね👍<span class="n">${votes[e.id] || 0}</span></button>
+          ${e.featured ? '<span class="crown-badge">👑 暫定1位</span>' : ''}
           ${e.user ? '<span class="user-badge">未審査・審査員エントリー</span>' : `<span class="grade">${e.grade}</span>`}
           ${srcHtml}
         </div>`;
