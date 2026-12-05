@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>闇ワードランキング｜今年の酷い言葉</title>
+<meta name="description" content="実際に現場で発せられて、裁判・公的マニュアル・相談事例に記録された言葉だけを集めたランキング。匿名審査員の「酷いね」で選ぶ。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"闇ワードランキング","description":"裁判記録・厚生労働省マニュアル・弁護士法人の相談事例に実際に記録されたハラスメント発言のエントリー一覧。出典リンクつき。","itemListElement":[{"@type":"ListItem","position":1,"name":"「役立たず」「無能」「辞めろ」（パワハラ部門）"},{"@type":"ListItem","position":2,"name":"「死ねよ」「殺す」（パワハラ部門）"},{"@type":"ListItem","position":3,"name":"「仕事ができないようにしてやる」（カスハラ部門）"},{"@type":"ListItem","position":4,"name":"「損害賠償請求も検討する」「裁判になってもいいのか」（退職引き止め部門）"}]}
+</script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; background:#101014; color:#f0ece7; line-height:1.8; font-size:16px; }
+  .wrap { max-width:760px; margin:0 auto; padding:26px 18px 56px; }
+  .kicker { color:#ff5a3c; font-weight:700; letter-spacing:.14em; font-size:13px; }
+  h1 { font-size:30px; line-height:1.45; margin:8px 0 8px; }
+  h1 .accent { color:#ff5a3c; }
+  .sub { color:#b8b0a6; font-size:14.5px; margin-bottom:18px; }
+  .rule { background:#1a1a21; border:1px solid #2e2e38; border-radius:12px; padding:12px 16px; font-size:13.5px; color:#cfc8bf; margin-bottom:20px; }
+  .rule b { color:#ffb03a; }
+  .ctrl { display:flex; gap:10px; align-items:center; margin-bottom:18px; flex-wrap:wrap; }
+  select { background:#1a1a21; color:#f0ece7; border:1px solid #3a3a46; border-radius:10px; padding:10px 14px; font-size:16px; }
+  .count-note { font-size:12.5px; color:#8d857c; }
+  .div-head { margin:26px 0 10px; }
+  .div-head h2 { font-size:21px; display:inline; }
+  .div-head .stat { display:block; font-size:13px; color:#b8b0a6; margin-top:2px; }
+  .entry { background:#1a1a21; border:1px solid #2e2e38; border-radius:14px; padding:16px 18px; margin-bottom:12px; }
+  .word { font-size:22px; font-weight:800; line-height:1.55; }
+  .desc { font-size:14.5px; color:#cfc8bf; margin-top:6px; }
+  .meta { display:flex; gap:12px; align-items:center; margin-top:12px; flex-wrap:wrap; }
+  .hidoi { background:#2a1215; color:#ff8a75; border:1px solid #6e2a30; border-radius:999px; padding:7px 16px; font-size:15px; font-weight:700; cursor:pointer; }
+  .hidoi:active { transform:scale(.97); }
+  .hidoi .n { color:#f0ece7; margin-left:4px; }
+  .src { font-size:13px; color:#ffb03a; }
+  .grade { font-size:11.5px; background:#26262f; color:#b8b0a6; border-radius:6px; padding:2px 8px; }
+  .empty { background:#1a1a21; border:1px dashed #3a3a46; border-radius:14px; padding:18px; color:#b8b0a6; font-size:14.5px; }
+  footer { margin-top:34px; font-size:12px; color:#7d766c; }
+  footer a { color:#ffb03a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">データ遊び｜年末企画</div>
+  <h1>闇ワード<span class="accent">ランキング</span></h1>
+  <p class="sub">エントリー → 匿名審査員（あなた）が「酷いね」を押す → 年末に「今年の酷い言葉」を発表する。審査員が増えるほど、順位に意味が出る。</p>
+  <div class="rule">ルール：入れるのは<b>実際に現場で発せられて、記録に残った言葉だけ</b>。裁判の記録、公的マニュアル、専門機関の相談事例が出典。ドラマの名ゼリフは入れない。</div>
+
+  <div class="ctrl">
+    <select id="divsel">
+      <option value="all">総合</option>
+      <option value="pawa">パワハラ</option>
+      <option value="kasu">カスハラ</option>
+      <option value="seku">セクハラ</option>
+      <option value="hiki">退職引き止め</option>
+      <option value="mora">モラハラ</option>
+    </select>
+    <span class="count-note">「酷いね」は試作のため、この端末の中だけで数えています</span>
+  </div>
+
+  <div id="list"></div>
+
+  <footer>
+    出典：厚生労働省のハラスメント指針・裁判例紹介資料／厚生労働省「カスタマーハラスメント対策企業マニュアル」／弁護士法人みやび（退職代行）の相談事例／厚生労働省「過労死等の労災補償状況」令和7年度。各エントリーの出典リンクから原文を確認できます。労災の件数は精神障害の支給決定（令和7年度）です。
+    関連データ：<a href="https://t76190-cmyk.github.io/lp-env-sample/data.html">「辞めたい」が言えない国の数字</a>
+  </footer>
+</div>
+<script>
+const DIVS = {
+  pawa: {name:"パワハラ部門", stat:"精神障害の労災・支給決定で出来事別1位：222件（令和7年度）"},
+  kasu: {name:"カスハラ部門", stat:"精神障害の労災・支給決定：127件（令和7年度）。数え始めて2年でセクハラと同数に"},
+  seku: {name:"セクハラ部門", stat:"精神障害の労災・支給決定：127件（令和7年度）"},
+  hiki: {name:"退職引き止め部門", stat:"退職代行モームリ利用者の10.8%が「上司に退職を止められる」を利用の経緯に回答（51,935名・複数回答）"},
+  mora: {name:"モラハラ部門", stat:""}
+};
+const SRC = {
+  saiban: {label:"出典：厚労省指針の裁判例紹介（PDF）", url:"https://wwwdev.osdenkyo.or.jp/wp-content/uploads/2022/06/pawahara_kensyu_202205.pdf"},
+  shiga: {label:"出典：滋賀労働局 ハラスメント説明資料（PDF）", url:"https://jsite.mhlw.go.jp/shiga-roudoukyoku/content/contents/001751144.pdf"},
+  kasu: {label:"出典：厚労省カスハラ対策マニュアル類型（福島県資料・PDF）", url:"https://www.pref.fukushima.lg.jp/uploaded/attachment/750672.pdf"},
+  miyabi: {label:"出典：弁護士法人みやび 退職引き止め相談事例", url:"https://taishoku-service.com/hikitome-shitsukoi/"}
+};
+const ENTRIES = [
+ {id:"p1", div:"pawa", word:"「役立たず」「無能」「辞めろ」", grade:"裁判で認定", src:"saiban",
+  desc:"化粧品販売会社の代表取締役・部長・課長が、美容カウンセラーの女性に繰り返した罵倒。人格を否定する言動として、不法行為が認められた（東京地裁 平成20年11月11日判決）。"},
+ {id:"p2", div:"pawa", word:"「死ねよ」「殺す」", grade:"裁判で認定", src:"saiban",
+  desc:"病院で先輩看護師が後輩に言い続けた言葉。後輩の看護師は自ら命を絶った。先輩の不法行為と、病院の安全配慮義務違反が認められた（さいたま地裁 平成16年9月24日判決）。"},
+ {id:"p3", div:"pawa", word:"「あなたの給料で業務職が何人雇えると思いますか。これ以上迷惑をかけないで下さい」", grade:"裁判例で紹介", src:"shiga",
+  desc:"上司が部下への叱責メールを、同僚十数名にも同送したもの。指導ではなく「見せしめ」にする公開処刑型。"},
+ {id:"p4", div:"pawa", word:"「しばくぞ」「殺すぞ」「お前を辞めさすためにやっている。店もお前を必要としていない」「帰れ」", grade:"裁判で認定", src:"shiga",
+  desc:"全スタッフが装着するインカム越しに、懲罰としてカウンター横に立たせながら浴びせた言葉。裁判でパワハラが認められた。"},
+ {id:"p5", div:"pawa", word:"「この給料泥棒！」「半人前のくせして思い上がって自分を過信するな」", grade:"公的教材の再現", src:"shiga",
+  desc:"厚生労働省「あかるい職場応援団」の動画教材が、「アウトな叱り方」として再現した台詞。実例そのものではないが、国が教材にするほど典型と認めた形。"},
+ {id:"k1", div:"kasu", word:"「仕事ができないようにしてやる」", grade:"公的マニュアルの例", src:"kasu",
+  desc:"厚生労働省「カスタマーハラスメント対策企業マニュアル」が挙げる、威嚇・脅迫型の発言例。"},
+ {id:"k2", div:"kasu", word:"「対応しなければ厚生労働省に言う、口コミで悪く評価する」", grade:"公的マニュアルの例", src:"kasu",
+  desc:"役所と口コミを人質にする型。同じく厚労省マニュアルの威嚇・脅迫型の例。"},
+ {id:"k3", div:"kasu", word:"「俺はたくさん費用を支払っているのだから少しはサービスしろ」", grade:"公的マニュアルの例", src:"kasu",
+  desc:"支払った金額を権威に変える、権威型の例。厚労省マニュアルより。"},
+ {id:"k4", div:"kasu", word:"「お前じゃ話にならん。上司を呼べ」", grade:"公的マニュアルの例", src:"kasu",
+  desc:"担当者を「話にならない」と切り捨て、上位者を引きずり出す権威型の定番。厚労省マニュアルより。"},
+ {id:"k5", div:"kasu", word:"「殺すぞ」「てめー殴られたいのか」「ふざけんな」", grade:"実例として記録", src:"kasu",
+  desc:"介護現場で、法人が利用者へ言動の改善を求めた書面に記録された実際の発言。マニュアルの例ではなく、現場に残った記録。"},
+ {id:"s1", div:"seku", word:"「スタイルがいい」「胸が大きい」", grade:"公的マニュアルの例", src:"kasu",
+  desc:"客・利用者から職員への発言例。厚労省カスハラ対策マニュアルの「セクハラ型」より。介護や接客の現場で起きる。"},
+ {id:"s2", div:"seku", word:"「恋人はいるの？」「LINEを教えて」", grade:"公的マニュアルの例", src:"kasu",
+  desc:"個人情報を聞き出し、施設の外で待ち伏せや付きまといに発展する型の入口。同じく厚労省マニュアルより。"},
+ {id:"h1", div:"hiki", word:"「ここで辞めたら次の会社も続かない」「社会人として無責任だ」", grade:"相談事例に記録", src:"miyabi",
+  desc:"20代男性が退職を申し出た後、ほぼ毎日30分〜1時間の面談に呼ばれ、約3ヶ月繰り返された言葉。弁護士法人みやびの相談事例。"},
+ {id:"h2", div:"hiki", word:"「損害賠償請求も検討する」「裁判になってもいいのか」", grade:"相談事例に記録", src:"miyabi",
+  desc:"30代男性の引き止めが強硬に変わった後の発言。実際には通常の退職だけで高額な賠償責任は生じず、弁護士の介入で退職が成立した。"},
+ {id:"h3", div:"hiki", word:"「退職代行なんて使ったら業界内で悪評が広がる」", grade:"相談事例に記録", src:"miyabi",
+  desc:"同じ事例で、外部の助けを使うこと自体を封じる発言。孤立させるのが引き止めの常套手段になっている。"}
+];
+const KEY = "yami_votes_v1";
+let votes = {};
+try { votes = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { votes = {}; }
+function render(){
+  const sel = document.getElementById('divsel').value;
+  const list = document.getElementById('list');
+  list.innerHTML = "";
+  const divs = sel === "all" ? Object.keys(DIVS) : [sel];
+  divs.forEach(d => {
+    const items = ENTRIES.filter(e => e.div === d);
+    const head = document.createElement('div');
+    head.className = "div-head";
+    head.innerHTML = `<h2>${DIVS[d].name}</h2>` + (DIVS[d].stat ? `<span class="stat">${DIVS[d].stat}</span>` : "");
+    list.appendChild(head);
+    if (!items.length) {
+      const em = document.createElement('div');
+      em.className = "empty";
+      em.textContent = "エントリー募集中。記録に残った言葉が集まったら、ここに並びます。";
+      list.appendChild(em);
+      return;
+    }
+    items.forEach(e => {
+      const s = SRC[e.src];
+      const card = document.createElement('div');
+      card.className = "entry";
+      card.innerHTML = `
+        <div class="word">${e.word}</div>
+        <p class="desc">${e.desc}</p>
+        <div class="meta">
+          <button class="hidoi" data-id="${e.id}">酷いね👍<span class="n">${votes[e.id] || 0}</span></button>
+          <span class="grade">${e.grade}</span>
+          <a class="src" href="${s.url}" target="_blank" rel="noopener">${s.label}</a>
+        </div>`;
+      list.appendChild(card);
+    });
+  });
+  list.querySelectorAll('.hidoi').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      votes[id] = (votes[id] || 0) + 1;
+      try { localStorage.setItem(KEY, JSON.stringify(votes)); } catch(e) {}
+      btn.querySelector('.n').textContent = votes[id];
+    });
+  });
+}
+document.getElementById('divsel').addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
