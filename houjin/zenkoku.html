@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>生まれたての会社 — 全国編（試作）</title>
+<style>
+  body{font-family:sans-serif;margin:0;background:#faf8f2;color:#222}
+  header{background:#123c33;color:#fff;padding:20px 16px}
+  header h1{margin:0;font-size:22px}
+  header p{margin:6px 0 0;font-size:13px;opacity:.85}
+  .wrap{max-width:860px;margin:0 auto;padding:14px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  .stat{background:#fff;border:1px solid #ddd;border-radius:10px;padding:10px 14px}
+  .stat b{font-size:22px;display:block}
+  .stat span{font-size:12px;color:#666}
+  input[type=search]{width:100%;font-size:17px;padding:12px;border:1px solid #bbb;border-radius:10px;box-sizing:border-box}
+  .filters{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{padding:8px 14px;border-radius:999px;border:1px solid #123c33;background:#fff;font-size:14px;cursor:pointer}
+  .filters button.on{background:#123c33;color:#fff}
+  .card{background:#fff;border:1px solid #e2ddd0;border-radius:10px;padding:12px 14px;margin:8px 0}
+  .card h3{margin:0 0 4px;font-size:17px}
+  .card .meta{font-size:13px;color:#555;line-height:1.7}
+  .note{background:#fff7e0;border:1px solid #e8d48a;border-radius:10px;padding:12px 14px;margin-top:10px;font-size:14px}
+  .note a{color:#0b5cad;font-weight:bold}
+  #count{font-size:14px;color:#444;margin:8px 0}
+  footer{font-size:12px;color:#777;padding:16px;text-align:center}
+  .reg{background:#fff;border:2px solid #123c33;border-radius:10px;padding:14px;margin:14px 0}
+  .reg h2{margin:0 0 8px;font-size:18px}
+  .reg label{display:block;font-size:13px;margin:8px 0 2px;color:#444}
+  .reg input,.reg textarea{width:100%;font-size:16px;padding:9px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+  .reg button{margin-top:12px;background:#123c33;color:#fff;border:none;font-size:16px;padding:11px 22px;border-radius:999px;cursor:pointer}
+  .pr{border-color:#c9a227;background:#fffdf4}
+  .pr h3{color:#7a5c00}
+  .svc{background:#fff;border:1px solid #e2ddd0;border-radius:10px;padding:12px 14px;margin:8px 0}
+  .svc b{font-size:16px}
+  .svc .price{color:#b00;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+  <h1>生まれたての会社 — 全国編</h1>
+  <p>国税庁・法人番号公表データ（2026年11月30日時点）から、2026年9〜11月に日本で生まれた会社だけを並べた試作ポータル（全国版・準備中）。</p>
+  <p><a href="index.html">→ 大阪編（2,834社）はこちら</a>　<a href="tokyo.html">→ 東京編（10,112社）はこちら</a></p>
+  <p><a href="urls.html">→ ホームページのある会社だけ（2社）</a></p>
+</header>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>32,478</b><span>全国の新設法人（9〜11月・全種別）</span></div>
+    <div class="stat"><b>29,908</b><span>掲載中の会社（株式会社・合同会社など）</span></div>
+    <div class="stat"><b>47</b><span>都道府県</span></div>
+  </div>
+  <div class="reg">
+    <h2>あなたの会社のページを作る（無料登録）</h2>
+    <label>法人番号（13桁）</label><input id="r-no" type="text" inputmode="numeric" placeholder="1234567890123">
+    <div style="font-size:13px;color:#555;margin:2px 0 8px">※法人番号を入れると、登録済みの会社は会社名が自動で入ります。</div>
+    <div style="font-size:13px;color:#b00;margin:2px 0 8px">※登録の前に、このページの下にある「都道府県から探す」で、会社の都道府県を選んでください。</div>
+    <label>代表者名（任意）</label><input id="r-rep" type="text" placeholder="例：山田 太郎">
+    <label>会社名</label><input id="r-name" type="text" placeholder="株式会社○○">
+    <label>業種</label><input id="r-kind" type="text" placeholder="例：建設業、飲食店、コンサルティング">
+    <label>内容（事業内容）</label><textarea id="r-body" rows="3" placeholder="何をしている会社か、簡単に"></textarea>
+    <label>コメント（一言PR）</label><textarea id="r-comment" rows="2" placeholder="お客さまへの一言"></textarea>
+    <label>求人募集（任意）</label><input id="r-job" type="text" placeholder="例：ホールスタッフ募集中／Webデザイナー募集">
+    <div style="font-size:13px;color:#555;margin:2px 0 8px">※書くと、会社のページに「求人あり」と表示されます。応募の連絡は、登録されたメール・電話あてにお願いする形になります。</div>
+    <label>写真（1枚）</label><input id="r-photo" type="file" accept="image/*">
+    <label>メールアドレス（必須）</label><input id="r-mail" type="email" placeholder="info@example.co.jp">
+    <div style="font-size:13px;color:#555;margin:2px 0 8px">※登録の承認メールをお送りするために必要です。ページへの公開・非公開は下のチェックで選べます。</div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:15px;margin-top:8px"><input id="r-mailhide" type="checkbox" style="width:20px;height:20px">メールアドレスは非公開にする</label>
+    <label>電話番号（任意）</label><input id="r-tel" type="tel" placeholder="例：03-0000-0000">
+    <label>Facebookページ（任意）</label><input id="r-fb" type="url" placeholder="https://www.facebook.com/...">
+    <label>LinkedInページ（任意）</label><input id="r-li" type="url" placeholder="https://www.linkedin.com/company/...">
+    <label>自社ホームページ／ドメイン（任意・すでにお持ちの会社は）</label><input id="r-site" type="url" placeholder="https://example.co.jp">
+    <div style="font-size:13px;color:#555;margin:2px 0 8px">※この登録ページは、独自ドメインを設定すると、そのまま自社のオフィシャルサイトとして使えます。</div>
+    <label>希望ドメイン（有料対応） <a href="domain.html" target="_blank" rel="noopener" style="font-size:13px">ドメインについて</a></label><input id="r-domain" type="text" placeholder="例：yourcompany.jp ／ yourcompany.co.jp">
+    <div style="font-size:13px;color:#555;margin:2px 0 8px">※欲しいドメインがあったら書いておいてください。基本は .co.jp（ご自身での取得もできます。取得代行は2027年2月開始予定）。仮ドメインとして、まず1年使える .jp を付けることもできます（空き状況により .jp 以外になる場合があります）。</div>
+    <label>法人口座（お取引口座、任意）</label><input id="r-bank" type="text" placeholder="○○銀行 ○○支店 普通 0000000 名義">
+    <label style="display:flex;align-items:center;gap:8px;font-size:15px;margin-top:8px"><input id="r-bankhide" type="checkbox" style="width:20px;height:20px">口座番号は非公開にする</label>
+    <label>編集・削除用パスワード（4桁の数字）</label><input id="r-pin" type="text" inputmode="numeric" maxlength="4" placeholder="例：1234">
+    <div style="font-size:13px;color:#555;margin:2px 0 8px">※あとで自分のページを編集・削除するときに使います。作った人が消せるようにするための鍵です。<span style="color:#b00;font-weight:bold">※必ず入力してください</span></div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:15px;margin-top:12px"><input id="r-board" type="checkbox" checked style="width:20px;height:20px">掲示板に掲載する</label>
+    <div style="font-size:12px;color:#666;margin-top:10px">登録内容は運営が確認しています。登録は、その会社の関係者の方が行ってください。事実と異なる内容や、第三者になりすました登録は、法令に触れる場合があり、関係機関への通報を含む対応を行うことがあります。</div>
+    <button id="r-btn">登録</button>
+    <div id="r-done" style="font-size:13px;color:#123c33;margin-top:8px"></div>
+  </div>
+  <div id="confirm-view" style="display:none;margin-top:14px"></div>
+  <div id="mail-view" style="display:none;margin-top:14px"></div>
+  <h2 style="font-size:18px;margin:18px 0 6px">都道府県から探す</h2>
+  <select id="pref" style="width:100%;font-size:17px;padding:12px;border:1px solid #bbb;border-radius:10px;box-sizing:border-box;background:#fff"></select>
+  <div id="summary"></div>
+  <div id="prefview" style="display:none">
+  <input type="search" id="q" placeholder="会社名・住所で検索（例：堺市、コンサル、中央区）">
+  <div class="filters" id="months">
+    <button data-m="" class="on">全部</button>
+    <button data-m="2026-11">11月</button>
+    <button data-m="2026-10">10月</button>
+    <button data-m="2026-09">9月</button>
+  </div>
+  <div id="count"></div>
+  <div id="list"></div>
+  </div>
+  <h2 style="font-size:18px;margin:18px 0 6px">掲示板（登録した会社のPR）</h2>
+  <div id="mine"></div>
+  <h2 style="font-size:18px;margin:18px 0 6px">PRサービス一覧（有料）</h2>
+  <div class="svc"><b>仮ドメイン取得・設定</b> <a href="domain.html" style="font-size:13px">ドメインについて</a> <span class="price">初年度 8,000円／更新 年5,000円</span><br><span style="font-size:13px;color:#555">まず1年使える .jp を探して付けます（空き状況により .jp 以外になる場合があります）。ドメインが付くと、このページがそのまま御社のオフィシャルサイトになります。登録の法人口座からのお支払いでOKです。</span></div>
+  <div class="svc"><b>法人ドメイン（.co.jp）取得代行</b> <span class="price">2027年2月開始予定（15,000円〜を予定）</span><br><span style="font-size:13px;color:#555">基本は御社名義の .co.jp です。ご自身で取得していただくこともできます。取得の代行と設定は、2027年2月から開始予定です。</span></div>
+  <div class="svc"><b>ホームページ制作代行</b> <span class="price">有料</span><br><span style="font-size:13px;color:#555">登録ページを、写真つきの本格的な1枚サイトに仕上げます。</span></div>
+  <div class="svc"><b>商品・店舗の写真撮影</b> <span class="price">有料</span><br><span style="font-size:13px;color:#555">ページに載せる写真をプロが撮影します。</span></div>
+  <div class="svc"><b>ホームページのお引っ越し・ドメイン変更</b> <span class="price">有料・要相談</span><br><span style="font-size:13px;color:#555">今のホームページの移転や、ドメインの変更・統一も対応できます。アドレスが変わっても、検索や名刺の古い情報から迷子にならないよう転送設定まで行います。</span></div>
+  <div class="svc"><b>掛け売り・月末締め請求書への対応</b> <span class="price">有料・要相談</span><br><span style="font-size:13px;color:#555">法人同士のお取引に、月末締め・請求書一括払いの形を整えます。ポータルの登録とお支払い実績が、そのまま取引の信用になります。</span></div>
+  <div class="svc"><b>PR文の作成・リビジョン代行</b> <span class="price">有料</span><br><span style="font-size:13px;color:#555">内容・コメントの文章を整え、季節ごとの更新も代行します。</span></div>
+  <div class="note">
+    掲載されている会社の皆さまへ：<b>簡単でも、ホームページはあったほうがいい</b>です。
+    会社名で検索されたとき、住所だけより「何をしている会社か」が分かるページが1枚あると違います。
+    制作の相談は <a href="https://portfolio-api-852748727023.asia-northeast1.run.app" target="_blank" rel="noopener">ホームページ作成</a> のページからどうぞ。
+  </div>
+</div>
+<footer>データ出典：国税庁 法人番号公表サイト（一括ダウンロードデータ、2026年11月30日時点）。法人番号の指定年月日を「生まれた日」として表示しています。<br>掲載内容の削除・修正をご希望の方は、こちらまでご連絡ください。［連絡先：t76190@gmail.com］会社名と法人番号をお知らせいただければ、確認のうえ対応いたします。<br>このポータルは、生まれたての会社と、探している人が、安心して出会える場所を目指しています。正確な情報の登録に、ご協力をお願いいたします。</footer>
+<script>
+let DATA=[], month='';
+const list=document.getElementById('list'), count=document.getElementById('count'), q=document.getElementById('q');
+const SAMPLE={"no":"1234567890123","name":"サンプル株式会社","kind":"株式会社","date":"2026-09-01","city":"千代田区","addr":"東京都千代田区見本町一丁目１番１号","url":"","gbiz":"","sample":true};
+let SUMMARY=null;
+const prefSel=document.getElementById('pref'), summaryDiv=document.getElementById('summary'), prefView=document.getElementById('prefview');
+fetch('data-zenkoku/summary.json').then(r=>r.json()).then(s=>{SUMMARY=s;
+  prefSel.innerHTML='<option value="">全国 ― 都道府県別の件数を見る</option>'+s.prefs.map(p=>'<option value="'+p.code+'">'+p.name+'（'+p.companies.toLocaleString()+'社）</option>').join('');
+  renderSummary();
+});
+function renderSummary(){
+  summaryDiv.innerHTML='<div style="font-size:14px;color:#444;margin:8px 0">都道府県を選ぶと、その県で生まれた会社の一覧が出ます。</div>'+SUMMARY.prefs.map(p=>'<div class="card" style="cursor:pointer" onclick="choosePref(\''+p.code+'\')"><h3>'+p.name+' <span style="font-size:13px;color:#123c33">'+p.companies.toLocaleString()+'社</span></h3><div class="meta">新設法人は全種別で '+p.all.toLocaleString()+' 社（社団法人・医療法人などを含む）</div></div>').join('');
+}
+window.choosePref=function(code){ prefSel.value=code; selectPref(); };
+function selectPref(){
+  const code=prefSel.value;
+  if(!code){ DATA=[]; prefView.style.display='none'; summaryDiv.style.display='block'; return; }
+  summaryDiv.style.display='none'; prefView.style.display='block';
+  count.textContent='読み込み中…'; list.innerHTML='';
+  fetch('data-zenkoku/pref-'+code+'.json').then(r=>r.json()).then(d=>{ DATA=(code==='13')?[SAMPLE].concat(d):d; render(); });
+}
+prefSel.addEventListener('change',selectPref);
+function render(){
+  const REG={}; myList().forEach(m=>{if(m.no&&m.status!=='pending')REG[m.no]=m});
+  const s=q.value.trim();
+  const rows=DATA.filter(x=>(!month||x.date.startsWith(month))&&(!s||x.name.includes(s)||x.addr.includes(s)||x.city.includes(s))).slice(0,200);
+  count.textContent='表示 '+rows.length+' 件（最大200件）';
+  const byNo={}; DATA.forEach(x=>{byNo[x.no]=x});
+  const tops=myList().filter(m=>m.status==='approved').filter(m=>{ const d=byNo[m.no]; if(month&&(!d||!d.date.startsWith(month)))return false; if(s&&!(m.name.includes(s)||(d&&(d.addr.includes(s)||d.city.includes(s)))))return false; return true; }).map(m=>{ const d=byNo[m.no]; return '<div class="card" style="border:2px solid #123c33;background:#f4faf7"><h3>'+escT(m.name)+' <span style="font-size:12px;color:#123c33;border:1px solid #123c33;border-radius:4px;padding:1px 6px">登録済み</span></h3>'+(m.photo?'<img src="'+m.photo+'" style="width:100%;border-radius:8px;margin:6px 0" alt="">':'')+'<div class="meta">'+escT(m.kind)+(d?' ｜ 生まれた日：'+d.date:'')+'<br>'+(d?d.addr+'<br>':'')+'法人番号：'+m.no+'<br>'+(m.body?escT(m.body)+'<br>':'')+(m.comment?'コメント：'+escT(m.comment)+'<br>':'')+'<a href="company.html?no='+m.no+'">会社のページを見る</a>'+(m.site?' ｜ <a href="'+m.site+'" target="_blank" rel="noopener">ホームページ</a>':'')+'</div></div>'; }).join('');
+  list.innerHTML=tops+rows.map(x=>'<div class="card"><h3>'+x.name+(x.sample?' <span style="font-size:12px;color:#b06000;border:1px solid #b06000;border-radius:4px;padding:1px 6px">サンプル</span>':'')+'</h3><div class="meta">'+x.kind+' ｜ 生まれた日：'+x.date+'<br>'+x.addr+'<br>法人番号：'+x.no+'<br><a href="'+(x.no==='1234567890123'?'sample.html':'https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo='+x.no)+'" target="_blank" rel="noopener">国税庁の公表ページ</a><br>ホームページ：'+(x.url?'<a href="'+x.url+'" target="_blank" rel="noopener">あり</a>':(REG[x.no]?(REG[x.no].site?'<a href="'+REG[x.no].site+'" target="_blank" rel="noopener">あり（登録済み）</a>':'<a href="company.html?no='+x.no+'">あり（登録ページ）</a>'):'まだ無い'))+(x.checked?'（'+x.checked+'確認）':'')+'</div></div>').join('');
+}
+q.addEventListener('input',render);
+const MINE='umaretate_mine';
+function myList(){try{return JSON.parse(localStorage.getItem(MINE)||'[]')}catch(e){return[]}}
+let editIdx=-1;
+function renderMine(){
+  const all=myList();
+  const ms=all.map((x,i)=>({x:x,i:i})).filter(o=>o.x.board);
+  document.getElementById('mine').innerHTML=ms.map(o=>{const x=o.x;return '<div class="card pr"><h3>'+x.name+(x.status==='pending'?' <span style="font-size:12px;color:#b06000;border:1px solid #b06000;border-radius:4px;padding:1px 6px">承認待ち・未公開</span>':'')+'</h3>'+(x.photo?'<img src="'+x.photo+'" style="width:100%;border-radius:8px;margin:6px 0" alt="">':'')+'<div class="meta">'+(x.no?'法人番号：'+x.no+'（<a href="'+(x.no==='1234567890123'?'sample.html':'https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo='+x.no)+'" target="_blank" rel="noopener">国税庁の公表ページ</a>）<br>':'')+(x.rep? '代表：'+x.rep+'<br>':'')+'業種：'+x.kind+'<br>'+x.body+'<br>コメント：'+x.comment+(x.site?'<br><a href="'+x.site+'" target="_blank" rel="noopener">ホームページ</a>':'')+(x.domain?'<br>希望ドメイン：'+x.domain:'')+(x.fb?'<br><a href="'+x.fb+'" target="_blank" rel="noopener">Facebook</a>':'')+(x.li?' ／ <a href="'+x.li+'" target="_blank" rel="noopener">LinkedIn</a>':'')+(x.mail&&!x.mailhide?'<br>メール：<a href="mailto:'+x.mail+'">'+x.mail+'</a>':'')+(x.tel?'<br>電話：'+x.tel:'')+(x.job?'<br><b style="color:#b06000">求人あり：</b>'+x.job:'')+(x.bank?'<br>お取引口座：'+(x.bankhide?x.bank.replace(/[0-9０-９]{4,}/g,'●●●●●●●'):x.bank):'')+'</div><div style="margin-top:8px;font-size:12px;color:#888">このページの作成：<a href="https://portfolio-api-852748727023.asia-northeast1.run.app" target="_blank" rel="noopener">ホームページ作成</a></div><div style="margin-top:8px">'+(x.status==='pending'?'<button onclick="showMail('+o.i+')" style="font-size:14px;padding:6px 14px;border:1px solid #b06000;background:#fff;color:#b06000;border-radius:999px;cursor:pointer">承認メールを見る</button> <button onclick="approveMine('+o.i+')" style="font-size:14px;padding:6px 14px;border:1px solid #b06000;background:#b06000;color:#fff;border-radius:999px;cursor:pointer">承認する</button> ':'')+'<button onclick="editMine('+o.i+')" style="font-size:14px;padding:6px 14px;border:1px solid #123c33;background:#fff;color:#123c33;border-radius:999px;cursor:pointer">編集</button> <button onclick="delMine('+o.i+')" style="font-size:14px;padding:6px 14px;border:1px solid #b00;background:#fff;color:#b00;border-radius:999px;cursor:pointer">削除</button></div></div>'}).join('');
+}
+function pinOK(x){ if(!x.pin)return true; const p=prompt('編集・削除用パスワード（4桁）を入れてください'); return p===x.pin; }
+window.delMine=function(i){ const _x=myList()[i]; if(_x&&!pinOK(_x)){alert('パスワードが違います');return} if(!confirm('この登録を削除しますか？'))return; const ms=myList(); ms.splice(i,1); localStorage.setItem(MINE,JSON.stringify(ms)); if(editIdx===i)editIdx=-1; renderMine(); };
+window.editMine=function(i){ const x=myList()[i]; if(!x)return; if(!window.__pinOK && !pinOK(x)){alert('パスワードが違います');return} window.__pinOK=false; editIdx=i;
+  document.getElementById('r-no').value=x.no||''; document.getElementById('r-name').value=x.name||''; document.getElementById('r-kind').value=x.kind||''; document.getElementById('r-body').value=x.body||''; document.getElementById('r-comment').value=x.comment||'';
+  document.getElementById('r-rep').value=x.rep||''; document.getElementById('r-mail').value=x.mail||''; document.getElementById('r-mailhide').checked=!!x.mailhide; document.getElementById('r-tel').value=x.tel||''; document.getElementById('r-fb').value=x.fb||''; document.getElementById('r-li').value=x.li||''; document.getElementById('r-site').value=x.site||''; document.getElementById('r-domain').value=x.domain||'';
+  document.getElementById('r-bank').value=x.bank||''; document.getElementById('r-bankhide').checked=!!x.bankhide; document.getElementById('r-board').checked=!!x.board; document.getElementById('r-pin').value=x.pin||''; document.getElementById('r-job').value=x.job||'';
+  document.getElementById('r-btn').textContent='更新する'; document.getElementById('r-done').textContent='編集中：直したら「更新する」を押してください（写真は選び直したときだけ変わります）。';
+  document.querySelector('.reg').scrollIntoView({behavior:'smooth'}); };
+let pendingV=null;
+function escT(s){return (s||'').replace(/</g,'&lt;')}
+window.showMail=function(i){ const x=myList()[i]; if(!x||x.status!=='pending')return; const mv=document.getElementById('mail-view'); mv.style.display='block'; mv.innerHTML='<div class="card" style="border:2px dashed #b06000"><h3>承認メール（試作：本番では '+escT(x.mail)+' 宛に届きます）</h3><div class="meta">件名：登録承認のお願い<br><br>'+escT(x.name)+' 様<br>ご登録ありがとうございます。ページを公開するには、次の6桁のコードをサイトの「承認する」ボタンから入力してください。<br><br><b style="font-size:20px;letter-spacing:3px">'+x.code+'</b><br><br>心当たりがない場合は、このメールを破棄してください。</div></div>'; mv.scrollIntoView({behavior:'smooth'});};
+window.approveMine=function(i){ const ms=myList(); const x=ms[i]; if(!x||x.status!=='pending')return; const c=prompt('承認メールに書かれた6桁のコードを入れてください'); if(c===null)return; if(c.trim()===x.code){ x.status='approved'; delete x.code; try{localStorage.setItem(MINE,JSON.stringify(ms));}catch(e){} alert('承認しました。ページが公開されました'); renderMine(); render();} else { alert('コードが違います');}};
+function showConfirm(v){ pendingV=v; const cv=document.getElementById('confirm-view'); cv.style.display='block'; cv.innerHTML='<div class="card" style="border:2px solid #123c33"><h3>確認ページ：この内容でページができます</h3>'+(v.photo?'<img src="'+v.photo+'" style="width:100%;border-radius:8px;margin:6px 0" alt="">':'')+'<div class="meta">法人番号：'+v.no+'<br>会社名：'+escT(v.name)+(v.rep?'<br>代表：'+escT(v.rep):'')+'<br>業種：'+escT(v.kind)+'<br>'+escT(v.body)+'<br>コメント：'+escT(v.comment)+(v.site?'<br>ホームページ：'+escT(v.site):'')+(v.domain?'<br>希望ドメイン：'+escT(v.domain):'')+(v.fb?'<br>Facebook：'+escT(v.fb):'')+(v.li?'<br>LinkedIn：'+escT(v.li):'')+'<br>メール：'+(v.mailhide?'（非公開）':escT(v.mail))+(v.tel?'<br>電話：'+escT(v.tel):'')+(v.job?'<br>求人：'+escT(v.job):'')+(v.bank?'<br>お取引口座：'+(v.bankhide?escT(v.bank).replace(/[0-9０-９]{4,}/g,'●●●●●●●'):escT(v.bank)):'')+'</div><div style="font-size:13px;color:#555;margin-top:8px">申請すると、承認メールを '+escT(v.mail)+' 宛に送ります（試作では次の画面に表示されます）。メールに書かれたコードを入れると公開されます。</div><div style="margin-top:10px"><button id="cf-apply" style="font-size:15px;padding:8px 20px;border:1px solid #123c33;background:#123c33;color:#fff;border-radius:999px;cursor:pointer">この内容で申請する</button> <button id="cf-back" style="font-size:15px;padding:8px 20px;border:1px solid #123c33;background:#fff;color:#123c33;border-radius:999px;cursor:pointer">戻って直す</button></div></div>'; cv.scrollIntoView({behavior:'smooth'});
+document.getElementById('cf-back').addEventListener('click',()=>{ cv.style.display='none'; document.querySelector('.reg').scrollIntoView({behavior:'smooth'});});
+document.getElementById('cf-apply').addEventListener('click',()=>{ const rec=pendingV; rec.code=''+Math.floor(100000+Math.random()*900000); rec.status='pending'; const ms=myList(); ms.unshift(rec); try{localStorage.setItem(MINE,JSON.stringify(ms));}catch(e){ rec.photo=''; localStorage.setItem(MINE,JSON.stringify(ms));} cv.style.display='none'; document.getElementById('r-done').textContent='申請しました。承認メールを確認してください。'; renderMine(); const idx=myList().findIndex(m=>m.code===rec.code); if(idx>=0)showMail(idx);});
+}
+document.getElementById('r-btn').addEventListener('click',()=>{
+  const v={no:document.getElementById('r-no').value.trim(),name:document.getElementById('r-name').value.trim(),kind:document.getElementById('r-kind').value.trim(),body:document.getElementById('r-body').value.trim(),comment:document.getElementById('r-comment').value.trim(),photo:'',rep:document.getElementById('r-rep').value.trim(),mail:document.getElementById('r-mail').value.trim(),mailhide:document.getElementById('r-mailhide').checked,tel:document.getElementById('r-tel').value.trim(),board:document.getElementById('r-board').checked,fb:document.getElementById('r-fb').value.trim(),li:document.getElementById('r-li').value.trim(),site:document.getElementById('r-site').value.trim(),domain:document.getElementById('r-domain').value.trim(),bank:document.getElementById('r-bank').value.trim(),bankhide:document.getElementById('r-bankhide').checked,pin:document.getElementById('r-pin').value.trim(),job:document.getElementById('r-job').value.trim()};
+  if(!v.no){document.getElementById('r-done').textContent='法人番号を入れてください';return}
+  if(v.no==='1234567890123'){ if(!v.name)v.name='サンプル株式会社'; }
+  else{
+    const hit=(typeof DATA!=='undefined')?DATA.find(x=>x.no===v.no):null;
+    if(!hit){document.getElementById('r-done').textContent='その法人番号は、このポータルの登録データにありません';return}
+  }
+  if(editIdx<0 && !/^[0-9]{4}$/.test(v.pin)){document.getElementById('r-done').textContent='編集・削除用パスワード（4桁の数字）を決めてください';return}
+  if(v.pin && !/^[0-9]{4}$/.test(v.pin)){document.getElementById('r-done').textContent='パスワードは4桁の数字で入れてください';return}
+  if(!v.name){document.getElementById('r-done').textContent='会社名を入れてください';return}
+  if(!v.mail){document.getElementById('r-done').textContent='メールアドレスを入れてください（承認のご連絡に必要です）';return}
+  const save=()=>{const ms=myList();
+    if(editIdx>=0){ if(!v.photo)v.photo=ms[editIdx].photo||''; v.status=ms[editIdx].status; if(ms[editIdx].code)v.code=ms[editIdx].code; ms[editIdx]=v; editIdx=-1; document.getElementById('r-btn').textContent='登録'; }
+    else{ ms.unshift(v); }
+    try{localStorage.setItem(MINE,JSON.stringify(ms));}catch(e){v.photo=''; localStorage.setItem(MINE,JSON.stringify(ms));}
+    document.getElementById('r-done').textContent='保存しました。掲示板に反映されています（試作ではこの端末に保存されます）。'; renderMine();};
+  const proceed=()=>{ if(editIdx>=0){save();} else {showConfirm(v);} };
+  const f=document.getElementById('r-photo').files[0];
+  if(!f){proceed();return}
+  const img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas'); const s=Math.min(1,1000/Math.max(img.width,img.height)); c.width=img.width*s; c.height=img.height*s; c.getContext('2d').drawImage(img,0,0,c.width,c.height); v.photo=c.toDataURL('image/jpeg',0.82); URL.revokeObjectURL(img.src); proceed();};
+  img.src=URL.createObjectURL(f);
+});
+document.getElementById('r-no').addEventListener('change',e=>{
+  const v=e.target.value.replace(/[^0-9]/g,'');
+  if(v.length!==13||typeof DATA==='undefined')return;
+  if(v==='1234567890123'){ document.getElementById('r-name').value='サンプル株式会社'; document.getElementById('r-done').textContent='サンプル株式会社（見本の番号です）'; return; }
+  const hit=DATA.find(x=>x.no===v);
+  if(hit){ document.getElementById('r-name').value=hit.name; document.getElementById('r-done').textContent='登録データから会社名を入れました：'+hit.name; }
+});
+renderMine();
+(function(){ const m=location.hash.match(/edit=([0-9]{13})/); if(m){ const idx=myList().findIndex(x=>x.no===m[1]); if(idx>=0){ window.__pinOK=true; editMine(idx); } } })();
+document.getElementById('months').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  month=e.target.dataset.m;
+  document.querySelectorAll('#months button').forEach(b=>b.classList.toggle('on',b===e.target));
+  render();
+});
+</script>
+</body>
+</html>
