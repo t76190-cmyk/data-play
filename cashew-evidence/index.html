@@ -20,6 +20,10 @@
   .total b { font-size: 24px; color:#17375e; }
   .total .pct { font-size: 24px; color:#c0392b; font-weight: 700; }
   .bar-row { margin: 10px 0; }
+  a.barrow { display: block; text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+  a.barrow .name { color: #17375e; }
+  a.barrow .go { color: #c0392b; font-weight: 700; margin-left: 3px; }
+  a.barrow:active .bar-track { opacity: .65; }
   .bar-label { display:flex; justify-content:space-between; align-items:baseline; margin-bottom: 3px; }
   .bar-label .name { font-size: 15px; font-weight: 700; color:#333; }
   .bar-label .num { font-size: 21px; font-weight: 700; white-space: nowrap; }
@@ -56,12 +60,12 @@
   <div class="ctl">
     <label for="view">表示</label>
     <select id="view">
-      <option value="all" selected>総合（全年度の推移）</option>
+      <option value="all">総合（全年度の推移）</option>
       <option value="2011">2011年調査</option>
       <option value="2014">2014年調査</option>
       <option value="2017">2017年調査</option>
       <option value="2020">2020年調査</option>
-      <option value="2023">2023年調査</option>
+      <option value="2023" selected>2023年調査</option>
     </select>
   </div>
 
@@ -117,25 +121,28 @@ var YEARS = [
 ];
 
 function fmt(x){ return x.toLocaleString("ja-JP"); }
-function barRow(name, val, max, cls){
+function barRow(name, val, max, cls, href){
   if (val === null) {
     return '<div class="nullrow"><span class="name">'+name+'</span><span class="num">公表値なし</span></div>';
   }
   var w = Math.max(1.2, val/max*100);
-  return '<div class="bar-row"><div class="bar-label"><span class="name">'+name+'</span><span class="num">'+fmt(val)+'<small> 例</small></span></div>'+
+  var nameHtml = href ? name+'<span class="go">›</span>' : name;
+  var row = '<div class="bar-row"><div class="bar-label"><span class="name">'+nameHtml+'</span><span class="num">'+fmt(val)+'<small> 例</small></span></div>'+
     '<div class="bar-track"><div class="bar-fill '+cls+'" style="width:'+w+'%"></div></div></div>';
+  return href ? '<a class="barrow" href="'+href+'">'+row+'</a>' : row;
 }
+function hrefFor(name){ return name==="くるみ" ? "walnut.html" : (name==="カシューナッツ" ? "cashew.html" : null); }
 function clsFor(name){ return name==="カシューナッツ" ? "cashew" : (name==="くるみ" ? "walnut" : "other"); }
 
 function renderAll(){
   var h = '<div class="cardhead">総合 ― 木の実類の割合と、クルミ・カシューナッツの症例数</div>';
-  h += '<div class="legend"><span style="color:#17375e;">■</span> <b>クルミ</b>　<span style="color:#c0392b;">■</span> <b style="color:#c0392b;">カシューナッツ</b>　棒は全年度共通のものさし（最大916例）です</div>';
+  h += '<div class="legend"><span style="color:#17375e;">■</span> <b>クルミ</b>　<span style="color:#c0392b;">■</span> <b style="color:#c0392b;">カシューナッツ</b>　棒は全年度共通のものさし（最大916例）です。クルミ・カシューナッツの棒はタップで各専用ページへ移動します</div>';
   YEARS.forEach(function(y){
     h += '<div class="yearblock"><div class="yearhead"><span class="y">'+y.year+'年</span>'+
       '<span class="share">木の実類は全体の <b>'+y.share+'%</b></span></div>'+
       '<div class="total" style="margin:0 0 4px;">'+(y.total!==null ? '木の実類 合計 <b>'+fmt(y.total)+'</b> 例（全症例 '+fmt(y.n)+'例）' : '木の実類 合計の例数は公表なし（全症例 '+fmt(y.n)+'例）')+'</div>';
-    h += barRow("くるみ", y.items["くるみ"], 916, "walnut");
-    h += barRow("カシューナッツ", y.items["カシューナッツ"], 916, "cashew");
+    h += barRow("くるみ", y.items["くるみ"], 916, "walnut", "walnut.html");
+    h += barRow("カシューナッツ", y.items["カシューナッツ"], 916, "cashew", "cashew.html");
     h += '</div>';
   });
   h += '<div class="cap">カシューナッツは 18例（2011年）→ 279例（2023年）。木の実類全体も、原因食物の2%から24.6%へ。</div>';
@@ -150,7 +157,7 @@ function renderYear(y){
     (y.total!==null ? '合計 <b>'+fmt(y.total)+'</b> 例' : '合計の例数は公表なし')+
     '（全体の <span class="pct">'+y.share+'%</span>）</div>';
   if (y.totalNote) h += '<div class="src" style="margin:0 0 6px;">※ '+y.totalNote+(y.shareNote ? '。'+y.shareNote : '')+'</div>';
-  ITEMS.forEach(function(k){ h += barRow(k, y.items[k], max, clsFor(k)); });
+  ITEMS.forEach(function(k){ h += barRow(k, y.items[k], max, clsFor(k), hrefFor(k)); });
   h += '<div class="src">出典：<a href="'+y.srcUrl+'">'+y.src+'</a><br>'+y.srcDetail+'</div>';
   document.getElementById("main").innerHTML = h;
 }
@@ -164,6 +171,10 @@ function render(){
   }
 }
 sel.addEventListener("change", render);
+var initView = null;
+try { initView = new URLSearchParams(location.search).get("view"); } catch(e) {}
+if (!initView && location.hash) initView = location.hash.slice(1);
+if (initView && ["all","2011","2014","2017","2020","2023"].indexOf(initView) >= 0) sel.value = initView;
 render();
 </script>
 </body>
