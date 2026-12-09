@@ -20,9 +20,9 @@
   .tab.active { background:#2b2620; color:#f3ecdd; border-color:#2b2620; }
   .tab.active small { color:#cbbd97; }
   .stage { perspective: 1200px; }
-  .flipcard { position:relative; width:100%; min-height: 340px; transform-style: preserve-3d; transition: transform .6s; }
+  .flipcard { display:grid; width:100%; transform-style: preserve-3d; transition: transform .6s; }
   .flipcard.flipped { transform: rotateY(180deg); }
-  .face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:#fffdf7; border:1px solid #d9c9a3; border-radius:14px; padding: 26px 24px; display:flex; flex-direction:column; }
+  .face { grid-area:1/1; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:#fffdf7; border:1px solid #d9c9a3; border-radius:14px; padding: 26px 24px; display:flex; flex-direction:column; }
   .face.back { transform: rotateY(180deg); background:#2b2620; color:#f3ecdd; border-color:#2b2620; }
   .face .side { font-size:.75rem; letter-spacing:.3em; color:#b02518; font-weight:700; }
   .face.back .side { color:#e8b64c; }
