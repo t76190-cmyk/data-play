@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>〇〇サービス｜食で繋げるプラットフォーム（デモ）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: #faf7f2; color: #2b2620; line-height: 1.7; }
+  header { background: #3d2c1e; color: #f5ead9; padding: 28px 18px 20px; text-align: center; }
+  header .brand { font-size: 13px; letter-spacing: .35em; opacity: .85; }
+  header h1 { font-size: 27px; margin: 6px 0 4px; font-weight: 700; }
+  header p { font-size: 13.5px; opacity: .9; }
+  .cups { display: flex; gap: 10px; justify-content: center; margin-top: 14px; }
+  .cup { border: 1px solid #c9a86a; color: #e8cf9f; border-radius: 999px; padding: 3px 14px; font-size: 12.5px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 12px 10px; background: #efe7da; position: sticky; top: 0; z-index: 5; }
+  nav button { border: 1px solid #b8a888; background: #fff; color: #3d2c1e; border-radius: 999px; padding: 7px 13px; font-size: 13.5px; cursor: pointer; }
+  nav button.on { background: #3d2c1e; color: #f5ead9; border-color: #3d2c1e; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+  section { display: none; }
+  section.on { display: block; }
+  h2 { font-size: 20px; margin-bottom: 10px; border-left: 5px solid #c9a86a; padding-left: 10px; }
+  h3 { font-size: 16px; margin: 18px 0 6px; }
+  p, li { font-size: 14.5px; }
+  ul { padding-left: 1.2em; }
+  .card { background: #fff; border: 1px solid #ddd2c0; border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+  .price { font-size: 22px; font-weight: 700; color: #8a5a1e; }
+  .tag { display: inline-block; background: #efe3cb; color: #6d4c1c; border-radius: 6px; padding: 1px 8px; font-size: 12px; margin-right: 6px; }
+  .note { font-size: 12.5px; color: #7a6f5e; }
+  label { display: block; font-size: 13px; margin: 10px 0 3px; color: #57493a; }
+  input, select, textarea { width: 100%; border: 1px solid #c9bda6; border-radius: 8px; padding: 9px 10px; font-size: 14.5px; background: #fff; }
+  .btn { display: inline-block; margin-top: 14px; background: #8a5a1e; color: #fff; border: none; border-radius: 999px; padding: 10px 22px; font-size: 14.5px; cursor: pointer; }
+  .done { display: none; background: #eef6e9; border: 1px solid #b9d3a8; border-radius: 12px; padding: 14px 16px; margin-top: 14px; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { border-bottom: 1px solid #e3dac8; padding: 8px 6px; text-align: left; vertical-align: top; }
+  th { color: #6d4c1c; white-space: nowrap; }
+  footer { text-align: center; font-size: 12px; color: #8b7f6c; padding: 20px 10px 34px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0; font-size: 13.5px; }
+  .flow span { background: #fff; border: 1px solid #c9bda6; border-radius: 8px; padding: 4px 10px; }
+  .flow b { color: #b8a888; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">S A N S H O &nbsp; N I H A I &nbsp; P L A T F O R M</div>
+  <h1>〇〇サービス</h1>
+  <p>食で繋げる、会社と人のプラットフォーム（企画デモ）</p>
+  <div class="cups"><span class="cup">WEBの盃</span><span class="cup">リアルの盃</span></div>
+</header>
+<nav>
+  <button data-t="top" class="on">サービス紹介</button>
+  <button data-t="events">イベント一覧</button>
+  <button data-t="student">就活生の登録</button>
+  <button data-t="company">会社側</button>
+  <button data-t="staff">社員の参加</button>
+  <button data-t="record">旅の履歴</button>
+</nav>
+<main>
+
+<section id="top" class="on">
+  <h2>接待でもない。ビジネスチャンスを見つけてくる旅。</h2>
+  <p>〇〇サービスは、全国のホテルと食の場を会場に、<b>登録会社の社員</b>と<b>就活生</b>が顔を合わせるプラットフォームです。会社同士は上のレイヤーで繋がり、現場では若い社員同士・学生が、泊まって、食べて、話す。名刺交換で終わらない出会いを、仕組みにしました。</p>
+  <div class="card">
+    <h3>参加する会社にとって</h3>
+    <ul>
+      <li>福利厚生の顔を持ちながら、実質は営業と<b>求人</b>の場</li>
+      <li>若手社員に他社の同世代との横のつながりができる（定着にも効く）</li>
+      <li>学生と早い段階で顔見知りになれる</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>就活生にとって</h3>
+    <ul>
+      <li>大学3年生で登録し、<b>就活という名の放浪の旅</b>へ（卒業旅行も兼ねる）</li>
+      <li>全国を回るから、その土地の名手のような企業に出会える</li>
+      <li>履歴書は1本だけ。代わりに「参加したイベントと感想」が履歴になる</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>料金</h3>
+    <p>就活生・単独参加 <span class="price">1回 8,000円</span></p>
+    <p>パス（サブスク） <span class="price">月 35,000円</span></p>
+    <p class="note">パスは5回以上の参加で元が取れる計算（8,000円×5回＝40,000円）。宿泊込み。就活期間の2年で約80万円——就活か婚活が決まるなら、親が出す金額です。</p>
+    <p style="margin-top:8px;">会社側 <span class="price">月 35,000円</span> <span class="note">（登録サブスク／社員の派遣・学生との接点込み）</span></p>
+  </div>
+  <p class="note">※ 本ページは企画デモです。実在のホテル・レストラン事業者のサービスではありません。</p>
+</section>
+
+<section id="events">
+  <h2>イベント一覧</h2>
+  <div class="card">
+    <p><span class="tag">宿泊</span><span class="tag">テーマ：食と地域</span></p>
+    <h3>伊勢志摩・海の幸と水産加工の名手たち</h3>
+    <p>会場：〇〇ホテルズ 賢島／参加会社：6社／学生枠：20名</p>
+    <p class="note">地元の水産加工・観光の会社が参加。夕食は会場ホテルのフルコース。</p>
+  </div>
+  <div class="card">
+    <p><span class="tag">宿泊</span><span class="tag">テーマ：ものづくり</span></p>
+    <h3>八王子・町工場の若手と語る夜</h3>
+    <p>会場：〇〇ホテルズ 高尾／参加会社：5社／学生枠：16名</p>
+    <p class="note">製造業の若手社員が登壇。温泉付き。</p>
+  </div>
+  <div class="card">
+    <p><span class="tag">日帰り</span><span class="tag">テーマ：ワイン</span></p>
+    <h3>蔵出しワインと、贈る仕事</h3>
+    <p>会場：〇〇レストラン 西麻布／参加会社：4社／学生枠：12名</p>
+    <p class="note">ソムリエの話と試飲（学生はノンアルコール対応）。ギフトECの現場見学付き。</p>
+  </div>
+  <div class="card">
+    <p><span class="tag">宿泊</span><span class="tag">テーマ：地方創生</span></p>
+    <h3>御代田・森のオーベルジュで会社と出会う</h3>
+    <p>会場：〇〇ホテルズ 御代田／参加会社：7社／学生枠：20名</p>
+    <p class="note">自治体後援。移住・二拠点の相談ブースあり。</p>
+  </div>
+</section>
+
+<section id="student">
+  <h2>就活生の登録</h2>
+  <p>登録に必要なのは<b>履歴書1本</b>だけ。職務経歴書はいりません（まだ書く職務がないので）。あとは旅をしながら、あなたの「履歴」を積んでいきます。</p>
+  <div class="flow"><span>登録</span><b>→</b><span>イベント参加</span><b>→</b><span>感想を書く</span><b>→</b><span>履歴が育つ</span><b>→</b><span>会社と繋がる</span></div>
+  <form id="studentForm">
+    <label>氏名</label><input required placeholder="山田 花">
+    <label>大学・学部（年度）</label><input required placeholder="〇〇大学 経済学部（2028年度新卒）">
+    <label>連絡先メール</label><input type="email" required placeholder="you@example.jp">
+    <label>SNS（任意・各SNS登録と連携できます）</label><input placeholder="Instagram / LinkedIn など">
+    <label>履歴書（PDF・1本）</label><input type="file" accept=".pdf">
+    <label>最初の自己紹介（140字まで）</label><textarea rows="3" placeholder="学生時代に学んだこと、得意だと思っていること。"></textarea>
+    <button class="btn" type="submit">登録する（デモ）</button>
+  </form>
+  <div class="done" id="studentDone">登録を受け付けました（デモ表示）。最初のイベントを選んで、旅に出ましょう。</div>
+  <p class="note" style="margin-top:12px;">AIサポート：感想文の下書き、会社研究、イベント選びをAIが手伝います。最終判断はあなた自身です。</p>
+</section>
+
+<section id="company">
+  <h2>会社側のページ</h2>
+  <p>サブスクで会社が登録し、テーマに合った社員をイベントへ派遣します。会社同士はプラットフォーム上で繋がり、現場では若手同士が顔を合わせます。</p>
+  <div class="card">
+    <h3>登録のメリット</h3>
+    <ul>
+      <li><b>求人</b>：学生との早期接点／自社の若手が語る姿がそのまま採用広報</li>
+      <li><b>定着</b>：横のつながりを持つ若手は辞めにくい</li>
+      <li><b>営業</b>：参加会社同士の横の繋がりから商談の種が生まれる</li>
+      <li><b>福利厚生</b>：食と旅の体験を社員に渡せる</li>
+    </ul>
+    <p style="margin-top:8px;">月額 <span class="price">35,000円</span> <span class="note">参加すれば元が取れる設計です。</span></p>
+  </div>
+  <form id="companyForm">
+    <label>会社名</label><input required placeholder="株式会社〇〇">
+    <label>担当者名</label><input required placeholder="総務・人事ご担当者">
+    <label>派遣したい社員の層</label>
+    <select><option>若手（入社1〜5年）</option><option>中堅</option><option>テーマにより都度</option></select>
+    <label>興味のあるテーマ</label><input placeholder="食と地域／ものづくり／地方創生 など">
+    <button class="btn" type="submit">会社登録する（デモ）</button>
+  </form>
+  <div class="done" id="companyDone">会社登録を受け付けました（デモ表示）。次回イベントのテーマ案内をお送りします。</div>
+</section>
+
+<section id="staff">
+  <h2>社員が参加するためのページ</h2>
+  <p>派遣される社員は、ここからイベントを選んで申し込みます。参加の記録は、あなたの会社の資産にも、あなた自身の横のつながりにもなります。</p>
+  <form id="staffForm">
+    <label>氏名</label><input required placeholder="鈴木 一郎">
+    <label>所属会社</label><input required placeholder="株式会社〇〇">
+    <label>参加したいイベント</label>
+    <select>
+      <option>伊勢志摩・海の幸と水産加工の名手たち</option>
+      <option>八王子・町工場の若手と語る夜</option>
+      <option>蔵出しワインと、贈る仕事</option>
+      <option>御代田・森のオーベルジュで会社と出会う</option>
+    </select>
+    <label>この旅で見つけたいこと</label><textarea rows="3" placeholder="ビジネスチャンス、他社の同世代との出会い、など。"></textarea>
+    <button class="btn" type="submit">参加を申し込む（デモ）</button>
+  </form>
+  <div class="done" id="staffDone">参加申込を受け付けました（デモ表示）。当日は、よく食べて、よく話してください。</div>
+</section>
+
+<section id="record">
+  <h2>旅の履歴（サンプル）</h2>
+  <p>職務経歴書の代わりに積み上がる、あなたの記録。出会って、感じて、変わっていく過程そのものが履歴です。合わなかった記録も、失敗ではありません。</p>
+  <div class="card">
+    <table>
+      <tr><th>学生時代</th><td>〇〇を学んだ</td></tr>
+      <tr><th>出発点</th><td>〇〇が得意だと思っていた</td></tr>
+      <tr><th>出会い</th><td>〇〇の会社の人と話をした</td></tr>
+      <tr><th>気づき</th><td>雰囲気は自分には向いていないと感じた</td></tr>
+      <tr><th>変化</th><td>代わりに〇〇な視点が生まれた</td></tr>
+      <tr><th>現在</th><td>〇〇と〇〇を組み合わせた仕事を探している</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>参加イベントと感想</h3>
+    <p><span class="tag">2026.10</span>伊勢志摩・海の幸と水産加工の名手たち</p>
+    <p class="note">「加工場の朝は早い。でも、誇りを持って働く人の顔が忘れられない。」</p>
+    <p style="margin-top:8px;"><span class="tag">2026.11</span>八王子・町工場の若手と語る夜</p>
+    <p class="note">「大企業の名前より、自分の手で作った物の話ができる人が格好よかった。」</p>
+  </div>
+  <p class="note">この履歴は、参加会社の人事も閲覧できます（本人の公開設定の範囲で）。</p>
+</section>
+
+</main>
+<footer>
+  〇〇サービス（企画デモ）｜三商二盃 ―あの孫子(2026〜)<br>
+  WEBの盃と、リアルの盃。
+</footer>
+<script>
+  const btns = document.querySelectorAll('nav button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.querySelectorAll('main section').forEach(s => s.classList.remove('on'));
+    document.getElementById(b.dataset.t).classList.add('on');
+    window.scrollTo({ top: 0 });
+  }));
+  [['studentForm','studentDone'],['companyForm','companyDone'],['staffForm','staffDone']].forEach(([f,d]) => {
+    document.getElementById(f).addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById(d).style.display = 'block';
+    });
+  });
+</script>
+</body>
+</html>
