@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>マイページ｜生まれたての会社</title>
+<style>
+  body{font-family:sans-serif;margin:0;background:#faf8f2;color:#222}
+  .subnav{max-width:860px;margin:0 auto;padding:12px 16px 4px;font-size:13px;color:#555;line-height:1.8}
+  .subnav a{color:#0b5cad;font-weight:bold}
+  header{background:#123c33;color:#fff;padding:20px 16px}
+  header h1{margin:0;font-size:22px}
+  header p{margin:6px 0 0;font-size:13px;opacity:.85}
+  .wrap{max-width:860px;margin:0 auto;padding:14px}
+  .card{background:#fff;border:1px solid #e2ddd0;border-radius:10px;padding:12px 14px;margin:8px 0}
+  .card h3{margin:0 0 4px;font-size:17px}
+  .card .meta{font-size:13px;color:#555;line-height:1.7}
+  .reg{background:#fff;border:2px solid #123c33;border-radius:10px;padding:14px;margin:14px 0}
+  .reg h2{margin:0 0 8px;font-size:18px}
+  .reg label{display:block;font-size:13px;margin:8px 0 2px;color:#444}
+  .reg input,.reg textarea{width:100%;font-size:16px;padding:9px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+  .reg button{margin-top:12px;background:#123c33;color:#fff;border:none;font-size:16px;padding:11px 22px;border-radius:999px;cursor:pointer}
+  .svc{background:#fff;border:1px solid #e2ddd0;border-radius:10px;padding:12px 14px;margin:8px 0}
+  .svc b{font-size:16px}
+  .svc .price{color:#b00;font-weight:bold}
+  .svc button{margin-top:8px;background:#fff;color:#123c33;border:1px solid #123c33;font-size:14px;padding:7px 16px;border-radius:999px;cursor:pointer}
+  .badge{font-size:12px;border:1px solid #b06000;color:#b06000;border-radius:4px;padding:1px 6px}
+  .badge.ok{border-color:#123c33;color:#123c33}
+  footer{font-size:12px;color:#777;padding:16px;text-align:center}
+</style>
+</head>
+<body>
+<div class="subnav"><a href="top.html">→ 三商二盃無料登録はこちら</a></div>
+<header><h1>マイページ</h1><p>登録した会社のページを育てる場所です</p></header>
+<div class="wrap">
+  <div id="main"></div>
+</div>
+<footer>生まれたての会社ポータル（試作）｜ 三商二盃</footer>
+<script>
+const MINE='umaretate_mine';
+function myList(){try{return JSON.parse(localStorage.getItem(MINE)||'[]')}catch(e){return[]}}
+function saveList(ms){ try{localStorage.setItem(MINE,JSON.stringify(ms));}catch(e){} }
+function escT(s){return (s||'').replace(/</g,'&lt;')}
+const token=new URLSearchParams(location.search).get('t')||'';
+const main=document.getElementById('main');
+let idx=myList().findIndex(m=>m.token===token);
+if(idx<0){
+  main.innerHTML='<div class="card"><h3>マイページが見つかりません</h3><div class="meta">URLが違うか、この端末で登録した記録がありません。登録時のメールにあるURLから開いてください（試作ではこの端末の中だけに保存されます）。</div></div>';
+}else{
+  render();
+}
+function rec(){ return myList()[idx]; }
+function render(){
+  const x=rec(); if(!x){ main.innerHTML=''; return; }
+  const st=x.status==='approved'
+    ? '<span class="badge ok">公開中</span>'
+    : '<span class="badge">承認待ち・未公開</span>';
+  main.innerHTML=
+  '<div class="card"><h3>'+escT(x.name)+' '+st+'</h3><div class="meta">法人番号：'+x.no+'<br>事業内容：'+escT(x.body)+'<br>'
+  +(x.comment?'コメント：'+escT(x.comment)+'<br>':'')
+  +(x.job?'<b style="color:#b06000">求人あり：</b>'+escT(x.job)+'<br>':'')
+  +'<a href="company.html?no='+x.no+'">会社のページを見る</a></div>'
+  +(x.status!=='approved'?'<div style="margin-top:10px"><button onclick="approve()" style="font-size:14px;padding:8px 18px;border:1px solid #b06000;background:#b06000;color:#fff;border-radius:999px;cursor:pointer">承認する（試作：本番では運営が確認します）</button></div>':'')
+  +'</div>'
+  +'<div class="reg"><h2>詳しい内容を足す</h2>'
+  +'<label>コメント（一言PR）</label><textarea id="f-comment" rows="2">'+escT(x.comment)+'</textarea>'
+  +'<label>代表者名（任意）</label><input id="f-rep" type="text" value="'+escT(x.rep)+'">'
+  +'<label>電話番号（任意）</label><input id="f-tel" type="tel" value="'+escT(x.tel)+'">'
+  +'<label>求人募集（任意）</label><input id="f-job" type="text" value="'+escT(x.job)+'" placeholder="例：ホールスタッフ募集中">'
+  +'<label>写真（1枚）</label><input id="f-photo" type="file" accept="image/*">'
+  +(x.photo?'<img src="'+x.photo+'" style="width:100%;border-radius:8px;margin:6px 0" alt="">':'')
+  +'<label>Facebookページ（任意）</label><input id="f-fb" type="url" value="'+escT(x.fb)+'">'
+  +'<label>LinkedInページ（任意）</label><input id="f-li" type="url" value="'+escT(x.li)+'">'
+  +'<label>自社ホームページ（任意・すでにお持ちの会社は）</label><input id="f-site" type="url" value="'+escT(x.site)+'">'
+  +'<label>希望ドメイン（有料対応）</label><input id="f-domain" type="text" value="'+escT(x.domain)+'" placeholder="例：yourcompany.jp ／ yourcompany.co.jp">'
+  +'<label>法人口座（お取引口座、任意）</label><input id="f-bank" type="text" value="'+escT(x.bank)+'" placeholder="○○銀行 ○○支店 普通 0000000 名義">'
+  +'<label style="display:flex;align-items:center;gap:8px;font-size:15px;margin-top:8px"><input id="f-bankhide" type="checkbox" style="width:20px;height:20px" '+(x.bankhide?'checked':'')+'>口座番号は非公開にする</label>'
+  +'<label style="display:flex;align-items:center;gap:8px;font-size:15px;margin-top:8px"><input id="f-mailhide" type="checkbox" style="width:20px;height:20px" '+(x.mailhide?'checked':'')+'>メールアドレスは非公開にする</label>'
+  +'<button onclick="save()">保存する</button>'
+  +'<div id="done" style="font-size:13px;color:#123c33;margin-top:8px"></div></div>'
+  +'<h2 style="font-size:18px;margin:18px 0 6px">ホームページを育てる（有料）</h2>'
+  + svc('仮ドメイン取得・設定','初年度 8,000円／更新 年5,000円','まず1年使える .jp を探して付けます。ドメインが付くと、このページがそのまま御社のオフィシャルサイトになります。','domain')
+  + svc('法人ドメイン（.co.jp）取得代行','2027年2月開始予定（15,000円〜を予定）','基本は御社名義の .co.jp です。取得の代行と設定は、2027年2月から開始予定です。','cojp')
+  + svc('ホームページ制作代行','有料','登録ページを、写真つきの本格的な1枚サイトに仕上げます。','seisaku')
+  + svc('商品・店舗の写真撮影','有料','ページに載せる写真をプロが撮影します。','photo')
+  + (x.svc?'<div class="card"><div class="meta">申込メモ：'+escT(x.svc)+'（試作：本番では運営からご連絡します）</div></div>':'');
+}
+function svc(name,price,desc,key){
+  return '<div class="svc"><b>'+name+'</b> <span class="price">'+price+'</span><br><span style="font-size:13px;color:#555">'+desc+'</span><br><button onclick="applySvc(\''+name+'\')">申し込む</button></div>';
+}
+window.approve=function(){
+  const ms=myList(); ms[idx].status='approved'; saveList(ms); render();
+};
+window.applySvc=function(name){
+  const ms=myList(); ms[idx].svc=name; saveList(ms); render();
+  alert('申し込みを受け付けました（試作）');
+};
+window.save=function(){
+  const ms=myList(); const x=ms[idx];
+  x.comment=document.getElementById('f-comment').value;
+  x.rep=document.getElementById('f-rep').value;
+  x.tel=document.getElementById('f-tel').value;
+  x.job=document.getElementById('f-job').value;
+  x.fb=document.getElementById('f-fb').value;
+  x.li=document.getElementById('f-li').value;
+  x.site=document.getElementById('f-site').value;
+  x.domain=document.getElementById('f-domain').value;
+  x.bank=document.getElementById('f-bank').value;
+  x.bankhide=document.getElementById('f-bankhide').checked;
+  x.mailhide=document.getElementById('f-mailhide').checked;
+  const f=document.getElementById('f-photo').files[0];
+  const doneSave=()=>{ saveList(ms); render(); document.getElementById('done').textContent='保存しました。'; };
+  if(!f){ doneSave(); return; }
+  const img=new Image();
+  img.onload=()=>{ const c=document.createElement('canvas'); const s=Math.min(1,1000/Math.max(img.width,img.height)); c.width=img.width*s; c.height=img.height*s; c.getContext('2d').drawImage(img,0,0,c.width,c.height); x.photo=c.toDataURL('image/jpeg',0.82); URL.revokeObjectURL(img.src); doneSave(); };
+  img.src=URL.createObjectURL(f);
+};
+</script>
+</body>
+</html>
