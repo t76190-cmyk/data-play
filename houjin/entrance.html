@@ -54,9 +54,10 @@
   </div>
   <div class="reg">
     <h2>あなたの会社のページを作る（無料登録）</h2>
+    <label>都道府県（会社の所在地）</label><select id="r-pref" style="width:100%;font-size:16px;padding:9px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box;background:#fff"></select>
     <label>法人番号（13桁）</label><input id="r-no" type="text" inputmode="numeric" placeholder="1234567890123">
     <div style="font-size:13px;color:#555;margin:2px 0 8px">※法人番号を入れると、登録済みの会社は会社名が自動で入ります。</div>
-    <div style="font-size:13px;color:#b00;margin:2px 0 8px">※登録の前に、このページの上部にある「地域から探す」で、会社の都道府県を選んでください。</div>
+    <div style="font-size:13px;color:#b00;margin:2px 0 8px">※登録の前に、上の「都道府県」で、会社の都道府県を選んでください。</div>
     <label>代表者名（任意）</label><input id="r-rep" type="text" placeholder="例：山田 太郎">
     <label>会社名</label><input id="r-name" type="text" placeholder="株式会社○○">
     <label>業種</label><input id="r-kind" type="text" placeholder="例：建設業、飲食店、コンサルティング">
@@ -125,20 +126,21 @@ let SUMMARY=null;
 const prefSel=document.getElementById('pref'), summaryDiv=document.getElementById('summary'), prefView=document.getElementById('prefview');
 fetch('data-zenkoku/summary.json').then(r=>r.json()).then(s=>{SUMMARY=s;
   prefSel.innerHTML='<option value="">全国 ― 都道府県別の件数を見る</option>'+s.prefs.map(p=>'<option value="'+p.code+'">'+p.name+'（'+p.companies.toLocaleString()+'社）</option>').join('');
+  document.getElementById('r-pref').innerHTML='<option value="">都道府県を選んでください</option>'+s.prefs.map(p=>'<option value="'+p.code+'">'+p.name+'</option>').join('');
   renderSummary();
 });
 function renderSummary(){
   summaryDiv.innerHTML='<div style="font-size:14px;color:#444;margin:8px 0">都道府県を選ぶと、その県で生まれた会社の一覧が出ます。</div>'+SUMMARY.prefs.map(p=>'<div class="card" style="cursor:pointer" onclick="choosePref(\''+p.code+'\')"><h3>'+p.name+' <span style="font-size:13px;color:#123c33">'+p.companies.toLocaleString()+'社</span></h3><div class="meta">新設法人は全種別で '+p.all.toLocaleString()+' 社（社団法人・医療法人などを含む）</div></div>').join('');
 }
-window.choosePref=function(code){ prefSel.value=code; selectPref(); };
-function selectPref(){
-  const code=prefSel.value;
-  if(!code){ DATA=[]; prefView.style.display='none'; summaryDiv.style.display='block'; return; }
-  summaryDiv.style.display='none'; prefView.style.display='block'; prefView.scrollIntoView({behavior:'smooth',block:'start'});
-  count.textContent='読み込み中…'; list.innerHTML='';
-  fetch('data-zenkoku/pref-'+code+'.json').then(r=>r.json()).then(d=>{ DATA=(code==='13')?[SAMPLE].concat(d):d; render(); });
+window.choosePref=function(code){ location.href='pref-'+code+'.html'; };
+prefSel.addEventListener('change',()=>{ const code=prefSel.value; if(code) location.href='pref-'+code+'.html'; });
+let REGDATA=null, REGPREF='';
+async function ensureRegData(){
+  const code=document.getElementById('r-pref').value;
+  if(!code) return false;
+  if(REGPREF===code&&REGDATA) return true;
+  const r=await fetch('data-zenkoku/pref-'+code+'.json'); REGDATA=await r.json(); REGPREF=code; return true;
 }
-prefSel.addEventListener('change',selectPref);
 function render(){
   const REG={}; myList().forEach(m=>{if(m.no&&m.status!=='pending')REG[m.no]=m});
   const s=q.value.trim();
@@ -173,13 +175,13 @@ function showConfirm(v){ pendingV=v; const cv=document.getElementById('confirm-v
 document.getElementById('cf-back').addEventListener('click',()=>{ cv.style.display='none'; document.querySelector('.reg').scrollIntoView({behavior:'smooth'});});
 document.getElementById('cf-apply').addEventListener('click',()=>{ const rec=pendingV; rec.code=''+Math.floor(100000+Math.random()*900000); rec.status='pending'; const ms=myList(); ms.unshift(rec); try{localStorage.setItem(MINE,JSON.stringify(ms));}catch(e){ rec.photo=''; localStorage.setItem(MINE,JSON.stringify(ms));} cv.style.display='none'; document.getElementById('r-done').textContent='申請しました。承認メールを確認してください。'; renderMine(); const idx=myList().findIndex(m=>m.code===rec.code); if(idx>=0)showMail(idx);});
 }
-document.getElementById('r-btn').addEventListener('click',()=>{
+document.getElementById('r-btn').addEventListener('click',async()=>{
   const v={no:document.getElementById('r-no').value.trim(),name:document.getElementById('r-name').value.trim(),kind:document.getElementById('r-kind').value.trim(),body:document.getElementById('r-body').value.trim(),comment:document.getElementById('r-comment').value.trim(),photo:'',rep:document.getElementById('r-rep').value.trim(),mail:document.getElementById('r-mail').value.trim(),mailhide:document.getElementById('r-mailhide').checked,tel:document.getElementById('r-tel').value.trim(),board:document.getElementById('r-board').checked,fb:document.getElementById('r-fb').value.trim(),li:document.getElementById('r-li').value.trim(),site:document.getElementById('r-site').value.trim(),domain:document.getElementById('r-domain').value.trim(),bank:document.getElementById('r-bank').value.trim(),bankhide:document.getElementById('r-bankhide').checked,pin:document.getElementById('r-pin').value.trim(),job:document.getElementById('r-job').value.trim()};
   if(!v.no){document.getElementById('r-done').textContent='法人番号を入れてください';return}
   if(v.no==='1234567890123'){ if(!v.name)v.name='サンプル株式会社'; }
   else{
-    const hit=(typeof DATA!=='undefined')?DATA.find(x=>x.no===v.no):null;
-    if(!hit){document.getElementById('r-done').textContent='その法人番号は、このポータルの登録データにありません';return}
+    const okD=await ensureRegData(); const hit=okD?REGDATA.find(x=>x.no===v.no):null;
+    if(!hit){document.getElementById('r-done').textContent=okD?'その法人番号は、このポータルの登録データにありません':'先に都道府県を選んでください';return}
   }
   if(editIdx<0 && !/^[0-9]{4}$/.test(v.pin)){document.getElementById('r-done').textContent='編集・削除用パスワード（4桁の数字）を決めてください';return}
   if(v.pin && !/^[0-9]{4}$/.test(v.pin)){document.getElementById('r-done').textContent='パスワードは4桁の数字で入れてください';return}
@@ -197,11 +199,11 @@ document.getElementById('r-btn').addEventListener('click',()=>{
   img.onload=()=>{const c=document.createElement('canvas'); const s=Math.min(1,1000/Math.max(img.width,img.height)); c.width=img.width*s; c.height=img.height*s; c.getContext('2d').drawImage(img,0,0,c.width,c.height); v.photo=c.toDataURL('image/jpeg',0.82); URL.revokeObjectURL(img.src); proceed();};
   img.src=URL.createObjectURL(f);
 });
-document.getElementById('r-no').addEventListener('change',e=>{
+document.getElementById('r-no').addEventListener('change',async e=>{
   const v=e.target.value.replace(/[^0-9]/g,'');
-  if(v.length!==13||typeof DATA==='undefined')return;
+  if(v.length!==13)return;
   if(v==='1234567890123'){ document.getElementById('r-name').value='サンプル株式会社'; document.getElementById('r-done').textContent='サンプル株式会社（見本の番号です）'; return; }
-  const hit=DATA.find(x=>x.no===v);
+  const okD=await ensureRegData(); if(!okD){ document.getElementById('r-done').textContent='先に都道府県を選ぶと、会社名が自動で入ります'; return; } const hit=REGDATA.find(x=>x.no===v);
   if(hit){ document.getElementById('r-name').value=hit.name; document.getElementById('r-done').textContent='登録データから会社名を入れました：'+hit.name; }
 });
 renderMine();
