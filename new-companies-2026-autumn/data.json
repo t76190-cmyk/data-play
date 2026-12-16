@@ -1,0 +1,442 @@
+{
+ "title": "2026年9〜11月に最も会社が増えた都道府県ランキング",
+ "source": "国税庁 法人番号公表データ（法人ポータル ooxxo.jp の台帳、2026年11月30日時点）",
+ "period": "2026-09-01/2026-11-30",
+ "note": "件数は法人番号の指定件数（新しく生まれた会社が中心）。廃業・解散は差し引いていない。",
+ "total": 29908,
+ "monthly": {
+  "2026-09": 9105,
+  "2026-10": 11425,
+  "2026-11": 9378
+ },
+ "kinds": {
+  "株式会社": 20178,
+  "合同会社": 9678,
+  "その他": 52
+ },
+ "prefectures": [
+  {
+   "prefecture": "東京都",
+   "sep": 3032,
+   "oct": 3906,
+   "nov": 3174,
+   "total": 10112,
+   "godo": 3405,
+   "godo_share_pct": 33.7
+  },
+  {
+   "prefecture": "大阪府",
+   "sep": 841,
+   "oct": 1119,
+   "nov": 874,
+   "total": 2834,
+   "godo": 780,
+   "godo_share_pct": 27.5
+  },
+  {
+   "prefecture": "神奈川県",
+   "sep": 618,
+   "oct": 676,
+   "nov": 630,
+   "total": 1924,
+   "godo": 658,
+   "godo_share_pct": 34.2
+  },
+  {
+   "prefecture": "愛知県",
+   "sep": 482,
+   "oct": 569,
+   "nov": 495,
+   "total": 1546,
+   "godo": 408,
+   "godo_share_pct": 26.4
+  },
+  {
+   "prefecture": "埼玉県",
+   "sep": 371,
+   "oct": 450,
+   "nov": 406,
+   "total": 1227,
+   "godo": 409,
+   "godo_share_pct": 33.3
+  },
+  {
+   "prefecture": "福岡県",
+   "sep": 357,
+   "oct": 477,
+   "nov": 376,
+   "total": 1210,
+   "godo": 356,
+   "godo_share_pct": 29.4
+  },
+  {
+   "prefecture": "千葉県",
+   "sep": 356,
+   "oct": 436,
+   "nov": 342,
+   "total": 1134,
+   "godo": 395,
+   "godo_share_pct": 34.8
+  },
+  {
+   "prefecture": "兵庫県",
+   "sep": 273,
+   "oct": 370,
+   "nov": 325,
+   "total": 968,
+   "godo": 279,
+   "godo_share_pct": 28.8
+  },
+  {
+   "prefecture": "北海道",
+   "sep": 282,
+   "oct": 352,
+   "nov": 286,
+   "total": 920,
+   "godo": 349,
+   "godo_share_pct": 37.9
+  },
+  {
+   "prefecture": "京都府",
+   "sep": 203,
+   "oct": 241,
+   "nov": 179,
+   "total": 623,
+   "godo": 171,
+   "godo_share_pct": 27.4
+  },
+  {
+   "prefecture": "静岡県",
+   "sep": 173,
+   "oct": 211,
+   "nov": 164,
+   "total": 548,
+   "godo": 155,
+   "godo_share_pct": 28.3
+  },
+  {
+   "prefecture": "広島県",
+   "sep": 148,
+   "oct": 155,
+   "nov": 125,
+   "total": 428,
+   "godo": 118,
+   "godo_share_pct": 27.6
+  },
+  {
+   "prefecture": "茨城県",
+   "sep": 119,
+   "oct": 168,
+   "nov": 127,
+   "total": 414,
+   "godo": 141,
+   "godo_share_pct": 34.1
+  },
+  {
+   "prefecture": "沖縄県",
+   "sep": 157,
+   "oct": 121,
+   "nov": 128,
+   "total": 406,
+   "godo": 159,
+   "godo_share_pct": 39.2
+  },
+  {
+   "prefecture": "群馬県",
+   "sep": 83,
+   "oct": 121,
+   "nov": 120,
+   "total": 324,
+   "godo": 143,
+   "godo_share_pct": 44.1
+  },
+  {
+   "prefecture": "栃木県",
+   "sep": 103,
+   "oct": 104,
+   "nov": 112,
+   "total": 319,
+   "godo": 135,
+   "godo_share_pct": 42.3
+  },
+  {
+   "prefecture": "熊本県",
+   "sep": 83,
+   "oct": 129,
+   "nov": 102,
+   "total": 314,
+   "godo": 127,
+   "godo_share_pct": 40.4
+  },
+  {
+   "prefecture": "宮城県",
+   "sep": 82,
+   "oct": 103,
+   "nov": 94,
+   "total": 279,
+   "godo": 79,
+   "godo_share_pct": 28.3
+  },
+  {
+   "prefecture": "岐阜県",
+   "sep": 93,
+   "oct": 95,
+   "nov": 88,
+   "total": 276,
+   "godo": 60,
+   "godo_share_pct": 21.7
+  },
+  {
+   "prefecture": "三重県",
+   "sep": 89,
+   "oct": 98,
+   "nov": 87,
+   "total": 274,
+   "godo": 86,
+   "godo_share_pct": 31.4
+  },
+  {
+   "prefecture": "長野県",
+   "sep": 82,
+   "oct": 108,
+   "nov": 77,
+   "total": 267,
+   "godo": 117,
+   "godo_share_pct": 43.8
+  },
+  {
+   "prefecture": "岡山県",
+   "sep": 87,
+   "oct": 96,
+   "nov": 79,
+   "total": 262,
+   "godo": 77,
+   "godo_share_pct": 29.4
+  },
+  {
+   "prefecture": "新潟県",
+   "sep": 70,
+   "oct": 95,
+   "nov": 74,
+   "total": 239,
+   "godo": 91,
+   "godo_share_pct": 38.1
+  },
+  {
+   "prefecture": "鹿児島県",
+   "sep": 67,
+   "oct": 99,
+   "nov": 59,
+   "total": 225,
+   "godo": 75,
+   "godo_share_pct": 33.3
+  },
+  {
+   "prefecture": "石川県",
+   "sep": 67,
+   "oct": 74,
+   "nov": 65,
+   "total": 206,
+   "godo": 67,
+   "godo_share_pct": 32.5
+  },
+  {
+   "prefecture": "滋賀県",
+   "sep": 56,
+   "oct": 84,
+   "nov": 65,
+   "total": 205,
+   "godo": 57,
+   "godo_share_pct": 27.8
+  },
+  {
+   "prefecture": "奈良県",
+   "sep": 47,
+   "oct": 72,
+   "nov": 53,
+   "total": 172,
+   "godo": 54,
+   "godo_share_pct": 31.4
+  },
+  {
+   "prefecture": "愛媛県",
+   "sep": 51,
+   "oct": 61,
+   "nov": 56,
+   "total": 168,
+   "godo": 46,
+   "godo_share_pct": 27.4
+  },
+  {
+   "prefecture": "大分県",
+   "sep": 52,
+   "oct": 72,
+   "nov": 43,
+   "total": 167,
+   "godo": 58,
+   "godo_share_pct": 34.7
+  },
+  {
+   "prefecture": "福島県",
+   "sep": 49,
+   "oct": 61,
+   "nov": 48,
+   "total": 158,
+   "godo": 49,
+   "godo_share_pct": 31.0
+  },
+  {
+   "prefecture": "香川県",
+   "sep": 41,
+   "oct": 64,
+   "nov": 49,
+   "total": 154,
+   "godo": 41,
+   "godo_share_pct": 26.6
+  },
+  {
+   "prefecture": "長崎県",
+   "sep": 54,
+   "oct": 58,
+   "nov": 38,
+   "total": 150,
+   "godo": 53,
+   "godo_share_pct": 35.3
+  },
+  {
+   "prefecture": "富山県",
+   "sep": 45,
+   "oct": 57,
+   "nov": 44,
+   "total": 146,
+   "godo": 46,
+   "godo_share_pct": 31.5
+  },
+  {
+   "prefecture": "山梨県",
+   "sep": 41,
+   "oct": 58,
+   "nov": 46,
+   "total": 145,
+   "godo": 50,
+   "godo_share_pct": 34.5
+  },
+  {
+   "prefecture": "宮崎県",
+   "sep": 36,
+   "oct": 55,
+   "nov": 43,
+   "total": 134,
+   "godo": 54,
+   "godo_share_pct": 40.3
+  },
+  {
+   "prefecture": "和歌山県",
+   "sep": 40,
+   "oct": 47,
+   "nov": 35,
+   "total": 122,
+   "godo": 31,
+   "godo_share_pct": 25.4
+  },
+  {
+   "prefecture": "青森県",
+   "sep": 38,
+   "oct": 35,
+   "nov": 37,
+   "total": 110,
+   "godo": 36,
+   "godo_share_pct": 32.7
+  },
+  {
+   "prefecture": "山口県",
+   "sep": 42,
+   "oct": 31,
+   "nov": 33,
+   "total": 106,
+   "godo": 32,
+   "godo_share_pct": 30.2
+  },
+  {
+   "prefecture": "福井県",
+   "sep": 25,
+   "oct": 46,
+   "nov": 32,
+   "total": 103,
+   "godo": 33,
+   "godo_share_pct": 32.0
+  },
+  {
+   "prefecture": "佐賀県",
+   "sep": 38,
+   "oct": 29,
+   "nov": 29,
+   "total": 96,
+   "godo": 31,
+   "godo_share_pct": 32.3
+  },
+  {
+   "prefecture": "山形県",
+   "sep": 25,
+   "oct": 38,
+   "nov": 23,
+   "total": 86,
+   "godo": 28,
+   "godo_share_pct": 32.6
+  },
+  {
+   "prefecture": "高知県",
+   "sep": 22,
+   "oct": 34,
+   "nov": 26,
+   "total": 82,
+   "godo": 31,
+   "godo_share_pct": 37.8
+  },
+  {
+   "prefecture": "徳島県",
+   "sep": 17,
+   "oct": 41,
+   "nov": 21,
+   "total": 79,
+   "godo": 27,
+   "godo_share_pct": 34.2
+  },
+  {
+   "prefecture": "岩手県",
+   "sep": 21,
+   "oct": 32,
+   "nov": 21,
+   "total": 74,
+   "godo": 23,
+   "godo_share_pct": 31.1
+  },
+  {
+   "prefecture": "鳥取県",
+   "sep": 15,
+   "oct": 29,
+   "nov": 20,
+   "total": 64,
+   "godo": 22,
+   "godo_share_pct": 34.4
+  },
+  {
+   "prefecture": "秋田県",
+   "sep": 16,
+   "oct": 28,
+   "nov": 18,
+   "total": 62,
+   "godo": 23,
+   "godo_share_pct": 37.1
+  },
+  {
+   "prefecture": "島根県",
+   "sep": 16,
+   "oct": 20,
+   "nov": 10,
+   "total": 46,
+   "godo": 13,
+   "godo_share_pct": 28.3
+  }
+ ]
+}
