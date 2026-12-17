@@ -1,0 +1,33 @@
+{
+  "name": "データセンター建設コスト世界ランキング2026-27",
+  "source": "Turner & Townsend, Data Centre Construction Cost Index 2026-27 (published Oct 2026). 62 markets, based on 500+ live or recently completed projects and a survey of 400+ experts. Indicative cost per watt for a typical 60MW design.",
+  "source_url": "https://www.turnerandtownsend.com/en-us/news/surging-demand-for-ai-drives-delivery-of-data-center-mega-projects/",
+  "news_url": "https://news.yahoo.co.jp/articles/fc5e5375bc2aa3e5f579b5d47bda6969da512a96",
+  "fx_note": "JPY figures are approximate at 1 USD = 150 JPY. 60MW total = USD/W x 60,000,000 W.",
+  "ranking_top10": [
+    {"rank": 1, "market": "Tokyo", "market_ja": "東京", "usd_per_watt": 18.28, "jpy_per_watt_approx": 2742, "total_60mw_jpy_approx": 164500000000},
+    {"rank": 2, "market": "Osaka", "market_ja": "大阪", "usd_per_watt": 17.15, "jpy_per_watt_approx": 2573, "total_60mw_jpy_approx": 154400000000},
+    {"rank": 3, "market": "Zurich", "market_ja": "チューリヒ", "usd_per_watt": 15.93, "jpy_per_watt_approx": 2390, "total_60mw_jpy_approx": 143400000000},
+    {"rank": 4, "market": "Singapore", "market_ja": "シンガポール", "usd_per_watt": 15.39, "jpy_per_watt_approx": 2309, "total_60mw_jpy_approx": 138500000000},
+    {"rank": 5, "market": "Silicon Valley", "market_ja": "シリコンバレー", "usd_per_watt": 15.01, "jpy_per_watt_approx": 2252, "total_60mw_jpy_approx": 135100000000},
+    {"rank": 6, "market": "Copenhagen", "market_ja": "コペンハーゲン", "usd_per_watt": 14.41, "jpy_per_watt_approx": 2162, "total_60mw_jpy_approx": 129700000000},
+    {"rank": 7, "market": "New Jersey", "market_ja": "ニュージャージー", "usd_per_watt": 14.22, "jpy_per_watt_approx": 2133, "total_60mw_jpy_approx": 128000000000},
+    {"rank": 8, "market": "Oslo", "market_ja": "オスロ", "usd_per_watt": 13.95, "jpy_per_watt_approx": 2093, "total_60mw_jpy_approx": 125600000000},
+    {"rank": 9, "market": "Stockholm", "market_ja": "ストックホルム", "usd_per_watt": 13.92, "jpy_per_watt_approx": 2088, "total_60mw_jpy_approx": 125300000000},
+    {"rank": 10, "market": "Helsinki", "market_ja": "ヘルシンキ", "usd_per_watt": 13.33, "jpy_per_watt_approx": 2000, "total_60mw_jpy_approx": 120000000000}
+  ],
+  "other_markets": [
+    {"market": "Shanghai", "market_ja": "上海", "usd_per_watt": 5.79, "note": "約41.66元。東京の3分の1以下（ZDNET Japan記事より）"},
+    {"market": "US average (conventional)", "market_ja": "米国平均（通常施設）", "usd_per_watt": 12.08},
+    {"market": "US AI facilities", "market_ja": "米国AI対応施設", "usd_per_watt_range": [14, 16], "note": "約10%のAIプレミアム"}
+  ],
+  "context": {
+    "tokyo_previous_edition_usd_per_watt": 15.20,
+    "tokyo_rank_streak": "4年連続1位",
+    "cost_breakdown_pct": {"building_works": 22, "electrical": 46, "mechanical": 22},
+    "japan_actual_cost_per_mw_jpy": "29〜30億円前後（2019〜2020年は11〜14億円）。指数の同一仕様比較には日本特有の耐震基準等のコストは含まれていない",
+    "greater_tokyo_operating_capacity_mw": 1160,
+    "annual_power_outage_minutes": {"Japan": 20, "UK": 73, "France": 67}
+  },
+  "notes": "個別施設ごとの建設費は公表されていない。ランキングは施設単位ではなく市場ごとの単価比較。"
+}
