@@ -3,6 +3,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>受験英語より英語留学がお得なデータ｜世界の英語話者は15億人、日本だけ増えていない｜データ遊び</title>
 <meta name="description" content="世界の英語話者は15.28億人、その74%はネイティブではなく後から学んだ側。国別推移では他国が増える一方、日本の英語話者は1990年も2025年も推定0.2〜0.3億人でほぼ横ばい。外資系企業は約2.2倍、日本人の世界人口比は1.50%まで低下。マレーシア留学の費用とトビタテ奨学金まで、数字を並べた。">
+<meta property="og:title" content="受験英語より英語留学がお得なデータ">
+<meta property="og:description" content="世界の英語話者は15.28億人、その74%は後から学んだ側。国別推移では他国が増える一方、日本だけがほぼ増えていない。マレーシア留学の費用・物価と、返済不要のトビタテ奨学金を数字で並べたデータ。">
+<meta property="og:url" content="https://data.ooxxo.jp/english-vs-juken/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://azuma.ooxxo.jp/kurenai-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://azuma.ooxxo.jp/kurenai-banner.jpg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJG2V5EN5G"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PJG2V5EN5G');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"受験英語より英語留学がお得なデータ（英語話者の国別推移・日本人の世界人口比・留学費用）","description":"英語話者の国別推移（1990〜2025、推定）、世界の英語話者の内訳（Ethnologue 2025）、世界人口に占める日本人の割合（世界銀行）、外資系企業数（経済産業省）、日本人留学生数（JASSO）、マレーシア留学費用と物価上昇率（世界銀行CPI）、トビタテ！留学JAPANの奨学金条件をまとめたデータ。","url":"https://data.ooxxo.jp/english-vs-juken/","distribution":{"@type":"DataDownload","contentUrl":"https://data.ooxxo.jp/english-vs-juken/data.json","encodingFormat":"application/json"}}</script>
@@ -172,7 +179,77 @@ play();
 <tr><td>日本</td><td><b>+18%</b></td><td><div class="bar"><i style="width:34%"></i></div></td></tr>
 </table>
 <p class="note">世界銀行の消費者物価指数（WDI）から算出。マレーシアは英語が広く通じ、時差も日本と1時間。費用・物価・言葉の3点で、在学中の計画が立てやすい。</p>
+<p style="margin:18px 0 6px"><b>物価上昇率（年率）の推移（2010〜2025）</b></p>
+<svg id="chart2" viewBox="0 0 360 240" style="width:100%;height:auto;display:block" role="img" aria-label="物価上昇率（年率）の国別推移グラフ。2022年に各国で跳ね上がり、その後は落ち着いている"></svg>
+<p>
+<button class="btn" id="replay2" type="button">▶ もう一度再生</button>
+</p>
+<p class="note">上のバーが2010年からの「累積」の上昇率、こちらは各年の上昇率（年率）の推移。2022年にアメリカ・イギリス・オーストラリアで年率6〜8%まで跳ね上がったが、その後は各国とも落ち着いている。日本とマレーシアは一部の年でマイナス（物価下落）がある。アメリカは2025年分が未公表のため2024年までの表示（右端の2.9は2024年の値）。出典：世界銀行 消費者物価指数（年率、WDI指標 FP.CPI.TOTL.ZG）。</p>
 </div>
+<script>
+(function(){
+var D={
+ 'イギリス':{c:'#7D5BA6',v:[2.49,3.86,2.57,2.29,1.45,0.37,1.01,2.56,2.29,1.74,0.99,2.52,7.92,6.79,3.27,3.88],ly:4.1},
+ '日本':{c:'#C0392B',v:[-0.73,-0.27,-0.04,0.34,2.76,0.80,-0.13,0.48,0.99,0.47,-0.02,-0.23,2.50,3.27,2.74,3.17],ly:3.35},
+ 'アメリカ':{c:'#2E86AB',v:[1.64,3.16,2.07,1.46,1.62,0.12,1.26,2.13,2.44,1.81,1.23,4.70,8.00,4.12,2.95],ly:2.85},
+ 'オーストラリア':{c:'#E8862E',v:[2.92,3.30,1.76,2.45,2.49,1.51,1.28,1.95,1.91,1.61,0.85,2.86,6.59,5.60,3.17,2.87],ly:2.35},
+ 'マレーシア':{c:'#008E87',v:[1.62,3.17,1.66,2.11,3.14,2.10,2.09,3.87,0.88,0.66,-1.14,2.48,3.38,2.49,1.83,1.38],ly:1.3}
+};
+var svg=document.getElementById('chart2');
+var NS='http://www.w3.org/2000/svg';
+var X0=36,X1=272,Y0=205,Y1=14,VMIN=-2,VMAX=9;
+function px(y){return X0+(y-2010)/15*(X1-X0);}
+function py(v){return Y0-((v-VMIN)/(VMAX-VMIN))*(Y0-Y1);}
+function el(name,attrs){var e=document.createElementNS(NS,name);for(var k in attrs)e.setAttribute(k,attrs[k]);svg.appendChild(e);return e;}
+[0,3,6,9].forEach(function(g){
+  el('line',{x1:X0,y1:py(g),x2:332,y2:py(g),stroke:g===0?'#b9b09a':'#ddd6c4','stroke-width':g===0?1.5:1});
+  var t=el('text',{x:4,y:py(g)+3,'font-size':9,fill:'#888'});t.textContent=g+'%';
+});
+[2010,2018,2025].forEach(function(y){
+  var t=el('text',{x:px(y)-10,y:222,'font-size':9,fill:'#888'});t.textContent=y;
+});
+function valAt(a,y){
+  var i=Math.floor(y-2010);
+  if(i<0)return a[0];
+  if(i>=a.length-1)return a[a.length-1];
+  var f=(y-2010)-i;
+  return a[i]+(a[i+1]-a[i])*f;
+}
+var paths={},dots={};
+Object.keys(D).forEach(function(name){
+  var d=D[name];
+  paths[name]=el('path',{fill:'none',stroke:d.c,'stroke-width':name==='日本'?3.4:2.1,'stroke-linejoin':'round','stroke-linecap':'round'});
+  dots[name]=el('circle',{r:name==='日本'?4:3.2,fill:d.c});
+  var last=d.v[d.v.length-1];
+  var t=el('text',{x:X1+6,y:py(d.ly)+3,'font-size':10,'font-weight':name==='日本'?'800':'700',fill:d.c});
+  t.textContent=name+' '+last.toFixed(1);
+});
+var t=0,timer=null;
+function draw(){
+  var y=2010+t;
+  Object.keys(D).forEach(function(name){
+    var a=D[name].v,lastYear=2010+a.length-1,yy=Math.min(y,lastYear),pts=[],steps=Math.max(2,Math.floor((yy-2010)*2));
+    for(var s=0;s<=steps;s++){
+      var yyy=2010+(yy-2010)*(steps?s/steps:0);
+      pts.push(px(yyy).toFixed(1)+','+py(valAt(a,yyy)).toFixed(1));
+    }
+    paths[name].setAttribute('d','M'+pts.join(' L'));
+    dots[name].setAttribute('cx',px(yy));dots[name].setAttribute('cy',py(valAt(a,yy)));
+  });
+}
+function play(){
+  if(timer)clearInterval(timer);
+  t=0;draw();
+  timer=setInterval(function(){
+    t+=0.25;
+    if(t>=15){t=15;draw();clearInterval(timer);timer=null;return;}
+    draw();
+  },55);
+}
+document.getElementById('replay2').addEventListener('click',play);
+play();
+})();
+</script>
 
 <div class="card">
 <p style="font-size:30px;font-weight:800;line-height:1.45;margin:12px 0 8px">返済不要の奨学金</p>
